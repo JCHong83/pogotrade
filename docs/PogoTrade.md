@@ -108,10 +108,11 @@ The tech stack is:
 
 - [x] Migrations + models for Company, Product, ProductImage, company members (owner / admin / member); taxonomy (19 sectors, KR + EU/EEA countries) in config, labels in 9 languages
 - [x] CRUD API endpoints with authorization policies (`/api/v1/manage/...`, public `/api/v1/companies/{slug}`)
-- [~] Image upload (logo, product images) with resizing to WebP variants; stored on the `MEDIA_DISK` (local `public` in dev; S3 to configure for production)
+- [x] Image upload (logo, product images) with resizing to WebP variants, capped at 8 MB and 6000 px; stored on the `MEDIA_DISK` (local `public` in dev; S3 driver installed, bucket + `AWS_*` values to set at deployment)
+- [x] URL slugs work for Korean names: Hangul is romanized (`삼성전자` → `samseongjeonja`) and legal-form markers like `(주)` are dropped
 - [x] **Company editing page** (mobile-first)
   - [x] Multi-section form: profile, description, contact info, products
-  - [x] Company writes in its own language → auto-translated to the other 8 via DeepL (queued job; `fake` driver in dev, set `TRANSLATION_DRIVER=deepl` + `DEEPL_KEY`)
+  - [x] Company writes in its own language → auto-translated to the other 8 via DeepL (queued job; `fake` driver in dev, set `TRANSLATION_DRIVER=deepl` + `DEEPL_KEY`; edits saved while a translation runs are never overwritten)
   - [x] Per-language tab to review / correct translations; corrected translations are never overwritten, clearing one hands it back to machine translation
   - [ ] Live preview of the public company page (for now: the published page itself)
 - [x] **Company page** (public, server-rendered and cached, hreflang alternates, "automatically translated" notes; contact details stay private)

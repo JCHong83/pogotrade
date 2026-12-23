@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasMachineTranslations;
+use App\Support\Slug;
 use Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -48,7 +49,7 @@ class Product extends Model
     /** Slug from the source-language name, unique within the company. */
     public function assignSlug(): void
     {
-        $base = Str::slug((string) $this->getTranslation('name', $this->sourceLocale(), false)) ?: 'product';
+        $base = Slug::make((string) $this->getTranslation('name', $this->sourceLocale(), false), 'product');
         $slug = $base;
 
         while (static::where('company_id', $this->company_id)->where('slug', $slug)->whereKeyNot($this->getKey())->exists()) {

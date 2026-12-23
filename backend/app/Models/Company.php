@@ -6,6 +6,7 @@ use App\Enums\CompanyRole;
 use App\Enums\CompanySize;
 use App\Enums\CompanyStatus;
 use App\Models\Concerns\HasMachineTranslations;
+use App\Support\Slug;
 use Database\Factories\CompanyFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -58,7 +59,7 @@ class Company extends Model
 
     public static function uniqueSlug(string $name): string
     {
-        $base = Str::slug($name) ?: 'company';
+        $base = Slug::make($name, 'company');
         if (in_array($base, self::RESERVED_SLUGS, true)) {
             $base .= '-company';
         }

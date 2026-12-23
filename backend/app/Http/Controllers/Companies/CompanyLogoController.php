@@ -14,7 +14,7 @@ class CompanyLogoController extends Controller
     public function store(Request $request, Company $company, ImageStore $images): EditableCompanyResource
     {
         Gate::authorize('update', $company);
-        $request->validate(['logo' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.config('media.max_upload_kb')]]);
+        $request->validate(['logo' => ImageStore::rules()]);
 
         $old = $company->logo_path;
         $company->logo_path = $images->store($request->file('logo'), "companies/{$company->id}/logo", 'logo');

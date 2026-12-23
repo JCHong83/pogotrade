@@ -36,6 +36,12 @@ it('rejects files that are not images', function () {
     ])->assertJsonValidationErrors('logo');
 });
 
+it('rejects images with too many pixels', function () {
+    $this->postJson("/api/v1/manage/companies/{$this->company->id}/logo", [
+        'logo' => UploadedFile::fake()->image('huge.png', 6001, 100),
+    ])->assertJsonValidationErrors('logo');
+});
+
 it('adds and removes product images, up to the limit', function () {
     $product = Product::factory()->for($this->company)->create();
     $url = "/api/v1/manage/products/{$product->id}/images";

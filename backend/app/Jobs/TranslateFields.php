@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Translation\Translator;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Machine-translates fields from a company's (or product's) source language
@@ -30,7 +31,12 @@ class TranslateFields implements ShouldQueue
             return; // deleted meanwhile
         }
 
-        foreach ($model->machineTranslationTargets($this->fields) as $locale => $texts) {
+        // 1. Call the translation service (slow: one request per language)
+        //    without holding anything, working from a snapshot of the source text.
+        $targets = $model->machineTranslationTargets($this->fields);
+        $results = [];
+
+        foreach ($targets as $locale => $texts) {
             $translated = $translator->translate(array_values($texts), $model->sourceLocale(), $locale);
 
             if ($translated === null) {
@@ -39,11 +45,30 @@ class TranslateFields implements ShouldQueue
 
             foreach (array_keys($texts) as $i => $field) {
                 if (isset($translated[$i])) {
-                    $model->putMachineTranslation($locale, $field, $translated[$i]);
+                    $results[$locale][$field] = $translated[$i];
                 }
             }
         }
 
-        $model->saveQuietly();
+        // 2. Apply the results to the current row, locked, so edits saved while
+        //    the service was working (new original text, corrections) are kept.
+        DB::transaction(function () use ($targets, $results) {
+            $current = $this->model->newQuery()->lockForUpdate()->find($this->model->getKey());
+            if (! $current) {
+                return;
+            }
+
+            foreach ($results as $locale => $texts) {
+                foreach ($texts as $field => $text) {
+                    // The original changed meanwhile: its own job translates the new text.
+                    if ($current->getTranslation($field, $current->sourceLocale(), false) !== $targets[$locale][$field]) {
+                        continue;
+                    }
+                    $current->putMachineTranslation($locale, $field, $text);
+                }
+            }
+
+            $current->saveQuietly();
+        });
     }
 }

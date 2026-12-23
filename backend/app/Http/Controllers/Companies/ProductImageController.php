@@ -18,7 +18,7 @@ class ProductImageController extends Controller
     public function store(Request $request, Product $product, ImageStore $images): EditableProductResource
     {
         Gate::authorize('update', $product->company);
-        $request->validate(['image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.config('media.max_upload_kb')]]);
+        $request->validate(['image' => ImageStore::rules()]);
 
         if ($product->images()->count() >= self::MAX_IMAGES) {
             throw ValidationException::withMessages(['image' => __('api.too_many_images', ['max' => self::MAX_IMAGES])]);

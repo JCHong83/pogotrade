@@ -20,4 +20,8 @@ return [
 
     'max_upload_kb' => 8192,
 
+    // Decoding needs ~4 bytes per pixel in memory, so cap the pixel size too:
+    // a small but highly compressed file can otherwise exhaust PHP's memory.
+    'max_dimension' => 6000,
+
 ];

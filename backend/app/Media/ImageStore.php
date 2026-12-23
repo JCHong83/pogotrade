@@ -9,6 +9,7 @@ use Illuminate\Support\Str;
 use Intervention\Image\Drivers\Gd\Driver;
 use Intervention\Image\Encoders\WebpEncoder;
 use Intervention\Image\ImageManager;
+use RuntimeException;
 
 /**
  * Stores uploaded images as resized WebP variants ("<base>-<variant>.webp").
@@ -23,6 +24,18 @@ class ImageStore
         $this->images = new ImageManager(Driver::class);
     }
 
+    /** @return list<string> validation rules for an uploaded image */
+    public static function rules(): array
+    {
+        $max = (int) config('media.max_dimension');
+
+        return [
+            'required', 'image', 'mimes:jpg,jpeg,png,webp',
+            'max:'.config('media.max_upload_kb'),
+            "dimensions:max_width={$max},max_height={$max}",
+        ];
+    }
+
     /** @return string the base path */
     public function store(UploadedFile $file, string $directory, string $preset): string
     {
@@ -33,7 +46,13 @@ class ImageStore
             $image = clone $source;
             $image = $fit === 'cover' ? $image->cover($width, $height) : $image->scaleDown($width, $height);
 
-            $this->disk()->put("{$base}-{$name}.webp", $image->encode(new WebpEncoder(quality: 82))->toString(), 'public');
+            // Visibility comes from the disk config: per-file ACLs are rejected by
+            // S3 buckets with "bucket owner enforced" ownership (the AWS default).
+            $path = "{$base}-{$name}.webp";
+            if (! $this->disk()->put($path, $image->encode(new WebpEncoder(quality: 82))->toString())) {
+                $this->delete($base, $preset);
+                throw new RuntimeException("Could not write {$path} to the media disk.");
+            }
         }
 
         return $base;
