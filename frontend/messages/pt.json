@@ -1,0 +1,24 @@
+{
+  "Metadata": {
+    "title": "Pogo Trade",
+    "description": "Liga empresas da Coreia e da Europa."
+  },
+  "Header": {
+    "companies": "Empresas",
+    "pricing": "Preços",
+    "login": "Entrar",
+    "signup": "Registar"
+  },
+  "Home": {
+    "headline": "Encontre parceiros e clientes entre a Coreia e a Europa",
+    "subheadline": "Um diretório claro de empresas, produtos e contactos, aberto a negócios de todas as dimensões.",
+    "cta": "Ver empresas"
+  },
+  "LanguageSwitcher": {
+    "label": "Idioma"
+  },
+  "NotFound": {
+    "title": "Página não encontrada",
+    "back": "Voltar ao início"
+  }
+}

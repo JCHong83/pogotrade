@@ -1,0 +1,24 @@
+{
+  "Metadata": {
+    "title": "Pogo Trade",
+    "description": "한국과 유럽의 기업을 연결합니다."
+  },
+  "Header": {
+    "companies": "기업",
+    "pricing": "요금제",
+    "login": "로그인",
+    "signup": "회원가입"
+  },
+  "Home": {
+    "headline": "한국과 유럽 간의 파트너와 고객을 찾으세요",
+    "subheadline": "모든 규모의 기업에 열려 있는 기업, 제품, 연락처 디렉터리입니다.",
+    "cta": "기업 둘러보기"
+  },
+  "LanguageSwitcher": {
+    "label": "언어"
+  },
+  "NotFound": {
+    "title": "페이지를 찾을 수 없습니다",
+    "back": "홈으로 돌아가기"
+  }
+}

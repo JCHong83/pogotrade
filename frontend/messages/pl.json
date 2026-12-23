@@ -1,0 +1,24 @@
+{
+  "Metadata": {
+    "title": "Pogo Trade",
+    "description": "Łączy firmy z Korei i Europy."
+  },
+  "Header": {
+    "companies": "Firmy",
+    "pricing": "Cennik",
+    "login": "Zaloguj się",
+    "signup": "Zarejestruj się"
+  },
+  "Home": {
+    "headline": "Znajdź partnerów i klientów między Koreą a Europą",
+    "subheadline": "Przejrzysty katalog firm, produktów i kontaktów, otwarty dla przedsiębiorstw każdej wielkości.",
+    "cta": "Przeglądaj firmy"
+  },
+  "LanguageSwitcher": {
+    "label": "Język"
+  },
+  "NotFound": {
+    "title": "Nie znaleziono strony",
+    "back": "Wróć na stronę główną"
+  }
+}

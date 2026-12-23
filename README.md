@@ -1,0 +1,49 @@
+# Pogo Trade
+
+B2B directory and contact platform connecting companies in Korea and Europe.
+Concept and build plan: [docs/PogoTrade.md](docs/PogoTrade.md).
+
+## Structure
+
+- `frontend/` — Next.js 16 (TypeScript, Tailwind, next-intl)
+- `backend/` — Laravel 13 JSON API (PHP 8.4, runs in Docker)
+- `compose.yaml` — local services: backend, queue worker, PostgreSQL, Redis, Meilisearch, Mailpit
+
+## Requirements
+
+- Docker with the Compose plugin (no local PHP needed)
+- Node.js 24 and pnpm
+
+## First run
+
+```sh
+make setup          # env file, composer install, app key, migrations, pnpm install
+cd frontend && pnpm dev
+```
+
+- Frontend: http://localhost:3000 (redirects to the browser's language)
+- API: http://localhost:8000/api/v1
+- Mailpit (outgoing email): http://localhost:8025
+- Meilisearch: http://localhost:7700
+
+## Everyday commands
+
+```sh
+make up / make down
+make check          # database, Redis, Meilisearch, queue → email (see Mailpit)
+make artisan c="migrate"
+make composer c="require vendor/package"
+make test           # Pest tests + frontend i18n/type checks
+make lint           # Pint, Larastan, ESLint, Prettier
+```
+
+## Languages
+
+English (default), Korean, Italian, German, French, Spanish, Portuguese, Dutch, Polish.
+
+- Frontend UI strings: `frontend/messages/<locale>.json`. `pnpm i18n:check` fails if any
+  locale is missing a key from `en.json` (runs in CI).
+- Backend: the API reads `Accept-Language` and answers (errors, validation, emails) in that
+  language; translations in `backend/lang/`.
+- The locale list lives in `frontend/src/i18n/routing.ts` and `backend/config/app.php`
+  (`supported_locales`): keep them in sync.

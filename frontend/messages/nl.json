@@ -1,0 +1,24 @@
+{
+  "Metadata": {
+    "title": "Pogo Trade",
+    "description": "Verbindt bedrijven in Korea en Europa."
+  },
+  "Header": {
+    "companies": "Bedrijven",
+    "pricing": "Prijzen",
+    "login": "Inloggen",
+    "signup": "Registreren"
+  },
+  "Home": {
+    "headline": "Vind partners en klanten tussen Korea en Europa",
+    "subheadline": "Een overzichtelijke gids van bedrijven, producten en contacten, open voor bedrijven van elke omvang.",
+    "cta": "Bedrijven bekijken"
+  },
+  "LanguageSwitcher": {
+    "label": "Taal"
+  },
+  "NotFound": {
+    "title": "Pagina niet gevonden",
+    "back": "Terug naar home"
+  }
+}

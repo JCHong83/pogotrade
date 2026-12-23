@@ -1,0 +1,24 @@
+{
+  "Metadata": {
+    "title": "Pogo Trade",
+    "description": "Verbindet Unternehmen in Korea und Europa."
+  },
+  "Header": {
+    "companies": "Unternehmen",
+    "pricing": "Preise",
+    "login": "Anmelden",
+    "signup": "Registrieren"
+  },
+  "Home": {
+    "headline": "Finden Sie Partner und Kunden zwischen Korea und Europa",
+    "subheadline": "Ein übersichtliches Verzeichnis von Unternehmen, Produkten und Kontakten – offen für Firmen jeder Größe.",
+    "cta": "Unternehmen durchsuchen"
+  },
+  "LanguageSwitcher": {
+    "label": "Sprache"
+  },
+  "NotFound": {
+    "title": "Seite nicht gefunden",
+    "back": "Zur Startseite"
+  }
+}

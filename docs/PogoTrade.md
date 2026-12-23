@@ -1,0 +1,185 @@
+# Pogo Trade
+
+Pogo Trade is a web app for companies in Korea and Europe that need to gain visibility and contact potential customer and partners. The mission is to offer visibility to all companies, small and big, ease of lead search through a clean database, lower cold outreach barries through ease of communication.
+
+### Structure
+
+The platform is structured like this:
+
+- Landing page
+
+- Companies list page with search and filtering functionality
+
+- Company page > Products page > Contact page
+
+- Company editing page
+
+- Company dashboard
+
+- Admin Dashboard
+
+- Login/Signup page
+
+- Pricing and Subscription page
+
+### Tech Stack
+
+The tech stack is:
+
+- Next JS - TypeScript
+
+- Custom Backend
+
+## Build Plan
+
+### Architecture Overview
+
+```
+┌──────────────────────────┐        REST / JSON         ┌──────────────────────────────┐
+│  Frontend — Next.js (TS) │  ───────────────────────▶  │  Backend — Laravel (API)     │
+│  - SSR/SSG public pages  │  ◀───────────────────────  │  - Sanctum auth              │
+│  - App pages (dashboard) │      WebSocket (Reverb)    │  - Cashier (subscriptions)   │
+│  - i18n: 9 locales       │                            │  - Scout (search)            │
+└──────────────────────────┘                            │  - Queues / Mail / Notifs    │
+                                                        │  - Filament (admin panel)    │
+                                                        └──────────────┬───────────────┘
+                                                                       │
+                     ┌──────────────┬──────────────┬───────────────────┼──────────────┐
+                     ▼              ▼              ▼                   ▼              ▼
+                PostgreSQL       Redis        Meilisearch        S3 storage     Payment provider
+               (main data)   (cache/queues)  (company search)  (logos, images)   (Stripe)       
+```
+
+- **Frontend:** Next.js App Router, TypeScript, Tailwind, `next-intl` for localized routing (`/en`, `/ko`, `/it`, `/de`, `/fr`, `/es`, `/pt`, `/nl`, `/pl`).
+- **Backend:** Laravel as a pure JSON API (no Blade views except the admin panel).
+- **Translation:** DeepL API (supports all 9 languages) for machine-translating company content.
+- **Types:** generate TypeScript types from the API (OpenAPI spec via Scribe or Scramble) so frontend and backend stay in sync.
+
+### Core Data Model
+
+- **User** — name, email, password, locale, role (`member`, `company_admin`, `platform_admin`)
+- **Company** — name, slug, country (KR / EU country), industry, size, description, logo, website, verified flag, visibility status, source locale
+  - Translatable fields (name, description, product texts) stored per locale as JSON columns (`spatie/laravel-translatable`), each marked as *original*, *machine-translated* or *edited by company*
+- **CompanyMember** — user ↔ company, role within company
+- **Product** — company, name, description, category, images, tags
+- **Category / Industry / Tag** — taxonomy used for filtering
+- **Conversation / Message** — company-to-company contact threads
+- **ContactRequest** — first-contact message from the Contact page (before a thread is accepted)
+- **Subscription / Plan** — tier, limits (e.g. contacts per month, products listed, featured placement)
+- **ProfileView / Event** — analytics for the company dashboard
+
+---
+
+### Phase 0 — Foundations (Week 1)
+
+- [ ] Finalize scope of MVP vs. later features
+- [ ] Confirm Stripe account setup (EU entity, card payments from KR and EU customers)
+- [ ] Lock launch languages: English (default/fallback), Korean, Italian, German, French, Spanish, Portuguese, Dutch, Polish
+- [ ] Glossary of key terms (industries, categories, UI wording) to keep translations consistent
+- [ ] Wireframes for all pages listed in *Structure*
+- [ ] Define subscription tiers and what each unlocks
+
+### Phase 1 — Project Setup (Week 1–2)
+
+- [x] Monorepo: `/frontend` (Next.js) and `/backend` (Laravel)
+- [x] Docker Compose for local dev: PostgreSQL, Redis, Meilisearch, Mailpit
+- [x] Linting / formatting: ESLint + Prettier (FE), Pint + Larastan (BE)
+- [x] CI pipeline: lint, type-check, tests on every PR
+- [ ] Environments: local, staging, production
+- [x] i18n scaffolding in Next.js: locale routing, language switcher, browser-language detection
+- [ ] Translation workflow for UI strings: JSON message files per locale, managed in a translation tool (e.g. Crowdin / Tolgee / Lokalise), CI check for missing keys
+- [x] Backend localization: API errors, validation messages and emails in all 9 languages
+- [ ] Locale-aware formatting: dates, numbers, currency (EUR / KRW)
+- [x] Fonts: Inter (Latin + Latin-extended for Polish/Portuguese) and Noto Sans KR
+- [ ] Layout tested with long German strings (once real pages exist)
+
+### Phase 2 — Authentication & Accounts (Week 2–3)
+
+- [ ] **Login / Signup page**
+  - [ ] Email + password signup, email verification
+  - [ ] Password reset
+  - [ ] Optional: Google / Kakao / Naver login (Laravel Socialite)
+- [ ] Sanctum SPA auth (cookie-based) between Next.js and Laravel
+- [ ] Roles & policies (member, company admin, platform admin)
+- [ ] Onboarding flow: after signup → create or join a company
+
+### Phase 3 — Companies & Products (Week 3–5)
+
+- [ ] Migrations + models for Company, Product, taxonomy
+- [ ] CRUD API endpoints with authorization policies
+- [ ] Image upload (logo, product images) to S3 with resizing
+- [ ] **Company editing page**
+  - [ ] Multi-section form: profile, description, contact info, products
+  - [ ] Company writes in its own language → auto-translated to the other 8 via DeepL (queued job)
+  - [ ] Per-language tab to review / correct translations
+  - [ ] Live preview of the public company page
+- [ ] **Company page** (public, SSR, SEO-friendly)
+- [ ] **Products page** (list + product detail)
+
+### Phase 4 — Directory, Search & Filtering (Week 5–6)
+
+- [ ] Index companies and products in Meilisearch via Laravel Scout
+- [ ] **Companies list page**
+  - [ ] Full-text search in all 9 languages (one index per locale, or localized fields per document)
+  - [ ] Taxonomy (industries, categories) translated, so filters display in the user's language
+  - [ ] Filters: country, industry, company size, product category, verified
+  - [ ] Sorting, pagination, URL-synced filter state
+- [ ] Featured / promoted companies slot (tied to subscription)
+
+### Phase 5 — Contact & Communication (Week 6–8)
+
+- [ ] **Contact page**: structured first-contact form (purpose, message, attachments)
+- [ ] Contact request inbox: accept / decline
+- [ ] Conversations between companies after acceptance
+- [ ] Real-time messages via Laravel Reverb (WebSockets)
+- [ ] Email notifications for new requests/messages (queued)
+- [ ] Spam & abuse protection: rate limits, report button, contact limits per plan
+- [ ] Message translation: "Translate" button on each message (DeepL), original always kept visible
+
+### Phase 6 — Company Dashboard (Week 8–9)
+
+- [ ] **Company dashboard**
+  - [ ] Overview: profile views, search appearances, contact requests
+  - [ ] Inbox shortcut and pending requests
+  - [ ] Profile completeness score
+  - [ ] Team members management (invite / remove)
+  - [ ] Current plan and usage limits
+
+### Phase 7 — Pricing & Subscriptions (Week 9–10)
+
+- [ ] **Pricing and Subscription page** (public, plan comparison)
+- [ ] Checkout + billing portal (Laravel Cashier for Stripe; Stripe Checkout and invoices localized to the customer's language)
+- [ ] Webhooks: activation, renewal, cancellation, failed payment
+- [ ] Feature gating middleware based on plan limits
+- [ ] Invoices / receipts (VAT handling for EU, Korean tax invoice if required)
+
+### Phase 8 — Admin Dashboard (Week 10–11)
+
+- [ ] **Admin dashboard** built with Filament
+  - [ ] Manage users, companies, products, taxonomy
+  - [ ] Company verification workflow
+  - [ ] Moderation queue for reported content / messages
+  - [ ] Subscription overview and revenue metrics
+  - [ ] Platform analytics (signups, active companies, contacts sent)
+
+### Phase 9 — Landing Page & Marketing (Week 11–12)
+
+- [ ] **Landing page** (all 9 languages): value proposition, featured companies, CTA to signup
+- [ ] SEO: localized metadata, `hreflang` tags, per-locale sitemaps, Open Graph, structured data for company pages
+- [ ] Analytics (Plausible / GA) with cookie consent
+
+### Phase 10 — Launch Readiness (Week 12–13)
+
+- [ ] Legal: Terms of Service, Privacy Policy, GDPR (EU) and PIPA (Korea) compliance — translated professionally into all 9 languages, not by machine
+- [ ] Data export / account deletion
+- [ ] Tests: feature tests (Pest) on backend, Playwright end-to-end on key flows
+- [ ] Error monitoring (Sentry) and uptime checks
+- [ ] Deployment: Laravel on Forge / Cloud, Next.js on Vercel; backups for DB and storage
+- [ ] Seed directory with initial companies before public launch
+
+### Post-MVP Ideas
+
+- Lead lists / saved searches with alerts
+- Company verification badges via business registration lookup
+- Additional languages (e.g. Swedish, Czech, Romanian, Japanese)
+- Public API for partners
