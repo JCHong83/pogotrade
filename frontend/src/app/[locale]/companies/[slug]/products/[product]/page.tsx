@@ -3,11 +3,13 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { MachineNote } from "@/components/company/machine-note";
+import { JsonLd } from "@/components/json-ld";
 import { Badge } from "@/components/ui/badge";
 import { RemoteImage } from "@/components/ui/remote-image";
 import { Spinner } from "@/components/ui/spinner";
 import { Link } from "@/i18n/navigation";
-import { type Locale, locales } from "@/i18n/routing";
+import type { Locale } from "@/i18n/routing";
+import { absolute, alternates, openGraph } from "@/lib/site";
 import { getCompany, getProduct } from "@/lib/server-api";
 
 type Props = PageProps<"/[locale]/companies/[slug]/products/[product]">;
@@ -17,15 +19,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await getProduct(slug, productSlug, locale);
   if (!product) return {};
 
+  const title = `${product.name} · ${product.company?.name}`;
+  const description = product.description?.slice(0, 160);
+
   return {
-    title: `${product.name} · ${product.company?.name}`,
-    description: product.description?.slice(0, 160),
-    alternates: {
-      languages: Object.fromEntries(
-        locales.map((l) => [l, `/${l}/companies/${slug}/products/${productSlug}`]),
-      ),
-    },
-    openGraph: { images: product.images[0] ? [product.images[0].large] : [] },
+    title,
+    description,
+    alternates: alternates(locale, `/companies/${slug}/products/${productSlug}`),
+    openGraph: openGraph(locale, {
+      title,
+      description,
+      ...(product.images[0] ? { images: [product.images[0].large] } : {}),
+    }),
   };
 }
 
@@ -49,6 +54,22 @@ async function ProductDetails({ params }: Props) {
 
   return (
     <article className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-12 lg:grid lg:grid-cols-2 lg:gap-10">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: product.name,
+          url: absolute(`/${locale}/companies/${slug}/products/${productSlug}`),
+          ...(product.description ? { description: product.description } : {}),
+          ...(product.images.length ? { image: product.images.map((i) => i.large) } : {}),
+          ...(product.sector ? { category: product.sector.label } : {}),
+          manufacturer: {
+            "@type": "Organization",
+            name: company.name,
+            url: absolute(`/${locale}/companies/${slug}`),
+          },
+        }}
+      />
       <Link
         href={`/companies/${slug}`}
         className="self-start py-2 text-sm underline underline-offset-4 lg:col-span-2"

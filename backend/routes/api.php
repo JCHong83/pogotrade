@@ -19,6 +19,8 @@ use App\Http\Controllers\Companies\TaxonomyController;
 use App\Http\Controllers\Dashboard\DashboardController;
 use App\Http\Controllers\Messaging\ContactController;
 use App\Http\Controllers\Messaging\ConversationController;
+use App\Http\Controllers\Site\HomeController;
+use App\Http\Controllers\Site\SitemapController;
 use App\Http\Controllers\Team\InvitationController;
 use App\Http\Controllers\Team\TeamController;
 use Illuminate\Support\Facades\Route;
@@ -47,6 +49,9 @@ Route::prefix('v1')->group(function () {
     // Public directory data
     Route::get('/taxonomy', TaxonomyController::class);
     Route::get('/plans', PlansController::class);
+    Route::get('/home', HomeController::class);
+    Route::get('/sitemap', [SitemapController::class, 'index']);
+    Route::get('/sitemap/companies', [SitemapController::class, 'companies']);
     Route::get('/companies', DirectoryController::class)->middleware('throttle:120,1');
     Route::get('/companies/{slug}', [PublicCompanyController::class, 'show']);
     Route::get('/companies/{slug}/products/{productSlug}', [PublicCompanyController::class, 'product']);

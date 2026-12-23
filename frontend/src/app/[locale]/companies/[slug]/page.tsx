@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { CompanyLogo } from "@/components/company/company-logo";
 import { MachineNote } from "@/components/company/machine-note";
+import { JsonLd } from "@/components/json-ld";
 import { RevealContact } from "@/components/company/reveal-contact";
 import { TrackView } from "@/components/stats/track";
 import { Badge } from "@/components/ui/badge";
@@ -11,9 +12,10 @@ import { buttonClass } from "@/components/ui/button";
 import { RemoteImage } from "@/components/ui/remote-image";
 import { Spinner } from "@/components/ui/spinner";
 import { Link } from "@/i18n/navigation";
-import { type Locale, locales } from "@/i18n/routing";
+import type { Locale } from "@/i18n/routing";
 import { countryName, flag } from "@/lib/regions";
 import { getCompany } from "@/lib/server-api";
+import { absolute, alternates, openGraph } from "@/lib/site";
 
 export async function generateMetadata({
   params,
@@ -22,13 +24,18 @@ export async function generateMetadata({
   const company = await getCompany(slug, locale);
   if (!company) return {};
 
+  const description = company.tagline ?? company.description?.slice(0, 160);
+
   return {
     title: company.name,
-    description: company.tagline ?? company.description?.slice(0, 160),
-    alternates: {
-      languages: Object.fromEntries(locales.map((l) => [l, `/${l}/companies/${slug}`])),
-    },
-    openGraph: { title: company.name, images: company.logo ? [company.logo.lg] : [] },
+    description,
+    alternates: alternates(locale, `/companies/${slug}`),
+    openGraph: openGraph(locale, {
+      title: company.name,
+      description,
+      // Without a logo, the site's own image (opengraph-image.tsx) is used.
+      ...(company.logo ? { images: [company.logo.lg] } : {}),
+    }),
   };
 }
 
@@ -55,8 +62,64 @@ async function CompanyProfile({ params }: PageProps<"/[locale]/companies/[slug]"
     company.founded_year && t("founded", { year: company.founded_year }),
   ].filter(Boolean) as string[];
 
+  const url = absolute(`/${locale}/companies/${slug}`);
+  const country = countryName(company.country, locale);
+  const tDirectory = await getTranslations({ locale: locale as Locale, namespace: "Directory" });
+
   return (
     <article className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-4 py-6 sm:px-6 sm:py-12">
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "@id": url,
+            name: company.name,
+            url,
+            ...(company.description || company.tagline
+              ? { description: company.description ?? company.tagline }
+              : {}),
+            ...(company.logo ? { logo: company.logo.lg } : {}),
+            ...(company.website ? { sameAs: [company.website] } : {}),
+            ...(company.founded_year ? { foundingDate: String(company.founded_year) } : {}),
+            address: {
+              "@type": "PostalAddress",
+              addressCountry: company.country,
+              ...(company.city ? { addressLocality: company.city } : {}),
+              ...(company.address ? { streetAddress: company.address } : {}),
+            },
+            ...(company.products.length
+              ? {
+                  makesOffer: company.products.map((p) => ({
+                    "@type": "Offer",
+                    itemOffered: {
+                      "@type": "Product",
+                      name: p.name,
+                      url: `${url}/products/${p.slug}`,
+                    },
+                  })),
+                }
+              : {}),
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { name: tDirectory("title"), path: "/companies" },
+              {
+                name: tDirectory("titleCountry", { country }),
+                path: `/companies?country=${company.country}`,
+              },
+              { name: company.name, path: `/companies/${slug}` },
+            ].map((item, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: item.name,
+              item: absolute(`/${locale}${item.path}`),
+            })),
+          },
+        ]}
+      />
       <header className="flex flex-col gap-5">
         <div className="flex items-start gap-4">
           <CompanyLogo

@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { IntervalSwitch } from "./interval-switch";
+import { track } from "@/lib/analytics";
 
 export function BillingPage() {
   return (
@@ -181,6 +182,7 @@ function Upgrade({ billing, plans }: { billing: Billing; plans: Plans }) {
         `/manage/companies/${billing.company.id}/checkout`,
         { method: "POST", body: { interval } },
       );
+      track("Checkout", { interval });
       window.location.assign(data.url);
     } catch (e) {
       setError(e instanceof ApiError ? e.message : tAuth("errors.generic"));

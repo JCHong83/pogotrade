@@ -10,6 +10,7 @@ import { AuthHeading } from "./auth-heading";
 import { useAuth } from "./auth-provider";
 import { RedirectIfAuthenticated } from "./guards";
 import { useFormSubmit } from "./use-form";
+import { track } from "@/lib/analytics";
 
 export function SignupForm() {
   const t = useTranslations("Auth");
@@ -34,6 +35,7 @@ export function SignupForm() {
           locale,
         },
       });
+      track("Signup");
       router.replace("/verify-email");
       setUser(data);
     }, t("errors.generic"));

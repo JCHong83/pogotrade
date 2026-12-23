@@ -14,9 +14,49 @@
     "inbox": "Postfach"
   },
   "Home": {
-    "headline": "Finden Sie Partner und Kunden zwischen Korea und Europa",
-    "subheadline": "Ein übersichtliches Verzeichnis von Unternehmen, Produkten und Kontakten – offen für Firmen jeder Größe.",
-    "cta": "Unternehmen durchsuchen"
+    "metaTitle": "Pogo Trade · B2B-Verzeichnis für Korea und Europa",
+    "metaDescription": "Finden Sie Lieferanten, Käufer und Partner zwischen Korea und Europa. Suchen Sie Unternehmen nach Land und Branche und kontaktieren Sie sie direkt.",
+    "eyebrow": "Korea ⇄ Europa",
+    "headline": "Partner und Kunden zwischen Korea und Europa finden",
+    "subheadline": "Ein übersichtliches Verzeichnis von Unternehmen, Produkten und Kontakten, offen für Unternehmen jeder Größe.",
+    "searchLabel": "Unternehmen suchen",
+    "searchPlaceholder": "Unternehmen, Produkt oder Branche",
+    "search": "Suchen",
+    "ctaSignup": "Kostenloses Unternehmensprofil erstellen",
+    "cta": "Unternehmen ansehen",
+    "stats": "{companies, plural, one {# Unternehmen} other {# Unternehmen}} in {countries, plural, one {# Land} other {# Ländern}}",
+    "browseTitle": "Nach Land und Branche stöbern",
+    "featuredTitle": "Ausgewählte Unternehmen",
+    "howTitle": "So funktioniert es",
+    "steps": {
+      "find": {
+        "title": "Die richtigen Unternehmen finden",
+        "text": "Durchsuchen Sie das Verzeichnis nach Land, Branche und Produkt. Profile zeigen, was ein Unternehmen herstellt und wo es sitzt."
+      },
+      "contact": {
+        "title": "Direkt Kontakt aufnehmen",
+        "text": "Senden Sie eine Kontaktanfrage aus Ihrem Unternehmensprofil. Nach der Annahme schreiben Sie im gemeinsamen Postfach mit Ihrem Team."
+      },
+      "languages": {
+        "title": "In Ihrer Sprache lesen",
+        "text": "Die Website gibt es in neun Sprachen, und Profile von Pro-Unternehmen werden automatisch übersetzt."
+      }
+    },
+    "korea": {
+      "title": "Für koreanische Unternehmen",
+      "one": "Von Käufern und Händlern in der ganzen EU gefunden werden",
+      "two": "Produkte in europäischen Sprachen präsentieren",
+      "three": "Anfragen gemeinsam im Team beantworten"
+    },
+    "europe": {
+      "title": "Für europäische Unternehmen",
+      "one": "Koreanische Hersteller und Lieferanten nach Branche finden",
+      "two": "Ohne Zwischenhändler Kontakt aufnehmen",
+      "three": "Profile in der eigenen Sprache lesen"
+    },
+    "claimTitle": "Ist Ihr Unternehmen schon im Verzeichnis?",
+    "claimText": "Viele Unternehmen stehen bereits aus öffentlichen Registern im Verzeichnis. Registrieren Sie sich mit Ihrer geschäftlichen E-Mail-Adresse, um Ihr Profil kostenlos zu übernehmen und aktuell zu halten.",
+    "seePricing": "Tarife und Preise ansehen"
   },
   "LanguageSwitcher": {
     "label": "Sprache"
@@ -539,5 +579,13 @@
       "other": "Nicht bezahlt"
     },
     "viewInvoice": "Ansehen"
+  },
+  "Footer": {
+    "tagline": "Das B2B-Verzeichnis für den Handel zwischen Korea und Europa.",
+    "site": "Pogo Trade",
+    "directory": "Unternehmensverzeichnis",
+    "pricing": "Preise",
+    "signup": "Registrieren",
+    "countries": "Unternehmen nach Land"
   }
 }

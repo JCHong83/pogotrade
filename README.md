@@ -55,6 +55,13 @@ Composer is told to ignore one advisory, `PKSA-fzw3-cjhk-3239` (openspout's spre
 because Filament 5 still requires openspout 4. The panel never reads uploaded spreadsheets; remove
 the ignore in `backend/composer.json` once Filament allows openspout 5.16.1 or later.
 
+## SEO and analytics
+
+Set `NEXT_PUBLIC_SITE_URL` in `frontend/.env.local` to the public origin in production: canonical
+URLs, `hreflang` links, sitemaps (`/sitemap.xml`) and sharing images are built from it.
+Analytics use Plausible and stay off until `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` is set (no cookies, so
+no consent banner).
+
 ## Development accounts
 
 After `make artisan c="db:seed"` (password `password` for both):

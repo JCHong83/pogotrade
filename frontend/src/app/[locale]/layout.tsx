@@ -3,9 +3,12 @@ import { Inter, Noto_Sans_KR } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Analytics } from "@/components/analytics";
 import { AuthProvider } from "@/components/auth/auth-provider";
+import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { isLocale, locales } from "@/i18n/routing";
+import { openGraph, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Latin-ext covers Polish, Portuguese, etc. Korean is loaded on demand.
@@ -21,12 +24,14 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   if (!isLocale(locale)) return {};
   const t = await getTranslations({ locale, namespace: "Metadata" });
 
+  // No alternates here: each public page declares its own canonical URL and
+  // hreflang links (lib/site.ts), so they never point to another page.
   return {
+    metadataBase: new URL(SITE_URL),
     title: { default: t("title"), template: `%s · ${t("title")}` },
     description: t("description"),
-    alternates: {
-      languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])),
-    },
+    openGraph: openGraph(locale),
+    twitter: { card: "summary_large_image" },
   };
 }
 
@@ -42,8 +47,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <AuthProvider>
             <Header />
             <main className="flex flex-1 flex-col">{children}</main>
+            <Footer />
           </AuthProvider>
         </NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   );

@@ -153,7 +153,7 @@ The tech stack is:
   - [x] Taxonomy translated, so filters display in the user's language
   - [x] Filters: country, sector (matches a company's own sector or its products' categories), company size, verified; counts per option
   - [x] Sorting (best match / recommended, name, newest), pagination, URL-synced filter state
-- [~] Indexable directory views per country and sector (`/companies?country=DE&sector=electronics` gets its own title, canonical URL and hreflang; other searches are `noindex`). Per-locale sitemaps listing them come with Phase 9
+- [x] Indexable directory views per country and sector (`/companies?country=DE&sector=electronics` gets its own title, canonical URL and hreflang; other searches are `noindex`). They are listed in the per-locale sitemaps (Phase 9)
 - [ ] Cross-language matching (an Italian-only profile isn't found by a German search): comes with the paid features below, automatic profile translation and AI search
 - [ ] Featured / promoted companies slot (tied to subscription, later)
 
@@ -206,9 +206,9 @@ Plans (decided December 2026): **Free** and **Pro**, €29 a month or €290 a y
 
 ### Phase 9 — Landing Page & Marketing (Week 11–12)
 
-- [ ] **Landing page** (all 9 languages): value proposition, featured companies, CTA to signup
-- [ ] SEO: localized metadata, `hreflang` tags, per-locale sitemaps, Open Graph, structured data for company pages
-- [ ] Analytics (Plausible / GA) with cookie consent
+- [x] **Landing page** (all 9 languages): value proposition, search, country and sector shortcuts, featured companies (verified first, then the most complete profiles, alternating Korea and Europe; suspended and draft profiles never), how it works, a section for each side, claim and sign-up calls to action; a site footer with links to the main country directories
+- [x] SEO: localized titles and descriptions; each public page declares its own canonical URL and `hreflang` alternates (with `x-default` → English) and private pages are `noindex`; per-locale sitemaps (`/sitemap.xml` indexes `/sitemaps/<locale>.xml` with the home, pricing and every directory view that has companies, and `/sitemaps/<locale>-companies-<n>.xml` with company and product pages, 1,000 companies each, every URL with its language alternates); `robots.txt`; Open Graph and Twitter cards with a site sharing image (company logos and product photos where they exist); JSON-LD: WebSite with search on the home page, Organization and breadcrumbs on company pages, Product on product pages
+- [x] Analytics: Plausible (cookieless, so no consent banner needed), off until `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` is set; page views plus conversion events (Signup, Company created, Claim, Contact request, Checkout), never with personal data
 
 ### Phase 10 — Launch Readiness (Week 12–13)
 

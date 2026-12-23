@@ -14,9 +14,49 @@
     "inbox": "Mensagens"
   },
   "Home": {
+    "metaTitle": "Pogo Trade · Diretório B2B entre a Coreia e a Europa",
+    "metaDescription": "Encontre fornecedores, compradores e parceiros entre a Coreia e a Europa. Pesquise empresas por país e setor e contacte-as diretamente.",
+    "eyebrow": "Coreia ⇄ Europa",
     "headline": "Encontre parceiros e clientes entre a Coreia e a Europa",
-    "subheadline": "Um diretório claro de empresas, produtos e contactos, aberto a negócios de todas as dimensões.",
-    "cta": "Ver empresas"
+    "subheadline": "Um diretório claro de empresas, produtos e contactos, aberto a empresas de todas as dimensões.",
+    "searchLabel": "Pesquisar empresas",
+    "searchPlaceholder": "Empresa, produto ou setor",
+    "search": "Pesquisar",
+    "ctaSignup": "Criar um perfil de empresa gratuito",
+    "cta": "Ver empresas",
+    "stats": "{companies, plural, one {# empresa} other {# empresas}} em {countries, plural, one {# país} other {# países}}",
+    "browseTitle": "Explorar por país e setor",
+    "featuredTitle": "Empresas em destaque",
+    "howTitle": "Como funciona",
+    "steps": {
+      "find": {
+        "title": "Encontre as empresas certas",
+        "text": "Pesquise o diretório por país, setor e produto. Os perfis mostram o que uma empresa fabrica e onde está."
+      },
+      "contact": {
+        "title": "Contacte diretamente",
+        "text": "Envie um pedido de contacto a partir do perfil da sua empresa. Depois de aceite, conversam numa caixa de entrada partilhada com a sua equipa."
+      },
+      "languages": {
+        "title": "Leia na sua língua",
+        "text": "O site está disponível em nove línguas, e os perfis das empresas Pro são traduzidos automaticamente."
+      }
+    },
+    "korea": {
+      "title": "Para empresas coreanas",
+      "one": "Seja encontrado por compradores e distribuidores em toda a UE",
+      "two": "Apresente os seus produtos em línguas europeias",
+      "three": "Responda a pedidos com a sua equipa"
+    },
+    "europe": {
+      "title": "Para empresas europeias",
+      "one": "Encontre fabricantes e fornecedores coreanos por setor",
+      "two": "Contacte-os sem intermediários",
+      "three": "Leia os perfis na sua língua"
+    },
+    "claimTitle": "A sua empresa já está no diretório?",
+    "claimText": "Muitas empresas já estão no diretório a partir de registos públicos. Registe-se com o seu email profissional para reivindicar o perfil gratuitamente e mantê-lo atualizado.",
+    "seePricing": "Ver planos e preços"
   },
   "LanguageSwitcher": {
     "label": "Idioma"
@@ -539,5 +579,13 @@
       "other": "Não paga"
     },
     "viewInvoice": "Ver"
+  },
+  "Footer": {
+    "tagline": "O diretório B2B para o comércio entre a Coreia e a Europa.",
+    "site": "Pogo Trade",
+    "directory": "Diretório de empresas",
+    "pricing": "Preços",
+    "signup": "Registar",
+    "countries": "Empresas por país"
   }
 }

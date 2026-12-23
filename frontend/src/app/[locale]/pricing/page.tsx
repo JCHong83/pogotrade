@@ -3,7 +3,8 @@ import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { PricingTable } from "@/components/billing/pricing-table";
 import { Spinner } from "@/components/ui/spinner";
-import { type Locale, locales } from "@/i18n/routing";
+import type { Locale } from "@/i18n/routing";
+import { alternates, openGraph } from "@/lib/site";
 import { getPlans } from "@/lib/server-api";
 
 export async function generateMetadata({
@@ -14,7 +15,8 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("subtitle"),
-    alternates: { languages: Object.fromEntries(locales.map((l) => [l, `/${l}/pricing`])) },
+    alternates: alternates(locale, "/pricing"),
+    openGraph: openGraph(locale, { title: t("title"), description: t("subtitle") }),
   };
 }
 

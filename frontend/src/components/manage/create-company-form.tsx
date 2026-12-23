@@ -12,6 +12,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { useFormSubmit } from "@/components/auth/use-form";
 import { useOptions } from "./options";
 import { useTaxonomy } from "./use-taxonomy";
+import { track } from "@/lib/analytics";
 
 export function CreateCompanyForm() {
   const t = useTranslations("Manage");
@@ -44,6 +45,7 @@ export function CreateCompanyForm() {
             source_locale: form.get("source_locale"),
           },
         });
+        track("Company created");
         router.replace(`/manage/companies/${data.id}/edit`);
       } catch (e) {
         if (e instanceof ApiError && e.status === 409 && typeof e.body.claim_slug === "string") {

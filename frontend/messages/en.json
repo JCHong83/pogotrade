@@ -14,9 +14,49 @@
     "inbox": "Inbox"
   },
   "Home": {
+    "metaTitle": "Pogo Trade · B2B directory for Korea and Europe",
+    "metaDescription": "Find suppliers, buyers and partners between Korea and Europe. Search companies by country and sector, and contact them directly.",
+    "eyebrow": "Korea ⇄ Europe",
     "headline": "Find partners and customers between Korea and Europe",
     "subheadline": "A clean directory of companies, products and contacts, open to businesses of every size.",
-    "cta": "Browse companies"
+    "searchLabel": "Search companies",
+    "searchPlaceholder": "Company, product or sector",
+    "search": "Search",
+    "ctaSignup": "Create a free company profile",
+    "cta": "Browse companies",
+    "stats": "{companies, plural, one {# company} other {# companies}} in {countries, plural, one {# country} other {# countries}}",
+    "browseTitle": "Browse by country and sector",
+    "featuredTitle": "Featured companies",
+    "howTitle": "How it works",
+    "steps": {
+      "find": {
+        "title": "Find the right companies",
+        "text": "Search the directory by country, sector and product. Profiles show what a company makes and where it is."
+      },
+      "contact": {
+        "title": "Get in touch directly",
+        "text": "Send a contact request from your company profile. Once it's accepted, you talk in a shared inbox with your team."
+      },
+      "languages": {
+        "title": "Read it in your language",
+        "text": "The site works in nine languages, and Pro companies' profiles are translated automatically."
+      }
+    },
+    "korea": {
+      "title": "For Korean companies",
+      "one": "Be found by buyers and distributors across the EU",
+      "two": "Present your products in European languages",
+      "three": "Answer requests together with your team"
+    },
+    "europe": {
+      "title": "For European companies",
+      "one": "Find Korean manufacturers and suppliers by sector",
+      "two": "Contact them without intermediaries",
+      "three": "Read profiles in your own language"
+    },
+    "claimTitle": "Is your company already listed?",
+    "claimText": "Many companies are already in the directory from public registers. Sign up with your work email to claim your profile for free and keep it up to date.",
+    "seePricing": "See plans and pricing"
   },
   "LanguageSwitcher": {
     "label": "Language"
@@ -539,5 +579,13 @@
       "other": "Not paid"
     },
     "viewInvoice": "View"
+  },
+  "Footer": {
+    "tagline": "The B2B directory for trade between Korea and Europe.",
+    "site": "Pogo Trade",
+    "directory": "Company directory",
+    "pricing": "Pricing",
+    "signup": "Sign up",
+    "countries": "Companies by country"
   }
 }

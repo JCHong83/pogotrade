@@ -14,9 +14,49 @@
     "inbox": "Berichten"
   },
   "Home": {
+    "metaTitle": "Pogo Trade · B2B-bedrijvengids voor Korea en Europa",
+    "metaDescription": "Vind leveranciers, kopers en partners tussen Korea en Europa. Zoek bedrijven op land en sector en neem rechtstreeks contact op.",
+    "eyebrow": "Korea ⇄ Europa",
     "headline": "Vind partners en klanten tussen Korea en Europa",
     "subheadline": "Een overzichtelijke gids van bedrijven, producten en contacten, open voor bedrijven van elke omvang.",
-    "cta": "Bedrijven bekijken"
+    "searchLabel": "Bedrijven zoeken",
+    "searchPlaceholder": "Bedrijf, product of sector",
+    "search": "Zoeken",
+    "ctaSignup": "Gratis bedrijfsprofiel maken",
+    "cta": "Bedrijven bekijken",
+    "stats": "{companies, plural, one {# bedrijf} other {# bedrijven}} in {countries, plural, one {# land} other {# landen}}",
+    "browseTitle": "Bladeren op land en sector",
+    "featuredTitle": "Uitgelichte bedrijven",
+    "howTitle": "Hoe het werkt",
+    "steps": {
+      "find": {
+        "title": "Vind de juiste bedrijven",
+        "text": "Doorzoek de gids op land, sector en product. Profielen laten zien wat een bedrijf maakt en waar het zit."
+      },
+      "contact": {
+        "title": "Neem rechtstreeks contact op",
+        "text": "Stuur een contactverzoek vanuit uw bedrijfsprofiel. Zodra het is geaccepteerd, praat u in een gedeelde inbox met uw team."
+      },
+      "languages": {
+        "title": "Lees het in uw taal",
+        "text": "De site is beschikbaar in negen talen, en profielen van Pro-bedrijven worden automatisch vertaald."
+      }
+    },
+    "korea": {
+      "title": "Voor Koreaanse bedrijven",
+      "one": "Gevonden worden door kopers en distributeurs in de hele EU",
+      "two": "Uw producten presenteren in Europese talen",
+      "three": "Verzoeken samen met uw team beantwoorden"
+    },
+    "europe": {
+      "title": "Voor Europese bedrijven",
+      "one": "Koreaanse fabrikanten en leveranciers per sector vinden",
+      "two": "Zonder tussenpersonen contact opnemen",
+      "three": "Profielen in uw eigen taal lezen"
+    },
+    "claimTitle": "Staat uw bedrijf er al in?",
+    "claimText": "Veel bedrijven staan al in de gids dankzij openbare registers. Meld u aan met uw zakelijke e-mailadres om uw profiel gratis over te nemen en actueel te houden.",
+    "seePricing": "Abonnementen en prijzen bekijken"
   },
   "LanguageSwitcher": {
     "label": "Taal"
@@ -539,5 +579,13 @@
       "other": "Niet betaald"
     },
     "viewInvoice": "Bekijken"
+  },
+  "Footer": {
+    "tagline": "De B2B-bedrijvengids voor handel tussen Korea en Europa.",
+    "site": "Pogo Trade",
+    "directory": "Bedrijvengids",
+    "pricing": "Prijzen",
+    "signup": "Aanmelden",
+    "countries": "Bedrijven per land"
   }
 }

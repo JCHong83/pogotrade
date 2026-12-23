@@ -14,7 +14,7 @@ import { Pagination } from "@/components/directory/pagination";
 import { Alert } from "@/components/ui/alert";
 import { Spinner } from "@/components/ui/spinner";
 import { Link } from "@/i18n/navigation";
-import { type Locale, locales } from "@/i18n/routing";
+import type { Locale } from "@/i18n/routing";
 import {
   directoryHref,
   type DirectoryParams,
@@ -23,6 +23,7 @@ import {
 } from "@/lib/directory";
 import { countryName } from "@/lib/regions";
 import { getTaxonomy, searchDirectory } from "@/lib/server-api";
+import { alternates, openGraph } from "@/lib/site";
 import type { DirectoryResults, Taxonomy } from "@/lib/types";
 
 type Props = PageProps<"/[locale]/companies">;
@@ -53,16 +54,14 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   // Canonical: the simple view itself (page 1 of it for later pages).
   const path = directoryHref({ country: search.country, sector: search.sector });
 
+  const title = await heading(search, locale, taxonomy);
+
   return {
-    title: await heading(search, locale, taxonomy),
+    title,
     description: t("description"),
     robots: indexable && search.page === 1 ? undefined : { index: false, follow: true },
-    alternates: indexable
-      ? {
-          canonical: `/${locale}${path}`,
-          languages: Object.fromEntries(locales.map((l) => [l, `/${l}${path}`])),
-        }
-      : undefined,
+    alternates: indexable ? alternates(locale, path) : undefined,
+    openGraph: openGraph(locale, { title, description: t("description") }),
   };
 }
 

@@ -1,7 +1,16 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import type { DirectoryParams } from "./directory";
-import type { DirectoryResults, Plans, PublicCompany, PublicProduct, Taxonomy } from "./types";
+import type {
+  DirectoryResults,
+  HomeData,
+  Plans,
+  PublicCompany,
+  PublicProduct,
+  SitemapCompany,
+  SitemapIndex,
+  Taxonomy,
+} from "./types";
 
 const BACKEND = process.env.BACKEND_URL ?? "http://localhost:8000";
 
@@ -68,4 +77,26 @@ export async function searchDirectory(params: DirectoryParams, locale: string) {
   query.set("page", String(params.page));
 
   return (await request<DirectoryResults>(`/companies?${query}`, locale))!;
+}
+
+/** Featured companies and directory counts for the landing page. */
+export async function getHome(locale: string) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("directory");
+  return (await request<HomeData>("/home", locale))!;
+}
+
+/** Directory views and the number of company pages, for the sitemaps. */
+export async function getSitemapIndex() {
+  "use cache";
+  cacheLife("hours");
+  return (await request<SitemapIndex>("/sitemap", "en"))!;
+}
+
+/** One page of public companies (with their products), for a sitemap. */
+export async function getSitemapCompanies(page: number) {
+  "use cache";
+  cacheLife("hours");
+  return (await get<SitemapCompany[]>(`/sitemap/companies?page=${page}`, "en")) ?? [];
 }

@@ -13,6 +13,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { RequireAuth } from "@/components/auth/guards";
 import { useFormSubmit } from "@/components/auth/use-form";
 import { AttachmentInput } from "./attachment-input";
+import { track } from "@/lib/analytics";
 
 type ContactInfo = {
   company: { slug: string; name: string; claimed: boolean };
@@ -96,6 +97,7 @@ function ContactContent() {
           `/companies/${encodeURIComponent(slug)}/contact`,
           { method: "POST", body },
         );
+        track("Contact request");
         router.push(`/inbox/${data.id}`);
       } catch (e) {
         const id = e instanceof ApiError ? Number(e.field("conversation_id")) : NaN;

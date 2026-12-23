@@ -15,6 +15,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { useAuth } from "@/components/auth/auth-provider";
 import { RequireAuth } from "@/components/auth/guards";
 import { useFormSubmit } from "@/components/auth/use-form";
+import { track } from "@/lib/analytics";
 
 export function ClaimFlow() {
   return (
@@ -53,6 +54,7 @@ function ClaimContent() {
         `/claims/${encodeURIComponent(slug)}`,
         { method: "POST", body: message === undefined ? {} : { message } },
       );
+      track("Claim", { method: data.status === "approved" ? "email_domain" : "review" });
       if (data.status === "approved" && data.company_id) {
         void refreshCompanyPages(slug);
         router.replace(`/manage/companies/${data.company_id}`);

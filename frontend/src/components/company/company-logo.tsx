@@ -21,8 +21,17 @@ export function CompanyLogo({
       {logo ? (
         <RemoteImage src={logo.lg} alt={name} className="size-full object-cover" />
       ) : (
-        <span aria-hidden>{name.slice(0, 1).toUpperCase()}</span>
+        <span aria-hidden>{initial(name)}</span>
       )}
     </div>
   );
+}
+
+/**
+ * The first letter or digit of the name, skipping Korean legal-form markers
+ * like "(주)" and "주식회사" ("(주)한빛전자" → "한").
+ */
+function initial(name: string) {
+  const bare = name.replace(/^\s*[(（][^)）]*[)）]\s*/, "").replace(/^주식회사\s*/, "");
+  return (/[\p{L}\p{N}]/u.exec(bare)?.[0] ?? name.slice(0, 1)).toUpperCase();
 }

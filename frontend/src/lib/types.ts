@@ -331,3 +331,23 @@ export type Billing = {
   payment_method: { type: string; last4: string } | null;
   invoices: Invoice[];
 };
+
+/** What the landing page shows. */
+export type HomeData = {
+  featured: DirectoryCompany[];
+  stats: { companies: number; countries: number; korea: number; europe: number };
+};
+
+/** The pages the sitemaps list (see backend SitemapController). */
+export type SitemapIndex = {
+  views: { country: string | null; sector: string | null; updated_at: string | null }[];
+  updated_at: string | null;
+  /** Pages of companies, numbered from 1. */
+  pages: number;
+};
+
+export type SitemapCompany = {
+  slug: string;
+  updated_at: string | null;
+  products: { slug: string; updated_at: string | null }[];
+};
