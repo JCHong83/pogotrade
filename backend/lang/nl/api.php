@@ -10,6 +10,7 @@ return [
     'reset_link_sent' => 'Als er een account bestaat voor dit e-mailadres, hebben we een link gestuurd om het wachtwoord opnieuw in te stellen.',
     'publish_requires_description' => 'Voeg een beschrijving in je eigen taal toe voordat je publiceert.',
     'too_many_images' => 'Een product kan maximaal :max afbeeldingen hebben.',
+    'too_many_products' => 'Een bedrijf kan maximaal :max producten tonen.',
     'claim_pending' => 'Je hebt al een aanvraag voor dit bedrijf verstuurd. We mailen je zodra die is beoordeeld.',
     'claim_too_many' => 'Je hebt te veel aanvragen die nog worden beoordeeld. Wacht eerst op een beslissing.',
     'claim_taken' => 'Dit bedrijfsprofiel is al geclaimd.',

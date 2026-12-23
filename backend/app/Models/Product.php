@@ -13,6 +13,7 @@ use Illuminate\Support\Str;
 
 /**
  * @property array<string, array<string, string>>|null $translation_status
+ * @property array<string, array<string, string>>|null $translation_sources
  */
 class Product extends Model
 {
@@ -33,7 +34,7 @@ class Product extends Model
 
     protected function casts(): array
     {
-        return ['translation_status' => 'array'];
+        return ['translation_status' => 'array', 'translation_sources' => 'array'];
     }
 
     public function sourceLocale(): string

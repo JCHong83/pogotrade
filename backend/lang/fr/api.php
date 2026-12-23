@@ -10,6 +10,7 @@ return [
     'reset_link_sent' => 'Si un compte existe pour cette adresse e-mail, nous avons envoyé un lien pour réinitialiser le mot de passe.',
     'publish_requires_description' => 'Ajoutez une description dans votre langue avant de publier.',
     'too_many_images' => 'Un produit peut avoir au maximum :max images.',
+    'too_many_products' => 'Une entreprise peut présenter au maximum :max produits.',
     'claim_pending' => 'Vous avez déjà envoyé une demande pour cette entreprise. Nous vous écrirons dès qu’elle aura été examinée.',
     'claim_too_many' => 'Vous avez trop de demandes en attente d’examen. Veuillez d’abord attendre une décision.',
     'claim_taken' => 'Le profil de cette entreprise a déjà été revendiqué.',

@@ -10,6 +10,7 @@ return [
     'reset_link_sent' => 'Si existe una cuenta con este correo electrónico, hemos enviado un enlace para restablecer la contraseña.',
     'publish_requires_description' => 'Añade una descripción en tu idioma antes de publicar.',
     'too_many_images' => 'Un producto puede tener como máximo :max imágenes.',
+    'too_many_products' => 'Una empresa puede publicar como máximo :max productos.',
     'claim_pending' => 'Ya has enviado una solicitud para esta empresa. Te escribiremos cuando la hayamos revisado.',
     'claim_too_many' => 'Tienes demasiadas solicitudes pendientes de revisión. Espera primero a que se resuelvan.',
     'claim_taken' => 'El perfil de esta empresa ya ha sido reclamado.',

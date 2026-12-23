@@ -10,6 +10,7 @@ return [
     'reset_link_sent' => '이 이메일 주소로 등록된 계정이 있으면 비밀번호 재설정 링크를 보냈습니다.',
     'publish_requires_description' => '게시하기 전에 회사 언어로 소개를 작성하세요.',
     'too_many_images' => '제품 이미지는 최대 :max개까지 등록할 수 있습니다.',
+    'too_many_products' => '제품은 회사당 최대 :max개까지 등록할 수 있습니다.',
     'claim_pending' => '이 회사에 대한 요청을 이미 보냈습니다. 검토가 끝나면 이메일로 알려 드립니다.',
     'claim_too_many' => '검토 대기 중인 요청이 너무 많습니다. 먼저 기존 요청에 대한 결정을 기다려 주세요.',
     'claim_taken' => '이 회사 프로필은 이미 다른 사용자가 등록했습니다.',

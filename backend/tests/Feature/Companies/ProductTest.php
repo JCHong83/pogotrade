@@ -63,3 +63,11 @@ it('deletes a product', function () {
     $this->deleteJson("/api/v1/manage/products/{$product->id}")->assertNoContent();
     expect(Product::count())->toBe(0);
 });
+
+it('caps the number of products per company', function () {
+    config(['plans.max_products' => 2]);
+    Product::factory()->count(2)->for($this->company)->create();
+
+    $this->postJson("/api/v1/manage/companies/{$this->company->id}/products", ['name' => 'Tavolo'], ['Accept-Language' => 'it'])
+        ->assertJsonValidationErrors(['name' => __('api.too_many_products', ['max' => 2], 'it')]);
+});

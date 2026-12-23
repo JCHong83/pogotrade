@@ -14,12 +14,21 @@ import type {
 
 const BACKEND = process.env.BACKEND_URL ?? "http://localhost:8000";
 
+// Every server-rendered page reaches the API from this server's IP, so the API's
+// per-IP limit on public reads would throttle the whole site. This shared secret
+// (the backend's FRONTEND_API_KEY) exempts these requests. Never sent to browsers.
+const FRONTEND_KEY = process.env.FRONTEND_API_KEY;
+
 /** Cache tag for everything shown on a company's public pages. */
 export const companyTag = (slug: string) => `company:${slug}`;
 
 async function request<T>(path: string, locale: string): Promise<T | null> {
   const response = await fetch(`${BACKEND}/api/v1${path}`, {
-    headers: { Accept: "application/json", "Accept-Language": locale },
+    headers: {
+      Accept: "application/json",
+      "Accept-Language": locale,
+      ...(FRONTEND_KEY ? { "X-Frontend-Key": FRONTEND_KEY } : {}),
+    },
   });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`API ${path} failed: ${response.status}`);

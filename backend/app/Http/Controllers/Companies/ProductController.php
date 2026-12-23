@@ -7,17 +7,24 @@ use App\Http\Resources\Companies\EditableProductResource;
 use App\Media\ImageStore;
 use App\Models\Company;
 use App\Models\Product;
+use App\Plans\Plan;
 use App\Translation\AutoTranslate;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class ProductController extends Controller
 {
     public function store(Request $request, Company $company): EditableProductResource
     {
         Gate::authorize('update', $company);
+
+        $max = min(Plan::for($company)->limit('products') ?? PHP_INT_MAX, (int) config('plans.max_products'));
+        if ($company->products()->count() >= $max) {
+            throw ValidationException::withMessages(['name' => __('api.too_many_products', ['max' => $max])]);
+        }
 
         // A new product is written in the company's own language.
         $data = $request->validate([
@@ -57,7 +64,7 @@ class ProductController extends Controller
             'name' => ['sometimes', 'nullable', 'string', 'max:120'],
             'description' => ['sometimes', 'nullable', 'string', 'max:5000'],
             'sector' => ['sometimes', 'nullable', Rule::in(config('taxonomy.sectors'))],
-            'position' => ['sometimes', 'integer', 'min:0'],
+            'position' => ['sometimes', 'integer', 'min:0', 'max:10000'],
         ]);
 
         $isSource = ($data['locale'] ?? null) === $product->sourceLocale();

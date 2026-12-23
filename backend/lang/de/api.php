@@ -10,6 +10,7 @@ return [
     'reset_link_sent' => 'Falls ein Konto mit dieser E-Mail-Adresse existiert, haben wir einen Link zum Zurücksetzen des Passworts gesendet.',
     'publish_requires_description' => 'Fügen Sie vor der Veröffentlichung eine Beschreibung in Ihrer eigenen Sprache hinzu.',
     'too_many_images' => 'Ein Produkt kann höchstens :max Bilder haben.',
+    'too_many_products' => 'Ein Unternehmen kann höchstens :max Produkte anbieten.',
     'claim_pending' => 'Sie haben für dieses Unternehmen bereits eine Anfrage gesendet. Wir benachrichtigen Sie per E-Mail, sobald sie geprüft wurde.',
     'claim_too_many' => 'Sie haben zu viele Anfragen, die noch geprüft werden. Bitte warten Sie zuerst auf eine Entscheidung.',
     'claim_taken' => 'Dieses Unternehmensprofil wurde bereits übernommen.',

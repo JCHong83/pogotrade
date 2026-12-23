@@ -59,3 +59,47 @@ it('keeps a new original text saved while the translation was running', function
         // Translations of the old text are dropped; the new text's own job fills them.
         ->and($company->getTranslation('description', 'fr', false))->toBe('');
 });
+
+it('sends only missing or outdated texts to the translation service', function () {
+    $company = Company::factory()->published()->create(); // written in English
+    $translator = new class implements Translator
+    {
+        /** @var list<string> */
+        public array $sent = [];
+
+        public function translate(array $texts, string $from, string $to): ?array
+        {
+            array_push($this->sent, ...array_map(fn ($t) => "{$to}:{$t}", $texts));
+
+            return array_map(fn ($text) => '['.strtoupper($to).'] '.$text, $texts);
+        }
+    };
+    $run = fn () => (new TranslateFields($company, ['tagline', 'description']))->handle($translator);
+
+    $run();
+    expect($translator->sent)->toHaveCount(16); // 8 languages × 2 texts
+
+    // Nothing changed: nothing is paid for again (e.g. "translate everything", or a webhook delivered twice).
+    $translator->sent = [];
+    $run();
+    expect($translator->sent)->toBe([]);
+
+    // A new description and a correction in German: only the description, and not into German.
+    $company->refresh();
+    $company->writeTranslations('en', ['description' => 'A new description']);
+    $company->writeTranslations('de', ['description' => 'Selbst übersetzt']);
+    $company->save();
+    $translator->sent = [];
+    $run();
+    expect($translator->sent)->toHaveCount(7)
+        ->and(collect($translator->sent)->every(fn ($s) => str_ends_with($s, 'A new description')))->toBeTrue()
+        ->and($company->fresh()->getTranslation('description', 'de'))->toBe('Selbst übersetzt');
+
+    // Clearing the correction hands German back to machine translation.
+    $company->refresh();
+    $company->writeTranslations('de', ['description' => '']);
+    $company->save();
+    $translator->sent = [];
+    $run();
+    expect($translator->sent)->toBe(['de:A new description']);
+});

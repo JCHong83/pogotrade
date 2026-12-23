@@ -9,15 +9,16 @@ use App\Notifications\BillingMail;
 use App\Plans\Plan;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Str;
 
 beforeEach(function () {
     $this->withHeader('Referer', 'http://localhost:3000');
     $this->owner = User::factory()->create(['locale' => 'it']);
 });
 
-function stripeEvent(string $type, array $object, array $previous = []): array
+function stripeEvent(string $type, array $object, array $previous = [], ?string $id = null): array
 {
-    return ['id' => 'evt_test', 'type' => $type, 'data' => ['object' => $object, 'previous_attributes' => $previous]];
+    return ['id' => $id ?? 'evt_'.Str::random(12), 'type' => $type, 'data' => ['object' => $object, 'previous_attributes' => $previous]];
 }
 
 function stripeSubscription(Company $company, string $status = 'active', string $price = 'price_pro_month'): array
@@ -131,6 +132,19 @@ it('activates Pro from Stripe\'s webhook: translates everything and tells the ow
     expect(Plan::for($company->fresh())->key)->toBe('pro');
     Notification::assertSentTo($this->owner, BillingMail::class, fn ($n) => $n->kind === BillingMail::ACTIVATED);
     Bus::assertDispatched(TranslateFields::class, fn ($job) => $job->model->is($company));
+});
+
+it('acts on an event Stripe delivers twice only once', function () {
+    Notification::fake();
+    Bus::fake([TranslateFields::class]);
+    $company = Company::factory()->ownedBy($this->owner)->create(['stripe_id' => 'cus_abc']);
+    $event = stripeEvent('customer.subscription.created', stripeSubscription($company), id: 'evt_once');
+
+    $this->postJson('/stripe/webhook', $event)->assertOk();
+    $this->postJson('/stripe/webhook', $event)->assertOk();
+
+    Notification::assertSentToTimes($this->owner, BillingMail::class, 1);
+    Bus::assertDispatchedTimes(TranslateFields::class, 1);
 });
 
 it('waits for a payment that needed confirmation before activating', function () {

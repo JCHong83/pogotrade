@@ -1,12 +1,14 @@
 <?php
 
 use App\Billing\Revenue;
+use App\Companies\CompanyRemover;
 use App\Enums\ClaimMethod;
 use App\Enums\ClaimStatus;
 use App\Enums\CompanyRole;
 use App\Enums\ConversationStatus;
 use App\Enums\ReportStatus;
 use App\Filament\Pages\Taxonomy;
+use App\Filament\Resources\Companies\Pages\EditCompany;
 use App\Filament\Resources\Companies\Pages\ListCompanies;
 use App\Filament\Resources\Companies\Pages\ViewCompany;
 use App\Filament\Resources\CompanyClaims\Pages\ListCompanyClaims;
@@ -91,6 +93,16 @@ it('protects admins and only owners from deletion', function () {
     expect(UserResource::canDelete($this->admin))->toBeFalse()
         ->and(UserResource::canDelete($this->owner))->toBeFalse()
         ->and(UserResource::canDelete($member))->toBeTrue();
+});
+
+it('deletes a company the same way its owner would: subscription cancelled, images removed', function () {
+    $remover = $this->mock(CompanyRemover::class);
+    $remover->shouldReceive('delete')->once()->withArgs(fn (Company $c) => $c->is($this->acme))
+        ->andReturnUsing(fn (Company $c) => $c->delete());
+
+    Livewire::test(EditCompany::class, ['record' => $this->acme->getRouteKey()])->callAction('delete');
+
+    expect(Company::find($this->acme->id))->toBeNull();
 });
 
 it('verifies a company and emails the owners', function () {

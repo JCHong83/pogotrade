@@ -52,4 +52,14 @@ return [
         'key' => env('MEILISEARCH_KEY'),
     ],
 
+    /*
+    | Shared secret the Next.js server sends as X-Frontend-Key when it renders
+    | public pages. Those requests carry the frontend server's IP, not the
+    | visitor's, so they skip the per-IP limit on public reads. Set the same
+    | random value (e.g. `openssl rand -hex 32`) in both apps.
+    */
+    'frontend' => [
+        'key' => env('FRONTEND_API_KEY'),
+    ],
+
 ];

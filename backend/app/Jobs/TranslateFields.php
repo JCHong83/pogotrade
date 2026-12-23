@@ -34,6 +34,9 @@ class TranslateFields implements ShouldQueue
         // 1. Call the translation service (slow: one request per language)
         //    without holding anything, working from a snapshot of the source text.
         $targets = $model->machineTranslationTargets($this->fields);
+        if ($targets === []) {
+            return; // everything is translated from the current text already
+        }
         $results = [];
 
         foreach ($targets as $locale => $texts) {
@@ -64,7 +67,7 @@ class TranslateFields implements ShouldQueue
                     if ($current->getTranslation($field, $current->sourceLocale(), false) !== $targets[$locale][$field]) {
                         continue;
                     }
-                    $current->putMachineTranslation($locale, $field, $text);
+                    $current->putMachineTranslation($locale, $field, $text, $targets[$locale][$field]);
                 }
             }
 

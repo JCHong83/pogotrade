@@ -18,10 +18,7 @@ class CompanyRemover
 
     public function delete(Company $company): void
     {
-        $subscription = $company->subscription(Plan::SUBSCRIPTION);
-        if ($subscription && ! $subscription->ended() && BillingController::configured()) {
-            $subscription->cancelNow();
-        }
+        $this->cancelSubscription($company);
 
         $this->images->delete($company->logo_path, 'logo');
         foreach ($company->products()->with('images')->get() as $product) {
@@ -31,5 +28,14 @@ class CompanyRemover
         }
 
         $company->delete();
+    }
+
+    /** Ends a running subscription at once, e.g. when no one is left to pay for or manage it. */
+    public function cancelSubscription(Company $company): void
+    {
+        $subscription = $company->subscription(Plan::SUBSCRIPTION);
+        if ($subscription && ! $subscription->ended() && BillingController::configured()) {
+            $subscription->cancelNow();
+        }
     }
 }

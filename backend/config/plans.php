@@ -44,6 +44,10 @@ return [
         ],
     ],
 
+    // Products a company may list, whatever its plan's `products` limit (abuse
+    // protection, not a plan limit: on Pro each product is machine-translated).
+    'max_products' => 200,
+
     // Open invitations a company may have at once (abuse protection, not a plan limit).
     'max_pending_invitations' => 50,
 

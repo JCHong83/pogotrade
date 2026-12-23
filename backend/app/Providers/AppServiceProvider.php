@@ -12,8 +12,11 @@ use App\Translation\NullTranslator;
 use App\Translation\Translator;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
@@ -42,6 +45,24 @@ class AppServiceProvider extends ServiceProvider
 
         $this->pointAuthEmailsToFrontend();
         $this->configureBilling();
+        $this->configureRateLimits();
+    }
+
+    /** Request comes from our own Next.js server (see services.frontend.key). */
+    public static function fromFrontendServer(Request $request): bool
+    {
+        $key = (string) config('services.frontend.key');
+
+        return $key !== '' && hash_equals($key, (string) $request->header('X-Frontend-Key'));
+    }
+
+    private function configureRateLimits(): void
+    {
+        // Public directory data. Server-rendered pages all come from the frontend
+        // server's IP, so they are exempt; everyone else is limited per IP.
+        RateLimiter::for('public-read', fn (Request $request) => self::fromFrontendServer($request)
+            ? Limit::none()
+            : Limit::perMinute(120)->by($request->ip()));
     }
 
     /** Stripe subscriptions belong to companies; see App\Plans\Plan. */

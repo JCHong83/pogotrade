@@ -1,5 +1,6 @@
 <?php
 
+use App\Companies\CompanyRemover;
 use App\Enums\CompanyRole;
 use App\Models\Company;
 use App\Models\Conversation;
@@ -44,6 +45,22 @@ it('deletes the account with its own company, and releases imported listings', f
         ->and($imported->fresh()->isClaimed())->toBeFalse()
         ->and($imported->fresh()->verified_at)->toBeNull()
         ->and($shared->fresh()->members()->count())->toBe(1);
+});
+
+it('cancels the Pro subscription of a released listing and forgets its Stripe customer', function () {
+    $imported = Company::factory()->published()->ownedBy($this->user)->create([
+        'origin' => 'imported', 'claimed_at' => now(), 'stripe_id' => 'cus_123', 'pm_type' => 'visa', 'pm_last_four' => '4242',
+    ]);
+    $remover = $this->mock(CompanyRemover::class);
+    $remover->shouldReceive('cancelSubscription')->once()->withArgs(fn (Company $c) => $c->is($imported));
+    $remover->shouldNotReceive('delete');
+
+    $this->actingAs($this->user)->deleteJson('/api/v1/user', ['password' => 'password'])->assertNoContent();
+
+    $imported->refresh();
+    expect($imported->isClaimed())->toBeFalse()
+        ->and($imported->stripe_id)->toBeNull()
+        ->and($imported->pm_last_four)->toBeNull();
 });
 
 it('refuses while the user is the only owner of a team', function () {

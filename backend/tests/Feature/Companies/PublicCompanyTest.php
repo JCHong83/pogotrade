@@ -12,7 +12,7 @@ it('hides draft companies', function () {
 it('shows a published company in the requested language, flagging machine translations', function () {
     $company = Company::factory()->published()->create(['sector' => 'electronics']);
     $company->writeTranslations('en', ['tagline' => 'Smart sensors']);
-    $company->putMachineTranslation('ko', 'tagline', '스마트 센서');
+    $company->putMachineTranslation('ko', 'tagline', '스마트 센서', 'Smart sensors');
     $company->save();
 
     $this->getJson("/api/v1/companies/{$company->slug}", ['Accept-Language' => 'ko'])

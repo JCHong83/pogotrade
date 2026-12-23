@@ -11,7 +11,17 @@ use Illuminate\Validation\ValidationException;
 
 class LoginRequest extends FormRequest
 {
+    /** Failed attempts per minute for one email from one IP. */
     public const MAX_ATTEMPTS = 5;
+
+    /**
+     * Failed attempts for one email from anywhere, per EMAIL_DECAY seconds. The
+     * IP can be forged (X-Forwarded-For) or rotated, so this one ignores it;
+     * it's generous so that strangers can't easily lock the real user out.
+     */
+    public const MAX_EMAIL_ATTEMPTS = 20;
+
+    public const EMAIL_DECAY = 900;
 
     /** @return array<string, mixed> */
     public function rules(): array
@@ -24,33 +34,49 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * Attempt to log in, limited to MAX_ATTEMPTS per minute per email and IP.
+     * Attempt to log in, within MAX_ATTEMPTS a minute per email and IP and
+     * MAX_EMAIL_ATTEMPTS per EMAIL_DECAY seconds per email.
      *
      * @throws ValidationException
      */
     public function authenticate(): void
     {
-        $key = $this->throttleKey();
+        $limits = [
+            $this->throttleKey() => [self::MAX_ATTEMPTS, 60],
+            $this->emailThrottleKey() => [self::MAX_EMAIL_ATTEMPTS, self::EMAIL_DECAY],
+        ];
 
-        if (RateLimiter::tooManyAttempts($key, self::MAX_ATTEMPTS)) {
-            event(new Lockout($this));
+        foreach ($limits as $key => [$max]) {
+            if (RateLimiter::tooManyAttempts($key, $max)) {
+                event(new Lockout($this));
+                $seconds = RateLimiter::availableIn($key);
 
-            throw ValidationException::withMessages([
-                'email' => __('auth.throttle', ['seconds' => RateLimiter::availableIn($key), 'minutes' => ceil(RateLimiter::availableIn($key) / 60)]),
-            ])->status(429);
+                throw ValidationException::withMessages([
+                    'email' => __('auth.throttle', ['seconds' => $seconds, 'minutes' => ceil($seconds / 60)]),
+                ])->status(429);
+            }
         }
 
         if (! Auth::guard('web')->attempt($this->only('email', 'password'), $this->boolean('remember'))) {
-            RateLimiter::hit($key);
+            foreach ($limits as $key => [, $decay]) {
+                RateLimiter::hit($key, $decay);
+            }
 
             throw ValidationException::withMessages(['email' => __('auth.failed')]);
         }
 
-        RateLimiter::clear($key);
+        foreach (array_keys($limits) as $key) {
+            RateLimiter::clear($key);
+        }
     }
 
     private function throttleKey(): string
     {
         return Str::transliterate(Str::lower($this->string('email')).'|'.$this->ip());
+    }
+
+    private function emailThrottleKey(): string
+    {
+        return 'login-email|'.Str::transliterate(Str::lower($this->string('email')));
     }
 }

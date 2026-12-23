@@ -79,6 +79,7 @@ class CompanyImporter
             $company->tagline = null;
             $company->description = null;
             $company->translation_status = null;
+            $company->translation_sources = null;
         }
         $company->source_locale = $locale;
 

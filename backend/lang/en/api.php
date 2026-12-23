@@ -10,6 +10,7 @@ return [
     'reset_link_sent' => 'If an account exists for this email address, we have sent a link to reset the password.',
     'publish_requires_description' => 'Add a description in your own language before publishing.',
     'too_many_images' => 'A product can have at most :max images.',
+    'too_many_products' => 'A company can list at most :max products.',
     'claim_pending' => 'You have already sent a request for this company. We will email you once it has been reviewed.',
     'claim_too_many' => 'You have too many requests waiting for review. Please wait for a decision on them first.',
     'claim_taken' => 'This company profile has already been claimed.',

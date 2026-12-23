@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Requests\Auth\LoginRequest;
 use App\Models\User;
 
 beforeEach(fn () => $this->withHeader('Referer', 'http://localhost:3000'));
@@ -34,6 +35,25 @@ it('locks out after too many failed attempts', function () {
     $this->postJson('/api/v1/login', ['email' => $user->email, 'password' => 'password'])
         ->assertStatus(429);
     $this->assertGuest();
+});
+
+it('limits failures per email even when every attempt comes from another IP', function () {
+    $user = User::factory()->create();
+
+    foreach (range(1, LoginRequest::MAX_EMAIL_ATTEMPTS) as $i) {
+        $this->withServerVariables(['REMOTE_ADDR' => "10.0.0.{$i}"])
+            ->postJson('/api/v1/login', ['email' => $user->email, 'password' => 'wrong'])
+            ->assertUnprocessable();
+    }
+
+    // Even the right password, from a fresh IP, waits until the window passes.
+    $this->withServerVariables(['REMOTE_ADDR' => '10.0.1.1'])
+        ->postJson('/api/v1/login', ['email' => $user->email, 'password' => 'password'])
+        ->assertTooManyRequests();
+    $this->assertGuest();
+
+    $this->travel(LoginRequest::EMAIL_DECAY + 1)->seconds();
+    $this->postJson('/api/v1/login', ['email' => $user->email, 'password' => 'password'])->assertOk();
 });
 
 it('returns the current user and logs out', function () {

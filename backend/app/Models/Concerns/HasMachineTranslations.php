@@ -10,8 +10,12 @@ use Spatie\Translatable\HasTranslations;
  * into the others. Each field/language pair records where its text came from
  * (see TranslationStatus), so company corrections are never overwritten.
  *
- * Models using this need: a `translation_status` JSON column cast to array,
- * a `$translatable` property, and sourceLocale().
+ * Machine translations also remember a fingerprint of the source text they
+ * were made from, so a translation that is still up to date is never paid
+ * for twice.
+ *
+ * Models using this need `translation_status` and `translation_sources` JSON
+ * columns cast to array, a `$translatable` property, and sourceLocale().
  */
 trait HasMachineTranslations
 {
@@ -85,7 +89,9 @@ trait HasMachineTranslations
     }
 
     /**
-     * Languages and fields that machine translation should fill, with the source text.
+     * Languages and fields that machine translation should fill, with the source
+     * text: missing or outdated ones, never the company's corrections, and not
+     * machine translations already made from this very text.
      *
      * @param  list<string>  $fields
      * @return array<string, array<string, string>> locale => [field => source text]
@@ -102,7 +108,7 @@ trait HasMachineTranslations
             foreach ($fields as $field) {
                 $source = $this->getTranslation($field, $this->sourceLocale(), false);
 
-                if ($source && $this->translationStatus($locale, $field) !== TranslationStatus::Edited) {
+                if ($source && $this->translationStatus($locale, $field) !== TranslationStatus::Edited && ! $this->isUpToDate($locale, $field, $source)) {
                     $targets[$locale][$field] = $source;
                 }
             }
@@ -111,12 +117,38 @@ trait HasMachineTranslations
         return $targets;
     }
 
-    public function putMachineTranslation(string $locale, string $field, string $text): void
+    /** @param  string  $source  the source text it was translated from */
+    public function putMachineTranslation(string $locale, string $field, string $text, string $source): void
     {
         // A correction may have arrived while the translation was running.
         if ($this->translationStatus($locale, $field) !== TranslationStatus::Edited) {
             $this->putTranslation($locale, $field, $text, TranslationStatus::Machine);
+            $this->setTranslationSource($locale, $field, sha1($source));
         }
+    }
+
+    /** A machine translation made from exactly this source text is already there. */
+    private function isUpToDate(string $locale, string $field, string $source): bool
+    {
+        return $this->translationStatus($locale, $field) === TranslationStatus::Machine
+            && $this->getTranslation($field, $locale, false)
+            && ($this->translation_sources[$locale][$field] ?? null) === sha1($source);
+    }
+
+    private function setTranslationSource(string $locale, string $field, ?string $fingerprint): void
+    {
+        $all = $this->translation_sources ?? [];
+
+        if ($fingerprint) {
+            $all[$locale][$field] = $fingerprint;
+        } else {
+            unset($all[$locale][$field]);
+            if (empty($all[$locale])) {
+                unset($all[$locale]);
+            }
+        }
+
+        $this->translation_sources = $all ?: null;
     }
 
     /** Text in the requested language, falling back to the source language. */
@@ -140,6 +172,9 @@ trait HasMachineTranslations
         }
 
         $this->setTranslationStatus($locale, $field, $status);
+        if ($status !== TranslationStatus::Machine) {
+            $this->setTranslationSource($locale, $field, null);
+        }
     }
 
     /** Drop machine translations of a field (e.g. its original changed and won't be re-translated now). */

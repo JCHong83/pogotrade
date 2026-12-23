@@ -115,11 +115,20 @@ class AccountService
         foreach ($preview['deleted'] as $company) {
             $this->remover->delete($company);
         }
+        // A released listing has no one left to pay for Pro or to cancel it.
+        foreach ($preview['released'] as $company) {
+            $this->remover->cancelSubscription($company);
+        }
 
         DB::transaction(function () use ($user, $preview) {
             foreach ($preview['released'] as $company) {
                 // Back to an unclaimed listing: the public data stays, the claim and its perks go.
-                $company->forceFill(['claimed_at' => null, 'verified_at' => null, 'verified_by' => null])->save();
+                // The Stripe customer goes too, so whoever claims it next starts their own billing
+                // and doesn't see the previous owner's invoices and payment method.
+                $company->forceFill([
+                    'claimed_at' => null, 'verified_at' => null, 'verified_by' => null,
+                    'stripe_id' => null, 'pm_type' => null, 'pm_last_four' => null, 'trial_ends_at' => null,
+                ])->save();
                 $company->invitations()->delete();
             }
 

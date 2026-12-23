@@ -35,7 +35,9 @@ SANCTUM_STATEFUL_DOMAINS=pogotrade.com,www.pogotrade.com
 SESSION_DOMAIN=null          # cookies stay on the domain that set them
 SESSION_SECURE_COOKIE=true
 
-TRUSTED_PROXIES=*            # or the load balancer's IPs (see config/trustedproxy.php)
+TRUSTED_PROXIES=*            # "*" only if the API is reachable solely through the load balancer, else its IPs:
+                             # a trusted X-Forwarded-For decides the IP behind every rate limit (config/trustedproxy.php)
+FRONTEND_API_KEY=…           # `openssl rand -hex 32`; same value on Vercel (server-rendered pages skip the per-IP limit)
 
 FILESYSTEM_DISK=s3           # plus AWS_* (bucket, region, AWS_URL for public files)
 MEILISEARCH_HOST=…  MEILISEARCH_KEY=…   # a search key with the rights Scout needs
@@ -76,6 +78,7 @@ After the first deploy: `php artisan scout:import "App\Models\Company"`, then ma
 
 ```dotenv
 BACKEND_URL=https://api.pogotrade.com
+FRONTEND_API_KEY=…           # same value as the API's; server-only, never NEXT_PUBLIC_
 NEXT_PUBLIC_SITE_URL=https://pogotrade.com
 NEXT_PUBLIC_REVERB_APP_KEY=…  NEXT_PUBLIC_REVERB_HOST=ws.pogotrade.com  NEXT_PUBLIC_REVERB_PORT=443  NEXT_PUBLIC_REVERB_SCHEME=https
 NEXT_PUBLIC_PLAUSIBLE_DOMAIN=pogotrade.com

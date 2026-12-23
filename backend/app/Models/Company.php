@@ -27,6 +27,7 @@ use Laravel\Scout\Searchable;
  * @property ?Carbon $published_at
  * @property ?CompanySize $size
  * @property array<string, array<string, string>>|null $translation_status
+ * @property array<string, array<string, string>>|null $translation_sources
  */
 class Company extends Model
 {
@@ -57,6 +58,7 @@ class Company extends Model
             'show_contact' => 'boolean',
             'size' => CompanySize::class,
             'translation_status' => 'array',
+            'translation_sources' => 'array',
             'published_at' => 'datetime',
             'verified_at' => 'datetime',
             'suspended_at' => 'datetime',

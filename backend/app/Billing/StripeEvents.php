@@ -7,19 +7,27 @@ use App\Models\Company;
 use App\Notifications\BillingMail;
 use App\Plans\Plan;
 use App\Translation\AutoTranslate;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Notification;
 use Laravel\Cashier\Cashier;
 use Laravel\Cashier\Events\WebhookHandled;
 use Laravel\Cashier\Events\WebhookReceived;
+use Throwable;
 
 /**
  * What happens on our side when Stripe reports a billing change. Cashier's
  * webhook controller keeps the subscription rows in sync (so the plan is
  * always read from them); this tells the company's owners and starts the
  * paid features. Receipts for renewals are emailed by Stripe itself.
+ *
+ * Stripe delivers an event again when it isn't sure we got it, so each event
+ * is acted on once: no second email, no second translation of everything.
  */
 class StripeEvents
 {
+    /** Stripe retries an event for up to three days. */
+    private const REMEMBER_DAYS = 4;
+
     public function handle(WebhookHandled|WebhookReceived $event): void
     {
         $type = $event->payload['type'] ?? null;
@@ -39,12 +47,22 @@ class StripeEvents
             return;
         }
 
-        if ($kind === BillingMail::ACTIVATED && Plan::for($company)->allows('translation')) {
-            AutoTranslate::everything($company);
+        $seen = 'stripe-event:'.($event->payload['id'] ?? sha1(serialize($event->payload)));
+        if (! Cache::add($seen, true, now()->addDays(self::REMEMBER_DAYS))) {
+            return; // delivered before and already acted on
         }
 
-        $owners = $company->members()->wherePivot('role', CompanyRole::Owner->value)->get();
-        Notification::send($owners, new BillingMail($company, $kind));
+        try {
+            if ($kind === BillingMail::ACTIVATED && Plan::for($company)->allows('translation')) {
+                AutoTranslate::everything($company);
+            }
+
+            $owners = $company->members()->wherePivot('role', CompanyRole::Owner->value)->get();
+            Notification::send($owners, new BillingMail($company, $kind));
+        } catch (Throwable $e) {
+            Cache::forget($seen); // Stripe sends it again, and then it's handled
+            throw $e;
+        }
     }
 
     /**
