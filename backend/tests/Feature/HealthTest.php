@@ -58,3 +58,25 @@ it('sends security headers, and a no-script policy on API responses', function (
     $secure = $this->getJson('https://localhost/api/v1/taxonomy');
     expect($secure->headers->get('Strict-Transport-Security'))->toContain('max-age=63072000');
 });
+
+it('allows cross-origin reads only from the website', function () {
+    $this->getJson('/api/v1/taxonomy', ['Origin' => 'http://localhost:3000'])
+        ->assertHeader('Access-Control-Allow-Origin', 'http://localhost:3000');
+    // Another site gets the website's origin back (or nothing), never its own or "*": its browser refuses the response.
+    $foreign = $this->getJson('/api/v1/taxonomy', ['Origin' => 'https://evil.example']);
+    expect($foreign->headers->get('Access-Control-Allow-Origin'))->not->toBeIn(['*', 'https://evil.example']);
+});
+
+it('sets no cookies for visitors until the website asks for a CSRF token', function () {
+    config(['session.driver' => 'database']);
+    $this->withHeader('Referer', 'http://localhost:3000');
+    $names = fn ($response) => collect($response->headers->getCookies())->map->getName()->all();
+
+    // The sign-in check on page load, and a page-view count.
+    expect($names($this->getJson('/api/v1/user')->assertUnauthorized()))->toBe([])
+        ->and($names($this->postJson('/api/v1/stats/views', ['slug' => 'nobody'], ['User-Agent' => 'Mozilla/5.0'])->assertNoContent()))->toBe([])
+        ->and(DB::table('sessions')->count())->toBe(0);
+
+    // Before a form is sent.
+    expect($names($this->get('/sanctum/csrf-cookie')))->toContain('XSRF-TOKEN', config('session.cookie'));
+});

@@ -32,7 +32,35 @@ class CompanyImporter
         'address', 'registration_number',
     ];
 
+    /**
+     * Mailbox names of business addresses (info@, sales@, kontakt@ …) in the launch
+     * languages. Other addresses usually name a person (jan.kowalski@): imports
+     * leave them out (data minimisation), unless the source's entry in
+     * config/imports.php sets `personal_emails` (a public register where publishing
+     * them is the norm, as assessed for that source).
+     */
+    private const ROLE_MAILBOXES = [
+        'info', 'information', 'contact', 'contacts', 'kontakt', 'contacto', 'contatto', 'contato', 'contatti', 'kontakty',
+        'hello', 'hallo', 'hi', 'mail', 'email', 'office', 'buero', 'büro', 'bureau', 'biuro', 'kantoor', 'ufficio', 'oficina', 'escritorio', 'secretariaat', 'sekretariat', 'segreteria',
+        'sales', 'vertrieb', 'verkauf', 'ventes', 'vente', 'ventas', 'vendite', 'vendas', 'verkoop', 'sprzedaz', 'handel',
+        'export', 'import', 'trade', 'trading', 'business', 'biz', 'bd', 'partner', 'partners', 'partnership', 'b2b',
+        'order', 'orders', 'bestellung', 'commande', 'commandes', 'pedidos', 'ordini', 'zamowienia', 'bestellingen',
+        'service', 'support', 'help', 'customerservice', 'kundenservice', 'klantenservice', 'servizioclienti', 'atencion', 'obsluga',
+        'marketing', 'press', 'presse', 'media', 'pr', 'admin', 'webmaster', 'team', 'general', 'reception', 'enquiries', 'enquiry', 'inquiries', 'inquiry',
+        'purchasing', 'einkauf', 'achats', 'compras', 'acquisti', 'zakupy', 'inkoop', 'procurement',
+    ];
+
     public function __construct(private string $source, private bool $translate = false) {}
+
+    /** info@, sales.eu@, export2@ …: a mailbox of the business rather than of a person. */
+    public static function isRoleAddress(string $email): bool
+    {
+        $local = mb_strtolower((string) strstr($email, '@', true));
+        $local = (string) preg_replace('/\+.*$/', '', $local);
+        $base = (string) preg_replace('/[._-]?([a-z]{2}|\d+)$/u', '', $local); // info.de, sales-eu, export2
+
+        return in_array($local, self::ROLE_MAILBOXES, true) || in_array($base, self::ROLE_MAILBOXES, true);
+    }
 
     /**
      * @param  array<string, mixed>  $record
@@ -47,6 +75,10 @@ class CompanyImporter
             $errors = $validator->errors()->toArray();
 
             return ['result' => 'invalid', 'errors' => $errors];
+        }
+
+        if (isset($record['email']) && ! config("imports.sources.{$this->source}.personal_emails") && ! self::isRoleAddress($record['email'])) {
+            $record['email'] = null; // also clears one stored by an earlier import
         }
 
         // Taken down on request: never brought back.

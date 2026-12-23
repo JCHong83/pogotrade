@@ -5,6 +5,8 @@ use App\Enums\CompanyRole;
 use App\Models\Company;
 use App\Models\Conversation;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Password;
 
 beforeEach(function () {
     $this->withHeader('Referer', 'http://localhost:3000');
@@ -23,7 +25,10 @@ it('exports the user\'s own data as a download', function () {
     expect($response->headers->get('Content-Disposition'))->toContain('attachment; filename="pogo-trade-data-')
         ->and($response->json('account.email'))->toBe('alice@acme.example')
         ->and($response->json('companies.0'))->toMatchArray(['name' => 'Acme', 'role' => 'owner'])
-        ->and($response->json('messages_written.0.body'))->toBe('Hello from Alice');
+        ->and($response->json('messages_written.0.body'))->toBe('Hello from Alice')
+        ->and($response->json('contact_requests_started.0'))->toMatchArray(['from_company' => 'Acme', 'subject' => 'Parts'])
+        ->and($response->json('about'))->toHaveKeys(['purposes', 'recipients', 'retention', 'source', 'rights', 'privacy_policy'])
+        ->and($response->json())->toHaveKeys(['invitations_sent', 'removal_requests', 'sessions']);
 });
 
 it('deletes the account with its own company, and releases imported listings', function () {
@@ -37,6 +42,8 @@ it('deletes the account with its own company, and releases imported listings', f
         ->assertJsonPath('data.deleted.0.id', $registered->id)
         ->assertJsonPath('data.released.0.id', $imported->id);
 
+    Password::createToken($this->user); // a reset link they asked for
+
     $this->deleteJson('/api/v1/user', ['password' => 'wrong'])->assertJsonValidationErrors('password');
     $this->deleteJson('/api/v1/user', ['password' => 'password'])->assertNoContent();
 
@@ -44,7 +51,8 @@ it('deletes the account with its own company, and releases imported listings', f
         ->and(Company::find($registered->id))->toBeNull()
         ->and($imported->fresh()->isClaimed())->toBeFalse()
         ->and($imported->fresh()->verified_at)->toBeNull()
-        ->and($shared->fresh()->members()->count())->toBe(1);
+        ->and($shared->fresh()->members()->count())->toBe(1)
+        ->and(DB::table('password_reset_tokens')->where('email', $this->user->email)->exists())->toBeFalse();
 });
 
 it('cancels the Pro subscription of a released listing and forgets its Stripe customer', function () {

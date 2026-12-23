@@ -251,6 +251,8 @@
     "showContact": "E-mail en telefoon tonen",
     "showContactError": "De contactgegevens konden niet worden geladen. Probeer het opnieuw.",
     "contactUnclaimedNone": "Dit bedrijf staat nog niet op Pogo Trade en er zijn geen openbare contactgegevens gevonden.",
+    "sourceLabel": "Bron van dit profiel:",
+    "whyListed": "Waarom staat dit bedrijf hier?",
     "removalNote": "Vermeld op basis van openbare bronnen en wilt u er niet in staan?",
     "removalAction": "Verwijdering aanvragen"
   },
@@ -606,7 +608,17 @@
     "profile": "Profiel",
     "name": "Naam",
     "email": "E-mailadres",
-    "emailHint": "Neem contact met ons op om uw e-mailadres te wijzigen.",
+    "emailCurrent": "Huidig adres: {email}",
+    "newEmail": "Nieuw e-mailadres",
+    "emailChange": "E-mailadres wijzigen",
+    "emailPending": "We hebben een bevestigingslink naar {email} gestuurd. Uw adres verandert zodra u die opent.",
+    "emailCancel": "Wijziging annuleren",
+    "passwordTitle": "Wachtwoord",
+    "currentPassword": "Huidig wachtwoord",
+    "newPassword": "Nieuw wachtwoord",
+    "confirmPassword": "Herhaal het nieuwe wachtwoord",
+    "passwordChange": "Wachtwoord wijzigen",
+    "passwordChanged": "Uw wachtwoord is gewijzigd. Andere apparaten zijn afgemeld.",
     "languageHint": "E-mails worden verzonden in de taal die u in het taalmenu kiest.",
     "save": "Opslaan",
     "saved": "Opgeslagen.",
@@ -639,6 +651,8 @@
       "other": "Anders"
     },
     "reason": "Waarom moet de vermelding worden verwijderd?",
-    "submit": "Verzoek versturen"
+    "submit": "Verzoek versturen",
+    "confirmTitle": "Uw verzoek bevestigen",
+    "confirmInvalid": "Deze link is ongeldig of verlopen (links werken 7 dagen). Stuur uw verzoek opnieuw via het bedrijfsprofiel."
   }
 }

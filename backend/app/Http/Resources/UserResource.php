@@ -17,6 +17,7 @@ class UserResource extends JsonResource
             'name' => $this->name,
             'email' => $this->email,
             'email_verified' => $this->hasVerifiedEmail(),
+            'pending_email' => $this->pending_email,
             'locale' => $this->locale,
             'role' => $this->role,
             'created_at' => $this->created_at,

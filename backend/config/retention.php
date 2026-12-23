@@ -11,6 +11,10 @@ return [
     // proof that the request was handled.
     'removal_requests_months' => 12,
 
+    // Removal requests whose requester never opened the confirmation link: deleted
+    // after this many days (the link expires after 7).
+    'unconfirmed_removal_requests_days' => 14,
+
     // Claim requests: the claimant's message is removed this many months after the decision.
     'claim_messages_months' => 12,
 
@@ -20,6 +24,9 @@ return [
 
     // Error files of company imports (they repeat the invalid records).
     'import_error_files_days' => 30,
+
+    // The admin audit log (who changed what in the admin panel, with their IP address).
+    'admin_audits_months' => 24,
 
     // Failed queue jobs (their payloads hold names and email addresses).
     'failed_jobs_days' => 30,

@@ -8,7 +8,9 @@ use App\Enums\CompanyRole;
 use App\Models\Company;
 use App\Models\CompanyClaim;
 use App\Models\CompanyInvitation;
+use App\Models\Conversation;
 use App\Models\Message;
+use App\Models\RemovalRequest;
 use App\Models\Report;
 use App\Models\User;
 use Illuminate\Support\Carbon;
@@ -32,6 +34,16 @@ class AccountService
 
         return [
             'exported_at' => now()->toIso8601String(),
+            // What Art. 15(1) GDPR asks for besides the data itself.
+            'about' => [
+                'controller' => config('app.name'),
+                'purposes' => 'Your account, the companies you belong to and their messages: to provide the service. Sessions: to keep you signed in securely.',
+                'recipients' => 'The teams of the companies you write to see your name and your messages. Service providers process data on our behalf: see the privacy policy.',
+                'retention' => 'Until you delete your account; see the privacy policy for messages, requests and reports.',
+                'source' => 'You, and the companies you belong to.',
+                'rights' => 'You can correct your data in your account settings, delete your account there, and object or complain as the privacy policy explains.',
+                'privacy_policy' => rtrim((string) config('app.frontend_url'), '/')."/{$user->locale}/privacy",
+            ],
             'account' => [
                 'name' => $user->name,
                 'email' => $user->email,
@@ -76,7 +88,49 @@ class AccountService
                     'status' => $r->status->value,
                     'reported_at' => $r->created_at?->toIso8601String(),
                 ])->all(),
+            'contact_requests_started' => Conversation::where('initiator_user_id', $user->id)->with(['initiator:id,name', 'recipient:id,name'])
+                ->orderBy('id')->get()->map(fn (Conversation $c) => [
+                    'conversation_id' => $c->id,
+                    'from_company' => $c->initiator?->name,
+                    'to_company' => $c->recipient?->name,
+                    'purpose' => $c->purpose->value,
+                    'subject' => $c->subject,
+                    'status' => $c->status->value,
+                    'sent_at' => $c->created_at?->toIso8601String(),
+                ])->all(),
+            'invitations_sent' => CompanyInvitation::where('invited_by', $user->id)->with('company:id,name')->get()
+                ->map(fn (CompanyInvitation $i) => [
+                    'company' => $i->company?->name,
+                    'email' => $i->email,
+                    'role' => $i->role->value,
+                    'expires_at' => $i->expires_at->toIso8601String(),
+                ])->all(),
+            'removal_requests' => RemovalRequest::whereRaw('lower(email) = ?', [mb_strtolower($user->email)])->get()
+                ->map(fn (RemovalRequest $r) => [
+                    'company' => $r->company_name,
+                    'name' => $r->name,
+                    'relationship' => $r->relationship,
+                    'reason' => $r->reason,
+                    'status' => $r->status->value,
+                    'sent_at' => $r->created_at?->toIso8601String(),
+                ])->all(),
+            'sessions' => $this->sessions($user),
         ];
+    }
+
+    /** @return list<array<string, mixed>> sign-in sessions with their IP address and browser */
+    private function sessions(User $user): array
+    {
+        if (config('session.driver') !== 'database') {
+            return [];
+        }
+
+        return DB::table((string) config('session.table'))->where('user_id', $user->id)->orderByDesc('last_activity')->get()
+            ->map(fn (object $s) => [
+                'ip_address' => $s->ip_address,
+                'browser' => $s->user_agent,
+                'last_activity' => Carbon::createFromTimestamp($s->last_activity)->toIso8601String(),
+            ])->values()->all();
     }
 
     /**
@@ -134,6 +188,8 @@ class AccountService
 
             CompanyInvitation::where('email', $user->email)->delete();
             DB::table('sessions')->where('user_id', $user->id)->delete();
+            DB::table('password_reset_tokens')->where('email', $user->email)->delete();
+            // Failed jobs that mention the user are pruned after 30 days (routes/console.php).
             $user->delete(); // memberships and claims go with it; messages stay with their companies
         });
     }

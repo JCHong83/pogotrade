@@ -31,4 +31,12 @@ class RemovalRequestController extends Controller
 
         return response()->json(['message' => __('api.removal_sent')], 201);
     }
+
+    /** From the link in the confirmation email (signed, so it needs no account). */
+    public function confirm(RemovalRequest $removalRequest, Removals $removals): JsonResponse
+    {
+        $removals->confirm($removalRequest);
+
+        return response()->json(['message' => __('api.removal_confirmed')]);
+    }
 }

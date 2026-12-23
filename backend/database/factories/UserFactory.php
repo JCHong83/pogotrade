@@ -50,6 +50,7 @@ class UserFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'role' => UserRole::PlatformAdmin,
+            'has_email_authentication' => true, // required for the admin panel
         ]);
     }
 }

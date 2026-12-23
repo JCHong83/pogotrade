@@ -10,6 +10,10 @@ export const routing = defineRouting({
   locales,
   defaultLocale,
   localePrefix: "always",
+  // Every URL carries its language, so no cookie is needed to remember it: the bare
+  // domain follows the browser's language. Keeps the site to the sign-in and security
+  // cookies the privacy policy lists.
+  localeCookie: false,
 });
 
 export function isLocale(value: string): value is Locale {

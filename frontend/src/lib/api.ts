@@ -24,6 +24,8 @@ export type User = {
   name: string;
   email: string;
   email_verified: boolean;
+  /** A new address waiting for the link sent to it to be opened. */
+  pending_email: string | null;
   locale: string;
   role: "member" | "platform_admin";
   created_at: string;

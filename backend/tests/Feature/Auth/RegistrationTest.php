@@ -53,3 +53,22 @@ it('rejects an email that is already registered', function () use ($valid) {
 
     $this->postJson('/api/v1/register', $valid())->assertJsonValidationErrors('email');
 });
+
+it('refuses passwords bcrypt would cut, and known breached ones', function () {
+    $this->withHeader('Referer', 'http://localhost:3000');
+    $signup = fn (string $password, string $email = 'new@example.com') => $this->postJson('/api/v1/register', [
+        'name' => 'New', 'email' => $email, 'password' => $password, 'password_confirmation' => $password, 'terms' => true,
+    ]);
+
+    $signup(str_repeat('a1', 36).'é')->assertJsonValidationErrors('password'); // 73 bytes, 73 characters
+    $signup(str_repeat('ü', 36).'a1')->assertJsonValidationErrors('password'); // only 38 characters, but 74 bytes
+
+    // Have I Been Pwned answers with hash suffixes; only the 5-character prefix is sent.
+    config(['auth.password_breach_check' => true]);
+    $hash = strtoupper(sha1('letmein123'));
+    Http::fake(['api.pwnedpasswords.com/range/'.substr($hash, 0, 5) => Http::response(substr($hash, 5).":4000\r\n")]);
+    $signup('letmein123')->assertJsonValidationErrors('password');
+    Http::assertSent(fn ($request) => ! str_contains($request->url(), substr($hash, 5)));
+
+    $signup('a-sound-passphrase-42', 'fine@example.com')->assertCreated();
+});

@@ -24,3 +24,12 @@ for (const path of pages) {
     expect(violations).toEqual([]);
   });
 }
+
+test("visitors who don't sign in get no cookies", async ({ page, context }) => {
+  // A page in a language other than the browser's used to set a language cookie.
+  await page.goto("/ko/companies");
+  await page.waitForLoadState("networkidle");
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  expect(await context.cookies()).toEqual([]);
+});

@@ -21,6 +21,7 @@ use App\Filament\Resources\Users\Pages\ListUsers;
 use App\Filament\Resources\Users\UserResource;
 use App\Filament\Widgets\PlatformStats;
 use App\Filament\Widgets\SignupsChart;
+use App\Models\AdminAudit;
 use App\Models\Company;
 use App\Models\CompanyClaim;
 use App\Models\Conversation;
@@ -29,6 +30,7 @@ use App\Models\Report;
 use App\Models\User;
 use App\Notifications\ClaimDecided;
 use App\Notifications\CompanyModerated;
+use Filament\Events\ServingFilament;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Livewire\Livewire;
@@ -65,11 +67,21 @@ it('lets only platform admins with a verified email in', function () {
     $this->actingAs(User::factory()->admin()->unverified()->create())->get('/admin')->assertForbidden();
     auth()->logout();
     $this->get('/admin')->assertRedirect('/admin/login');
+
+    // An admin who hasn't set up the second factor is sent to set it up first.
+    $this->actingAs(User::factory()->admin()->create(['has_email_authentication' => false]))->get('/admin')
+        ->assertRedirectContains('multi-factor-authentication');
+});
+
+it('answers only from the allowed IPs, when they are set', function () {
+    config(['auth.admin_allowed_ips' => ['10.0.0.0/8']]);
+    $this->get('/admin')->assertNotFound();
+    $this->withServerVariables(['REMOTE_ADDR' => '10.1.2.3'])->get('/admin')->assertOk();
 });
 
 it('renders every page of the dashboard', function () {
     foreach (['/admin', '/admin/users', '/admin/companies', "/admin/companies/{$this->acme->id}", "/admin/companies/{$this->acme->id}/edit",
-        '/admin/company-claims', '/admin/reports', '/admin/import-runs', '/admin/subscriptions', '/admin/taxonomy'] as $url) {
+        '/admin/company-claims', '/admin/reports', '/admin/import-runs', '/admin/subscriptions', '/admin/taxonomy', '/admin/admin-audits'] as $url) {
         $this->get($url)->assertOk();
     }
     Livewire::test(PlatformStats::class)->assertSee('Contact requests (30 days)');
@@ -120,11 +132,26 @@ it('deletes a user the same way as their own account deletion: sessions and invi
 });
 
 it('verifies a company and emails the owners', function () {
+    ServingFilament::dispatch(); // what the panel's middleware does on every admin request
     Livewire::test(ViewCompany::class, ['record' => $this->acme->getRouteKey()])->callAction('verify');
 
     expect($this->acme->fresh()->verified_at)->not->toBeNull()
         ->and($this->acme->fresh()->verified_by)->toBe($this->admin->id);
     Notification::assertSentTo($this->owner, CompanyModerated::class, fn ($n) => $n->kind === CompanyModerated::VERIFIED);
+
+    // The audit log records who did it.
+    $audit = AdminAudit::where('subject_type', 'Company')->where('subject_id', $this->acme->id)->sole();
+    expect($audit->user_id)->toBe($this->admin->id)
+        ->and($audit->action)->toBe('updated')
+        ->and($audit->subject_label)->toBe('Acme')
+        ->and($audit->changes['fields'])->toContain('verified_at', 'verified_by')
+        ->and($audit->changes['values'])->toHaveKey('verified_at');
+});
+
+it('audits only the admin panel', function () {
+    $this->acme->update(['name' => 'Acme Two']); // e.g. the owner in the API, or a job
+
+    expect(AdminAudit::count())->toBe(0);
 });
 
 it('suspends a company: hidden, its requests withdrawn, unable to write', function () {

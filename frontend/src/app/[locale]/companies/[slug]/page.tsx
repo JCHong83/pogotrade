@@ -250,6 +250,27 @@ async function CompanyProfile({ params }: PageProps<"/[locale]/companies/[slug]"
           </Link>
         </aside>
       )}
+      {company.source && (
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          {t("sourceLabel")}{" "}
+          {company.source.url ? (
+            <a
+              href={company.source.url}
+              rel="nofollow noopener noreferrer"
+              target="_blank"
+              className="underline underline-offset-4"
+            >
+              {company.source.name}
+            </a>
+          ) : (
+            company.source.name
+          )}
+          {" · "}
+          <Link href="/privacy" className="underline underline-offset-4">
+            {t("whyListed")}
+          </Link>
+        </p>
+      )}
       {!company.claimed && (
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
           {t("removalNote")}{" "}

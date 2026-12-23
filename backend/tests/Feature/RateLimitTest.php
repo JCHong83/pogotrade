@@ -43,3 +43,13 @@ it('lets a Pro company re-translate everything only a few times an hour', functi
     $this->travel(30)->minutes();
     $this->postJson("/api/v1/manage/companies/{$company->id}/translate")->assertTooManyRequests();
 });
+
+it('caps signups per IP per day, so lists of addresses can\'t be checked quickly', function () {
+    $this->withHeader('Referer', 'http://localhost:3000');
+    for ($i = 0; $i < 50; $i++) {
+        $this->postJson('/api/v1/register', ['email' => "u{$i}@example.com"]);
+        $this->travel(7)->seconds(); // under the per-minute limit
+    }
+
+    $this->postJson('/api/v1/register', ['email' => 'last@example.com'])->assertTooManyRequests();
+});

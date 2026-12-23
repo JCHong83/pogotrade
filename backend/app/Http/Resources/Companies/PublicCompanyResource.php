@@ -33,6 +33,11 @@ class PublicCompanyResource extends JsonResource
             'verified' => $this->verified_at !== null,
             // Imported from public sources and not yet taken over by the company.
             'claimed' => $this->claimed_at !== null,
+            // Where an imported profile's data comes from, until the company takes it over.
+            'source' => $this->import_source && $this->claimed_at === null ? [
+                'name' => config("imports.sources.{$this->import_source}.name") ?? $this->import_source,
+                'url' => $this->source_url ?: config("imports.sources.{$this->import_source}.url"),
+            ] : null,
             'products' => PublicProductResource::collection($this->whenLoaded('products')),
         ];
     }

@@ -91,6 +91,8 @@ export type PublicCompany = {
   verified: boolean;
   /** False for profiles imported from public sources that no one has taken over yet. */
   claimed: boolean;
+  /** Where an unclaimed imported profile's data comes from. */
+  source: { name: string; url: string | null } | null;
   products: PublicProduct[];
 };
 

@@ -39,6 +39,8 @@ function Settings() {
         <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t("title")}</h1>
       </div>
       <Profile />
+      <Email />
+      <ChangePassword />
       <Export />
       <Delete />
     </>
@@ -88,16 +90,141 @@ function Profile() {
           required
           error={fieldError("name")}
         />
-        <Field
-          label={t("email")}
-          value={user?.email ?? ""}
-          readOnly
-          disabled
-          hint={t("emailHint")}
-        />
         <p className="text-sm text-zinc-600 dark:text-zinc-400">{t("languageHint")}</p>
         <Button type="submit" loading={pending} className="sm:self-start">
           {t("save")}
+        </Button>
+      </form>
+    </Section>
+  );
+}
+
+function Email() {
+  const t = useTranslations("Account");
+  const tAuth = useTranslations("Auth");
+  const { user, setUser } = useAuth();
+  const { pending, submit, fieldError, formError } = useFormSubmit();
+
+  return (
+    <Section title={t("email")}>
+      <p className="text-sm text-zinc-600 dark:text-zinc-400">
+        {t("emailCurrent", { email: user?.email ?? "" })}
+      </p>
+      {user?.pending_email ? (
+        <>
+          <Alert>{t("emailPending", { email: user.pending_email })}</Alert>
+          <Button
+            variant="secondary"
+            loading={pending}
+            className="sm:self-start"
+            onClick={() =>
+              void submit(async () => {
+                const { data } = await api<{ data: User }>("/user/email", { method: "DELETE" });
+                setUser(data);
+              }, tAuth("errors.generic"))
+            }
+          >
+            {t("emailCancel")}
+          </Button>
+        </>
+      ) : (
+        <form
+          className="flex flex-col gap-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const form = new FormData(e.currentTarget);
+            void submit(async () => {
+              const { data } = await api<{ data: User }>("/user/email", {
+                method: "PUT",
+                body: { email: form.get("email"), password: form.get("password") },
+              });
+              setUser(data);
+            }, tAuth("errors.generic"));
+          }}
+        >
+          {formError && <Alert tone="error">{formError}</Alert>}
+          <Field
+            label={t("newEmail")}
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            error={fieldError("email")}
+          />
+          <Field
+            label={t("currentPassword")}
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            required
+            error={fieldError("password")}
+          />
+          <Button type="submit" variant="secondary" loading={pending} className="sm:self-start">
+            {t("emailChange")}
+          </Button>
+        </form>
+      )}
+    </Section>
+  );
+}
+
+function ChangePassword() {
+  const t = useTranslations("Account");
+  const tAuth = useTranslations("Auth");
+  const { pending, submit, fieldError, formError } = useFormSubmit();
+  const [saved, setSaved] = useState(false);
+
+  return (
+    <Section title={t("passwordTitle")}>
+      <form
+        className="flex flex-col gap-4"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const formElement = e.currentTarget;
+          const form = new FormData(formElement);
+          setSaved(false);
+          void submit(async () => {
+            await api("/user/password", {
+              method: "PUT",
+              body: {
+                current_password: form.get("current_password"),
+                password: form.get("password"),
+                password_confirmation: form.get("password_confirmation"),
+              },
+            });
+            formElement.reset();
+            setSaved(true);
+          }, tAuth("errors.generic"));
+        }}
+      >
+        {formError && <Alert tone="error">{formError}</Alert>}
+        {saved && <Alert tone="success">{t("passwordChanged")}</Alert>}
+        <Field
+          label={t("currentPassword")}
+          name="current_password"
+          type="password"
+          autoComplete="current-password"
+          required
+          error={fieldError("current_password")}
+        />
+        <Field
+          label={t("newPassword")}
+          name="password"
+          type="password"
+          autoComplete="new-password"
+          required
+          hint={tAuth("fields.passwordHint")}
+          error={fieldError("password")}
+        />
+        <Field
+          label={t("confirmPassword")}
+          name="password_confirmation"
+          type="password"
+          autoComplete="new-password"
+          required
+        />
+        <Button type="submit" variant="secondary" loading={pending} className="sm:self-start">
+          {t("passwordChange")}
         </Button>
       </form>
     </Section>

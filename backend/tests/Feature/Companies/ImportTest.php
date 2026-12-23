@@ -37,7 +37,9 @@ it('creates a public, unclaimed profile in the country language', function () {
         ->and($company->website_domain)->toBe('hanbit-elec.co.kr')
         ->and($company->getTranslation('description', 'ko'))->toBe('반도체 부품을 생산합니다.');
 
-    $this->getJson("/api/v1/companies/{$company->slug}")->assertOk()->assertJsonPath('data.claimed', false);
+    $this->getJson("/api/v1/companies/{$company->slug}")->assertOk()->assertJsonPath('data.claimed', false)
+        // The profile names where its data comes from (GDPR Art. 14).
+        ->assertJsonPath('data.source', ['name' => 'kr-registry', 'url' => 'https://example.org/registry/1001']);
 });
 
 it('updates on re-import, matching by source and id, then by website', function () {
@@ -118,4 +120,26 @@ it('points to the existing listing instead of creating a duplicate', function ()
         ])
         ->assertStatus(409)
         ->assertJsonPath('claim_slug', 'hanbitjeonja');
+});
+
+it('keeps business mailboxes and leaves out addresses that name a person', function () {
+    foreach (['info@x.kr', 'sales.eu@x.de', 'Export2@x.it', 'kontakt+web@x.pl', 'vertrieb-de@x.de'] as $email) {
+        expect(CompanyImporter::isRoleAddress($email))->toBeTrue("{$email} is a business mailbox");
+    }
+    foreach (['jan.kowalski@x.pl', 'hans@x.de', 'kim.minsu@x.kr', 'm.rossi@x.it'] as $email) {
+        expect(CompanyImporter::isRoleAddress($email))->toBeFalse("{$email} names a person");
+    }
+
+    $company = (new CompanyImporter('kr-registry'))->import(importRecord(['email' => 'kim.minsu@hanbit-elec.co.kr']))['company'];
+    expect($company->email)->toBeNull();
+
+    // A source assessed as a public register of business contacts may keep them.
+    config(['imports.sources.kr-registry' => ['name' => 'KR registry', 'personal_emails' => true]]);
+    $company = (new CompanyImporter('kr-registry'))->import(importRecord(['email' => 'kim.minsu@hanbit-elec.co.kr']))['company'];
+    expect($company->email)->toBe('kim.minsu@hanbit-elec.co.kr');
+    $this->getJson("/api/v1/companies/{$company->slug}")->assertJsonPath('data.source.name', 'KR registry');
+
+    // Once its team takes over the profile, the source is no longer shown.
+    $company->forceFill(['claimed_at' => now()])->save();
+    $this->getJson("/api/v1/companies/{$company->slug}")->assertJsonPath('data.source', null);
 });

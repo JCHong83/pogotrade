@@ -251,6 +251,8 @@
     "showContact": "Mostrar e-mail e telefone",
     "showContactError": "Não foi possível carregar os contactos. Tente novamente.",
     "contactUnclaimedNone": "Esta empresa ainda não está na Pogo Trade e não foram encontrados contactos públicos.",
+    "sourceLabel": "Fonte deste perfil:",
+    "whyListed": "Porque está esta empresa listada?",
     "removalNote": "Ficha criada a partir de fontes públicas e não quer constar?",
     "removalAction": "Pedir a remoção"
   },
@@ -606,7 +608,17 @@
     "profile": "Perfil",
     "name": "Nome",
     "email": "Endereço de email",
-    "emailHint": "Contacte-nos para alterar o seu endereço de email.",
+    "emailCurrent": "Endereço atual: {email}",
+    "newEmail": "Novo endereço de email",
+    "emailChange": "Alterar endereço de email",
+    "emailPending": "Enviámos um link de confirmação para {email}. O endereço muda quando o abrir.",
+    "emailCancel": "Cancelar a alteração",
+    "passwordTitle": "Palavra-passe",
+    "currentPassword": "Palavra-passe atual",
+    "newPassword": "Nova palavra-passe",
+    "confirmPassword": "Repita a nova palavra-passe",
+    "passwordChange": "Alterar palavra-passe",
+    "passwordChanged": "A sua palavra-passe foi alterada. Os outros dispositivos foram desligados.",
     "languageHint": "Os emails são enviados na língua escolhida no menu de línguas.",
     "save": "Guardar",
     "saved": "Guardado.",
@@ -639,6 +651,8 @@
       "other": "Outra"
     },
     "reason": "Porque deve a ficha ser removida?",
-    "submit": "Enviar pedido"
+    "submit": "Enviar pedido",
+    "confirmTitle": "Confirmar o pedido",
+    "confirmInvalid": "Este link é inválido ou expirou (os links são válidos durante 7 dias). Envie novamente o pedido a partir do perfil da empresa."
   }
 }

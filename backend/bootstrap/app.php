@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\EnsurePlanFeature;
+use App\Http\Middleware\NoCookiesForGuests;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
 use App\Support\QueryFailed;
@@ -26,9 +27,12 @@ return Application::configure(basePath: dirname(__DIR__))
         // Global, so the locale is set before auth and for every error response.
         $middleware->append(SetLocale::class);
         $middleware->append(SecurityHeaders::class);
+        $middleware->append(NoCookiesForGuests::class);
 
         // Cookie-based sessions for requests coming from the Next.js frontend.
         $middleware->statefulApi();
+        // Anonymous page-view counts: no session, so no CSRF token (NoCookiesForGuests).
+        $middleware->validateCsrfTokens(except: ['api/v1/stats/*']);
 
         $middleware->alias(['plan.feature' => EnsurePlanFeature::class]);
     })

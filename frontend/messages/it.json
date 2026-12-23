@@ -251,6 +251,8 @@
     "showContact": "Mostra email e telefono",
     "showContactError": "Impossibile caricare i contatti. Riprova.",
     "contactUnclaimedNone": "Questa azienda non è ancora su Pogo Trade e non sono stati trovati contatti pubblici.",
+    "sourceLabel": "Fonte di questo profilo:",
+    "whyListed": "Perché questa azienda è elencata?",
     "removalNote": "Elencata da fonti pubbliche e non vuoi comparire?",
     "removalAction": "Chiedi la rimozione"
   },
@@ -606,7 +608,17 @@
     "profile": "Profilo",
     "name": "Nome",
     "email": "Indirizzo email",
-    "emailHint": "Contattaci per cambiare indirizzo email.",
+    "emailCurrent": "Indirizzo attuale: {email}",
+    "newEmail": "Nuovo indirizzo email",
+    "emailChange": "Cambia indirizzo email",
+    "emailPending": "Abbiamo inviato un link di conferma a {email}. L'indirizzo cambia quando lo apri.",
+    "emailCancel": "Annulla la modifica",
+    "passwordTitle": "Password",
+    "currentPassword": "Password attuale",
+    "newPassword": "Nuova password",
+    "confirmPassword": "Ripeti la nuova password",
+    "passwordChange": "Cambia password",
+    "passwordChanged": "La password è stata modificata. Gli altri dispositivi sono stati disconnessi.",
     "languageHint": "Le email vengono inviate nella lingua scelta nel menu delle lingue.",
     "save": "Salva",
     "saved": "Salvato.",
@@ -639,6 +651,8 @@
       "other": "Altro"
     },
     "reason": "Perché la scheda dovrebbe essere rimossa?",
-    "submit": "Invia richiesta"
+    "submit": "Invia richiesta",
+    "confirmTitle": "Conferma la richiesta",
+    "confirmInvalid": "Il link non è valido o è scaduto (i link valgono 7 giorni). Invia di nuovo la richiesta dal profilo dell'azienda."
   }
 }

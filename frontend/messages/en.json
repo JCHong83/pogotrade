@@ -251,6 +251,8 @@
     "showContact": "Show email and phone",
     "showContactError": "The contact details could not be loaded. Please try again.",
     "contactUnclaimedNone": "This company isn’t on Pogo Trade yet, and no public contact details were found for it.",
+    "sourceLabel": "Source of this profile:",
+    "whyListed": "Why is this company listed?",
     "removalNote": "Listed from public sources and don't want to be here?",
     "removalAction": "Request removal"
   },
@@ -606,7 +608,17 @@
     "profile": "Profile",
     "name": "Name",
     "email": "Email address",
-    "emailHint": "Contact us to change your email address.",
+    "emailCurrent": "Current address: {email}",
+    "newEmail": "New email address",
+    "emailChange": "Change email address",
+    "emailPending": "We sent a confirmation link to {email}. Your address changes once you open it.",
+    "emailCancel": "Cancel the change",
+    "passwordTitle": "Password",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmPassword": "Repeat the new password",
+    "passwordChange": "Change password",
+    "passwordChanged": "Your password has been changed. Other devices have been signed out.",
     "languageHint": "Emails are sent in the language you choose in the language menu.",
     "save": "Save",
     "saved": "Saved.",
@@ -639,6 +651,8 @@
       "other": "Other"
     },
     "reason": "Why should the listing be removed?",
-    "submit": "Send request"
+    "submit": "Send request",
+    "confirmTitle": "Confirm your request",
+    "confirmInvalid": "This link is invalid or has expired (links work for 7 days). Please send your request again from the company's profile."
   }
 }

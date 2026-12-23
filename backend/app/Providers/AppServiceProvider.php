@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Billing\StripeEvents;
+use App\Filament\AdminAuditor;
 use App\Media\ImageStore;
 use App\Models\Company;
 use App\Models\User;
@@ -39,7 +40,19 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        Password::defaults(fn () => Password::min(8)->letters()->numbers());
+        Password::defaults(function () {
+            $rule = Password::min(8)->letters()->numbers()
+                // bcrypt only reads the first 72 bytes: longer passwords would be cut silently.
+                ->rules(['max:72', function (string $attribute, mixed $value, \Closure $fail) {
+                    if (is_string($value) && strlen($value) > 72) {
+                        $fail('validation.max.string')->translate(['max' => 72]);
+                    }
+                }]);
+
+            // Refuses passwords known from breaches (Have I Been Pwned: only the first 5
+            // characters of the password's SHA-1 hash leave the server). Off in tests.
+            return config('auth.password_breach_check') ? $rule->uncompromised() : $rule;
+        });
 
         Gate::define('access-admin', fn (User $user) => $user->isPlatformAdmin());
 
@@ -63,6 +76,13 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('public-read', fn (Request $request) => self::fromFrontendServer($request)
             ? Limit::none()
             : Limit::perMinute(120)->by($request->ip()));
+
+        // Signups answer "already taken" for a registered email (see docs/reviews/gdpr.md, G13):
+        // a burst for typos, and a daily cap that makes checking lists of addresses slow.
+        RateLimiter::for('register', fn (Request $request) => [
+            Limit::perMinute(10)->by('register-minute|'.$request->ip()),
+            Limit::perDay(50)->by('register-day|'.$request->ip()),
+        ]);
     }
 
     /** Stripe subscriptions belong to companies; see App\Plans\Plan. */
@@ -106,6 +126,8 @@ class AppServiceProvider extends ServiceProvider
 
         // Only the token: the form asks for the email address, so it never sits in a URL
         // (browser history, the website's access logs, analytics).
+        AdminAuditor::register();
+
         ResetPassword::createUrlUsing(fn (User $user, string $token) => "{$frontend}/{$user->locale}/reset-password?".http_build_query([
             'token' => $token,
         ]));

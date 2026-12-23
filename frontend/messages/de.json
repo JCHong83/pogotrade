@@ -251,6 +251,8 @@
     "showContact": "E-Mail und Telefon anzeigen",
     "showContactError": "Die Kontaktdaten konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
     "contactUnclaimedNone": "Dieses Unternehmen ist noch nicht auf Pogo Trade, und es wurden keine öffentlichen Kontaktdaten gefunden.",
+    "sourceLabel": "Quelle dieses Profils:",
+    "whyListed": "Warum ist dieses Unternehmen gelistet?",
     "removalNote": "Aus öffentlichen Quellen eingetragen und Sie möchten nicht gelistet sein?",
     "removalAction": "Entfernung beantragen"
   },
@@ -606,7 +608,17 @@
     "profile": "Profil",
     "name": "Name",
     "email": "E-Mail-Adresse",
-    "emailHint": "Kontaktieren Sie uns, um Ihre E-Mail-Adresse zu ändern.",
+    "emailCurrent": "Aktuelle Adresse: {email}",
+    "newEmail": "Neue E-Mail-Adresse",
+    "emailChange": "E-Mail-Adresse ändern",
+    "emailPending": "Wir haben einen Bestätigungslink an {email} gesendet. Ihre Adresse ändert sich, sobald Sie ihn öffnen.",
+    "emailCancel": "Änderung abbrechen",
+    "passwordTitle": "Passwort",
+    "currentPassword": "Aktuelles Passwort",
+    "newPassword": "Neues Passwort",
+    "confirmPassword": "Neues Passwort wiederholen",
+    "passwordChange": "Passwort ändern",
+    "passwordChanged": "Ihr Passwort wurde geändert. Andere Geräte wurden abgemeldet.",
     "languageHint": "E-Mails werden in der Sprache gesendet, die Sie im Sprachmenü wählen.",
     "save": "Speichern",
     "saved": "Gespeichert.",
@@ -639,6 +651,8 @@
       "other": "Sonstiges"
     },
     "reason": "Warum soll der Eintrag entfernt werden?",
-    "submit": "Anfrage senden"
+    "submit": "Anfrage senden",
+    "confirmTitle": "Anfrage bestätigen",
+    "confirmInvalid": "Dieser Link ist ungültig oder abgelaufen (Links gelten 7 Tage). Bitte senden Sie Ihre Anfrage erneut über das Unternehmensprofil."
   }
 }

@@ -71,6 +71,7 @@ class RemovalRequestResource extends Resource
                 TextColumn::make('relationship')->badge(),
                 TextColumn::make('reason')->limit(60)->toggleable(),
                 TextColumn::make('status')->badge()->color(fn (RemovalStatus $state) => match ($state) {
+                    RemovalStatus::Unconfirmed => 'gray',
                     RemovalStatus::Pending => 'warning',
                     RemovalStatus::Removed => 'success',
                     RemovalStatus::Rejected => 'gray',

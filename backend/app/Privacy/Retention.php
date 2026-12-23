@@ -5,6 +5,7 @@ namespace App\Privacy;
 use App\Enums\ClaimStatus;
 use App\Enums\RemovalStatus;
 use App\Enums\ReportStatus;
+use App\Models\AdminAudit;
 use App\Models\CompanyClaim;
 use App\Models\ImportRun;
 use App\Models\RemovalRequest;
@@ -27,12 +28,18 @@ class Retention
             'reports' => $this->reports(),
             'import_error_files' => $this->importErrorFiles(),
             'expired_sessions' => $this->expiredSessions(),
+            'admin_audits' => AdminAudit::where('created_at', '<', now()->subMonths((int) config('retention.admin_audits_months')))->delete(),
         ];
     }
 
     private function removalRequests(): int
     {
-        return RemovalRequest::where('status', '!=', RemovalStatus::Pending)
+        // Never confirmed by the requester: nothing was decided, so nothing to keep.
+        $unconfirmed = RemovalRequest::where('status', RemovalStatus::Unconfirmed)
+            ->where('created_at', '<', now()->subDays((int) config('retention.unconfirmed_removal_requests_days')))
+            ->delete();
+
+        return $unconfirmed + RemovalRequest::whereIn('status', [RemovalStatus::Removed, RemovalStatus::Rejected])
             ->where('reviewed_at', '<', now()->subMonths((int) config('retention.removal_requests_months')))
             ->where('email', '!=', '')
             ->update(['name' => '', 'email' => '', 'reason' => '', 'updated_at' => now()]);

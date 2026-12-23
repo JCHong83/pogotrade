@@ -1,6 +1,6 @@
 # Phase 11 — Security check against GDPR (and PIPA)
 
-Status: **analysis done; P1 (G1–G7) fixed and tested** (2026-12-23)
+Status: **analysis done; P1 and P2 (G1–G16) fixed and tested, except the lawyer's parts of G12** (2026-12-24)
 
 This is a technical review of the code and configuration. It is not legal advice: the items marked **(lawyer)** need the lawyer who reviews the legal pages.
 
@@ -76,56 +76,56 @@ Each fix has a test: 191 Pest tests and 26 Playwright tests pass. Playwright ran
   - `e2e/analytics.spec.ts` opens a reset link with a token, and checks that the token never reaches Plausible while the campaign tag does.
   - A self-hosted Plausible must use its `script.manual.js`.
 
-### P2 — before launch
+### P2 — before launch — fixed
 
-- [ ] **G8. The data export is incomplete (Art. 15, 20).** `AccountService::export` lacks:
-  - the user's sessions (IP address, browser, last activity)
-  - contact requests they started (recipient company, purpose, subject, status, date)
-  - invitations they sent (to whom, when)
-  - removal requests sent from their email address
+204 Pest tests and 28 Playwright tests pass. Playwright ran against a production build with analytics on.
 
-  Also add a short explanation in the file: categories, purposes, retention, recipients. Art. 15(1) asks for that information too, not only the data.
-- [ ] **G9. Account deletion leaves things behind.**
-  - **Data to delete:** the user's `password_reset_tokens` row (by email), and `failed_jobs` rows that mention the user (or rely on G6's prune and say so).
-  - **What stays, to state in the privacy policy:**
-    - backups for up to 30 days (12 weeks for the weekly dumps)
-    - S3 versions for 30 days
-    - Stripe's records of deleted companies (legal retention)
-    - cached public pages for a few minutes
-  - Also decide whether the deleted company pages should be revalidated on the website at once (a revalidation hook from the API), or whether a few minutes of cache is acceptable.
-- [ ] **G10. Users can't correct their email or change their password (Art. 16, 32).** Only the name and language can be changed. Add:
-  - **change email:** with the current password, verification of the new address, a notice to the old address, and new instant-claim checks
-  - **change password:** with the current password; this ends other sessions (G3)
-- [ ] **G11. The admin panel has no second factor and no audit trail.** Platform admins can see all accounts, all companies and the reported threads.
-  - Require multi-factor authentication for `/admin` (Filament's built-in app or email codes)
-  - Log admin actions in an `admin_audit` table: who verified, suspended, deleted or approved what, and when
-  - Optionally restrict `/admin` by IP
-  - *Art. 5(2), 32*
-- [ ] **G12. Imported data: transparency and minimisation (Art. 14, 21; PIPA Art. 20).**
-  - Show the source on every imported profile, with a link to `source_url` and a "Why is this company listed?" text that links to the privacy policy section. The API doesn't expose the source today.
-  - On import, keep only role addresses (`info@`, `sales@` …). Flag or drop personal-looking emails (`firstname.lastname@`) and the names of individuals, unless the source is a public register where publishing is the norm **(lawyer)**.
-  - Write the legitimate interest assessment (LIA), and record per source: licence, terms, robots.txt, which fields hold personal data. This continues the Phase 0 legal check.
-  - **PIPA:** be ready to tell a Korean data subject the source of their data on request, without delay. Check whether the volume makes proactive notice mandatory (PIPA Art. 20(2)) **(lawyer)**.
-  - Removal requests: confirm the requester's email address with a link before the request reaches the queue. Today anyone can file one in someone else's name, and the emails go to an unverified address.
-- [ ] **G13. Signup reveals existing accounts.**
-  - **Problem:** `RegisterRequest` returns "the email has already been taken".
-  - **Fix:** answer like a normal signup, and email the existing address ("you already have an account; sign in or reset your password"). Otherwise, document the risk as accepted, since signup is limited to 10 a minute. *Art. 32*
-- [ ] **G14. Password policy.**
-  - **Problem:** passwords need 8 characters, letters and numbers. There is no check against known breached passwords and no maximum length; bcrypt ignores anything after 72 bytes.
-  - **Fix:** add `->uncompromised()` (Have I Been Pwned, k-anonymity: only a 5-character hash prefix leaves the server), and `max:72` in bytes or a check. *Art. 32*
-- [ ] **G15. CORS.** Without `config/cors.php`, Laravel's default answers `Access-Control-Allow-Origin: *` on `api/*` (without credentials). The website reaches the API on its own origin, so publish `cors.php` with `allowed_origins` set to `FRONTEND_URL` only, or turn CORS off. *Art. 32*
-- [ ] **G16. Make the privacy policy match what the app does.** It needs to:
-  - **Add data categories:**
-    - removal requesters (people without an account: name, email, relationship, reason)
-    - people invited to a team (email address, possibly without an account)
-    - claim requests (message)
-    - reports (reason, details)
-    - IP address and browser in sessions and rate limits
-    - the requester's language
-  - **Add processors:** Meilisearch (Cloud or self-hosted, region), Redis and Reverb hosting, the email provider by name, Stripe Tax. DeepL receives company texts, which can contain names: state that the DeepL API Pro doesn't keep texts.
-  - **Fix the retention text:** messages are deleted when either company is deleted. The code cascades whole threads, while the policy says "as long as one of the companies exists". Either change the text, or keep threads for the remaining company. Add the periods from G6, G9 and G20.
-  - **Sentry:** "kept for [30] days" needs Sentry's retention set to match (Sentry's default is 90 days). Choose Sentry's EU region (`de.sentry.io`).
-  - **Cookies:** confirm with the live website that next-intl sets no `NEXT_LOCALE` cookie before the visitor changes language (next-intl 4.17). If it does, list it as a strictly necessary preference cookie, or turn it off with `localeCookie: false`.
+- [x] **G8. The data export is complete.**
+  - It now holds sessions (IP address, browser, last activity), contact requests started, invitations sent, and removal requests sent from the user's address.
+  - An `about` block gives what Art. 15(1) asks for: purposes, recipients, retention, source, rights and a link to the privacy policy.
+- [x] **G9. Account deletion.**
+  - Password-reset tokens for the address are now deleted with the account.
+  - Failed jobs are pruned after 30 days (G6).
+  - The privacy policy now says what remains for a while: backups (30 days, weekly ones 12 weeks), file versions (30 days), Stripe's payment records, and cached public pages (a few minutes, `cacheLife("minutes")`).
+  - No revalidation hook: a few minutes of page cache is acceptable.
+- [x] **G10. Change email and password** (Account settings, `AccountSecurityController`).
+  - **Email:** needs the current password. The new address waits in `users.pending_email` and becomes the account's address only once the link sent to it is opened. This reuses the verification link, so the address never appears in a URL.
+  - The old address gets a notice with the new one masked (`a***@new.example`). Reset tokens for the old address are deleted.
+  - The change is refused if someone took the address meanwhile, and a pending change can be cancelled.
+  - Instant claims rely on a verified email, and the new address counts as verified only once confirmed, so no extra checks are needed.
+  - **Password:** needs the current one. It signs out other devices and deletes their session rows, and sends a notice.
+  - **German and Dutch copy:** the new messages use the formal Sie/u, like the existing ones. The website's Dutch sign-in pages already used "je" before this work; that mix is unchanged.
+- [x] **G11. Admin panel.**
+  - **Second factor:** a code by email at every sign-in, required for all admins (Filament's built-in `EmailAuthentication`). An authenticator app would need two extra packages (`pragmarx/google2fa*`).
+  - **Audit log:** `AdminAuditor` records every model the panel creates, changes or deletes: who, when, from which IP, which fields, and the new value of state fields only (no personal data copied). Shown under Operations → Audit log and kept 24 months.
+  - **Optional IP limit:** set `ADMIN_ALLOWED_IPS`; other addresses get a 404.
+- [~] **G12. Imported data.** Code done; the legal parts are still open.
+  - **Done:**
+    - Unclaimed imported profiles name their source (`config/imports.php`, linking to `source_url`) and link to the privacy policy ("Why is this company listed?").
+    - Imports keep only business mailboxes (`info@`, `vertrieb@`, `biuro@` … in the launch languages). Other addresses are left out, and cleared if an earlier import stored one, unless the source sets `personal_emails` after assessment.
+    - Removal requests must be confirmed from the requester's inbox (a link valid 7 days) before they reach the queue. Unconfirmed ones are deleted after 14 days.
+  - **Open (lawyer):**
+    - the legitimate interest assessment
+    - a record per source: licence, terms, robots.txt, personal-data fields
+    - whether names of individuals in descriptions need filtering
+    - PIPA Art. 20(2) proactive notice
+- [x] **G13. Signup reveals existing accounts: risk accepted, and limited.**
+  - Hiding it fully isn't possible as the app works now. Even if signup answered the same either way, an attacker could sign up with a password of their own and then try to log in: that works only for a new address.
+  - Closing that would mean signups don't sign in, and unverified accounts can't log in. That is a product decision.
+  - Instead, signups are now limited to 10 a minute and 50 a day per IP, which makes checking lists of addresses slow.
+  - Forgot-password doesn't reveal anything.
+- [x] **G14. Password policy.**
+  - At most 72 bytes, so bcrypt never cuts silently.
+  - Known breached passwords are refused (`uncompromised()`, k-anonymity: only 5 hash characters leave the server; it fails open if the service is down).
+  - The breach check is switched by `PASSWORD_BREACH_CHECK`, which is off in tests.
+- [x] **G15. CORS.** `config/cors.php` allows only `FRONTEND_URL`. The browser reaches the API through the website's own proxy anyway.
+- [x] **G16. Privacy policy matches the app** (`frontend/content/legal/privacy.en.md`, still a draft).
+  - **New data categories:** team invitations, requests to us (removal, claim, report), sessions and rate limits, the admin log, language.
+  - **Processors:** Redis/Reverb hosting, the private attachment bucket, Meilisearch, Stripe Tax, DeepL API Pro (no retention, texts can name people), Sentry EU, and Plausible without query strings.
+  - **Retention:** messages are deleted with either company; the G6 and G9 periods.
+  - **Cookies:** next-intl's `NEXT_LOCALE` cookie is off (`localeCookie: false`; every URL carries its language).
+  - **Cookies, found while testing:** anonymous visitors got the session and CSRF cookies from the sign-in check on page load and from page-view counts. Now only `/sanctum/csrf-cookie` (before signing in or sending a form) starts a session (`NoCookiesForGuests`), and the view counts are sent without cookies or CSRF. A browser test checks that visitors get no cookies.
+  - **Still to fill in:** the `[placeholders]` (operator, providers' names and regions).
 
 ### P3 — soon after launch
 

@@ -7,6 +7,7 @@ use App\Enums\UserRole;
 use App\Notifications\QueuedResetPassword;
 use App\Notifications\QueuedVerifyEmail;
 use Database\Factories\UserFactory;
+use Filament\Auth\MultiFactor\Email\Contracts\HasEmailAuthentication;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -22,10 +23,11 @@ use Laravel\Sanctum\HasApiTokens;
 /**
  * @property UserRole $role
  * @property string $locale
+ * @property ?string $pending_email
  */
 #[Fillable(['name', 'email', 'password', 'locale'])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable implements FilamentUser, HasLocalePreference, MustVerifyEmail
+class User extends Authenticatable implements FilamentUser, HasEmailAuthentication, HasLocalePreference, MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory, Notifiable;
@@ -45,6 +47,7 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
     {
         return [
             'email_verified_at' => 'datetime',
+            'has_email_authentication' => 'boolean',
             'password' => 'hashed',
             'role' => UserRole::class,
         ];
@@ -54,6 +57,21 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
     public function companies(): BelongsToMany
     {
         return $this->belongsToMany(Company::class)->withPivot('role')->withTimestamps();
+    }
+
+    /**
+     * The address a verification link confirms: a requested new address while
+     * one is pending (see AccountSecurityController), otherwise the current one.
+     */
+    public function getEmailForVerification(): string
+    {
+        return $this->pending_email ?? $this->email;
+    }
+
+    /** Verification links go to the address they confirm; everything else to the current one. */
+    public function routeNotificationForMail(mixed $notification = null): string
+    {
+        return $notification instanceof QueuedVerifyEmail ? $this->getEmailForVerification() : $this->email;
     }
 
     /** Deleting this user would leave a company without an owner. */
@@ -72,6 +90,17 @@ class User extends Authenticatable implements FilamentUser, HasLocalePreference,
     public function canAccessPanel(Panel $panel): bool
     {
         return $this->isPlatformAdmin() && $this->hasVerifiedEmail();
+    }
+
+    /** Admin panel sign-ins ask for a code sent by email (AdminPanelProvider). */
+    public function hasEmailAuthentication(): bool
+    {
+        return (bool) $this->getAttribute('has_email_authentication');
+    }
+
+    public function toggleEmailAuthentication(bool $condition): void
+    {
+        $this->forceFill(['has_email_authentication' => $condition])->save();
     }
 
     /** Emails and notifications are sent in the user's own language. */

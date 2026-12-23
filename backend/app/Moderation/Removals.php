@@ -21,12 +21,23 @@ class Removals
     public function request(Company $company, array $data, string $locale): RemovalRequest
     {
         $request = new RemovalRequest([...$data, 'locale' => $locale, 'company_name' => $company->name]);
+        $request->status = RemovalStatus::Unconfirmed;
         $request->company()->associate($company);
         $request->save();
 
+        // Only someone who can read that inbox gets the request into the queue: nobody
+        // can file one in someone else's name, and our replies reach the requester.
         $request->notify(new RemovalReceived($request));
 
         return $request;
+    }
+
+    /** The requester opened the link in the email: the request goes to the team's queue. */
+    public function confirm(RemovalRequest $request): void
+    {
+        if ($request->status === RemovalStatus::Unconfirmed) {
+            $request->forceFill(['status' => RemovalStatus::Pending])->save();
+        }
     }
 
     /**

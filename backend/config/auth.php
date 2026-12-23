@@ -114,4 +114,14 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    /*
+    | The admin panel (/admin) only answers from these IPs or CIDR ranges
+    | (comma separated). Empty: from anywhere, behind its login and second factor.
+    */
+
+    'admin_allowed_ips' => array_values(array_filter(array_map('trim', explode(',', (string) env('ADMIN_ALLOWED_IPS', ''))))),
+
+    // New passwords are checked against known breaches (Have I Been Pwned, k-anonymity).
+    'password_breach_check' => (bool) env('PASSWORD_BREACH_CHECK', true),
+
 ];

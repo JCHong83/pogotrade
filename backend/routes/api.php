@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Account\AccountController;
+use App\Http\Controllers\Auth\AccountSecurityController;
 use App\Http\Controllers\Auth\CurrentUserController;
 use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\PasswordResetController;
@@ -36,7 +37,7 @@ Route::get('/health', HealthController::class)->middleware('throttle:60,1,health
 Route::prefix('v1')->group(function () {
     // Auth (cookie-based Sanctum SPA sessions)
     Route::group([], function () {
-        Route::post('/register', RegisterController::class)->middleware('throttle:10,1,register');
+        Route::post('/register', RegisterController::class)->middleware('throttle:register');
         // Per IP; LoginRequest also limits failures per email (with and without the IP).
         Route::post('/login', [SessionController::class, 'store'])->middleware('throttle:30,1,login');
         Route::post('/forgot-password', [PasswordResetController::class, 'sendLink'])->middleware('throttle:5,1,forgot-password');
@@ -54,6 +55,10 @@ Route::prefix('v1')->group(function () {
         Route::get('/user/export', [AccountController::class, 'export'])->middleware('throttle:5,1,export');
         Route::get('/user/deletion', [AccountController::class, 'deletion']);
         Route::delete('/user', [AccountController::class, 'destroy'])->middleware('throttle:5,1,delete-account');
+        // Both ask for the current password: limited like a login.
+        Route::put('/user/email', [AccountSecurityController::class, 'changeEmail'])->middleware('throttle:5,1,change-email');
+        Route::delete('/user/email', [AccountSecurityController::class, 'cancelEmailChange']);
+        Route::put('/user/password', [AccountSecurityController::class, 'changePassword'])->middleware('throttle:5,1,change-password');
         Route::post('/email/verification-notification', [EmailVerificationController::class, 'resend'])
             ->middleware('throttle:6,1,verification-email');
     });
@@ -71,6 +76,9 @@ Route::prefix('v1')->group(function () {
     });
     Route::get('/companies/{slug}/contact-details', [ContactController::class, 'details'])->middleware('throttle:20,1,contact-details');
     Route::post('/companies/{slug}/removal-request', [RemovalRequestController::class, 'store'])->middleware('throttle:5,60,removal-request');
+    Route::get('/removal-requests/{removalRequest}/confirm', [RemovalRequestController::class, 'confirm'])
+        ->middleware(['signed:relative', 'throttle:10,1,confirm-removal'])
+        ->name('removal.confirm');
 
     // Sent by the browser once a public page has loaded, for company dashboards
     Route::post('/stats/views', [StatsController::class, 'view'])->middleware('throttle:60,1,stats-views');

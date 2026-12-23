@@ -2,6 +2,8 @@
 
 namespace App\Providers\Filament;
 
+use App\Http\Middleware\RestrictAdminIps;
+use Filament\Auth\MultiFactor\Email\EmailAuthentication;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -31,6 +33,9 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            // Admins see every account, company and reported thread: a code sent by email
+            // on every sign-in. Admins without it set up are asked to on their next one.
+            ->multiFactorAuthentication([EmailAuthentication::make()], isRequired: true)
             ->brandName('Pogo Trade admin')
             ->colors(['primary' => Color::Blue])
             ->navigationGroups(['Review', 'Directory', 'Billing', 'Operations'])
@@ -39,6 +44,7 @@ class AdminPanelProvider extends PanelProvider
             ->pages([Dashboard::class])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->middleware([
+                RestrictAdminIps::class,
                 DisableBladeIconComponents::class,
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,

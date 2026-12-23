@@ -47,6 +47,9 @@ ATTACHMENTS_BUCKET=…         # block all public access; /api/health fails unti
 LOG_STACK=daily              # or the platform's log drain; either way keep logs 30 days
 LOG_DAILY_DAYS=30            # what the privacy policy promises
 LOG_LEVEL=warning
+
+ADMIN_ALLOWED_IPS=           # optional: office/VPN ranges for /admin
+PASSWORD_BREACH_CHECK=true   # default; new passwords are checked against Have I Been Pwned (k-anonymity)
 MEILISEARCH_HOST=…  MEILISEARCH_KEY=…   # a search key with the rights Scout needs
 MAIL_MAILER=…  MAIL_FROM_ADDRESS=hello@pogotrade.com
 REVERB_HOST=ws.pogotrade.com  REVERB_PORT=443  REVERB_SCHEME=https
@@ -79,6 +82,8 @@ php artisan reverb:restart
 ```
 
 After the first deploy: `php artisan scout:import "App\Models\Company"`, then make your account a platform admin (Admin → Users, or `role = 'platform_admin'` in the database).
+
+The admin panel asks every admin for a code sent by email at each sign-in; an admin's first sign-in sets it up. To also limit it to your office or VPN, set `ADMIN_ALLOWED_IPS` (IPs or CIDR ranges, comma separated): other addresses get a 404. Everything admins change is recorded under Operations → Audit log, kept 24 months.
 
 ## Website (Vercel)
 
