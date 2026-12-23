@@ -27,6 +27,15 @@ it('creates a company with the creator as owner', function () use ($valid) {
     expect(Company::first()->roleOf($user))->toBe(CompanyRole::Owner);
 });
 
+it('caps how many companies one person can belong to when creating another', function () use ($valid) {
+    config(['plans.max_companies_per_user' => 2]);
+    $user = User::factory()->create();
+    Company::factory()->count(2)->ownedBy($user)->create();
+
+    $this->actingAs($user)->postJson('/api/v1/manage/companies', $valid())
+        ->assertJsonValidationErrors(['name' => __('api.too_many_companies', ['max' => 2])]);
+});
+
 it('requires a verified email to create a company', function () use ($valid) {
     $this->actingAs(User::factory()->unverified()->create())
         ->postJson('/api/v1/manage/companies', $valid())

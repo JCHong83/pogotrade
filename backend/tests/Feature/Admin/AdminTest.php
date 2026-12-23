@@ -16,6 +16,7 @@ use App\Filament\Resources\ImportRuns\Pages\ListImportRuns;
 use App\Filament\Resources\Reports\Pages\ListReports;
 use App\Filament\Resources\Subscriptions\Pages\ListSubscriptions;
 use App\Filament\Resources\Subscriptions\SubscriptionStats;
+use App\Filament\Resources\Users\Pages\EditUser;
 use App\Filament\Resources\Users\Pages\ListUsers;
 use App\Filament\Resources\Users\UserResource;
 use App\Filament\Widgets\PlatformStats;
@@ -28,6 +29,7 @@ use App\Models\Report;
 use App\Models\User;
 use App\Notifications\ClaimDecided;
 use App\Notifications\CompanyModerated;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Livewire\Livewire;
 
@@ -105,6 +107,18 @@ it('deletes a company the same way its owner would: subscription cancelled, imag
     expect(Company::find($this->acme->id))->toBeNull();
 });
 
+it('deletes a user the same way as their own account deletion: sessions and invitations go too', function () {
+    $user = User::factory()->create(['email' => 'mina@example.com']);
+    $this->acme->invitations()->forceCreate(['email' => 'mina@example.com', 'role' => 'member', 'expires_at' => now()->addDay()]);
+    DB::table('sessions')->insert(['id' => 'sess-1', 'user_id' => $user->id, 'payload' => '', 'last_activity' => time()]);
+
+    Livewire::test(EditUser::class, ['record' => $user->getRouteKey()])->callAction('delete');
+
+    expect(User::find($user->id))->toBeNull()
+        ->and(DB::table('sessions')->where('user_id', $user->id)->exists())->toBeFalse()
+        ->and($this->acme->invitations()->exists())->toBeFalse();
+});
+
 it('verifies a company and emails the owners', function () {
     Livewire::test(ViewCompany::class, ['record' => $this->acme->getRouteKey()])->callAction('verify');
 
@@ -116,7 +130,8 @@ it('verifies a company and emails the owners', function () {
 it('suspends a company: hidden, its requests withdrawn, unable to write', function () {
     $other = Company::factory()->published()->ownedBy(User::factory()->create())->create(['claimed_at' => now()]);
     $pending = conversationWith($this->acme, $other, ConversationStatus::Pending);
-    $open = conversationWith($other, $this->acme);
+    $third = Company::factory()->published()->ownedBy(User::factory()->create())->create(['claimed_at' => now()]);
+    $open = conversationWith($third, $this->acme); // one active thread per pair
 
     Livewire::test(ViewCompany::class, ['record' => $this->acme->getRouteKey()])
         ->callAction('suspend', ['reason' => 'Fake listings'])

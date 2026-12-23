@@ -32,7 +32,7 @@ it('shows visibility, inbox, completeness, team and plan', function () {
     $sender = Company::factory()->published()->create(['name' => 'Hanbit']);
     contactRequest($sender, $this->company);
     contactRequest($sender, $this->company, ['status' => ConversationStatus::Declined, 'created_at' => now()->subDays(40)]);
-    contactRequest($this->company, $sender);
+    contactRequest($this->company, Company::factory()->published()->create()); // sent: one active thread per pair
 
     $response = $this->actingAs($this->owner)->getJson("/api/v1/manage/companies/{$this->company->id}/dashboard")->assertOk();
 

@@ -9,8 +9,10 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use Illuminate\Queue\Attributes\DeleteWhenMissingModels;
 
 /** Tells a claimant whether their request for a company profile was approved. */
+#[DeleteWhenMissingModels]
 class ClaimDecided extends Notification implements ShouldQueue
 {
     use Queueable;

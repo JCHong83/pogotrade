@@ -4,6 +4,7 @@ use App\Enums\TranslationStatus;
 use App\Jobs\TranslateFields;
 use App\Models\Company;
 use App\Translation\Translator;
+use Illuminate\Support\Facades\DB;
 
 /** A translator that runs $during on its first call, like an edit saved while DeepL is working. */
 function translatorWithEditDuring(Closure $during): Translator
@@ -102,4 +103,33 @@ it('sends only missing or outdated texts to the translation service', function (
     $translator->sent = [];
     $run();
     expect($translator->sent)->toBe(['de:A new description']);
+});
+
+it('drops a queued translation quietly when the company was deleted meanwhile', function () {
+    config(['queue.default' => 'database']);
+    $company = Company::factory()->published()->create();
+    TranslateFields::dispatch($company, ['description']);
+    $company->delete();
+
+    $this->artisan('queue:work', ['--once' => true, '--stop-when-empty' => true])->assertSuccessful();
+
+    expect(DB::table('jobs')->count())->toBe(0)
+        ->and(DB::table('failed_jobs')->count())->toBe(0);
+});
+
+it('queues work only once the database change it belongs to is committed', function () {
+    config(['queue.default' => 'database']);
+    $company = Company::factory()->published()->create();
+
+    try {
+        DB::transaction(function () use ($company) {
+            TranslateFields::dispatch($company, ['description']);
+            throw new RuntimeException('rolled back');
+        });
+    } catch (RuntimeException) {
+    }
+    expect(DB::table('jobs')->count())->toBe(0);
+
+    DB::transaction(fn () => TranslateFields::dispatch($company, ['description']));
+    expect(DB::table('jobs')->count())->toBe(1);
 });

@@ -1,5 +1,6 @@
 <?php
 
+use App\Companies\CompanyRemover;
 use App\Enums\CompanyRole;
 use App\Enums\ConversationStatus;
 use App\Events\ConversationUpdated;
@@ -9,6 +10,7 @@ use App\Models\Conversation;
 use App\Models\Report;
 use App\Models\User;
 use App\Notifications\ConversationMail;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Notification;
@@ -65,7 +67,10 @@ it('sends a contact request that the recipient accepts, then both write', functi
 
     $this->postJson("/api/v1/conversations/{$id}/messages", ['body' => 'Happy to help. What specs do you need?'])->assertCreated();
 
+    $this->getJson('/api/v1/conversations/counts')->assertJsonPath("data.{$this->hanbit->id}.unread", 0); // own message
+
     $this->actingAs($this->alice);
+    $this->getJson('/api/v1/conversations/counts')->assertJsonPath("data.{$this->acme->id}.unread", 1);
     $this->getJson("/api/v1/conversations?company={$this->acme->id}&box=messages")
         ->assertJsonPath('data.0.unread', true)
         ->assertJsonPath('data.0.last_message.excerpt', 'Happy to help. What specs do you need?');
@@ -115,6 +120,11 @@ it('refuses requests that are not allowed', function () {
     // Writing for a company you're not in.
     contactHanbit(['from_company_id' => $this->hanbit->id])->assertJsonValidationErrors('from_company_id');
 
+    // Writing to a company you're also in, as another of your companies.
+    $this->hanbit->members()->attach($this->alice, ['role' => 'member']);
+    contactHanbit()->assertJsonValidationErrors(['from_company_id' => __('api.contact_own_company')]);
+    $this->hanbit->members()->detach($this->alice);
+
     // A draft profile can't send.
     $this->acme->forceFill(['status' => 'draft'])->save();
     contactHanbit()->assertJsonValidationErrors('from_company_id');
@@ -123,6 +133,18 @@ it('refuses requests that are not allowed', function () {
     // One active thread per pair: the error points to it.
     $id = contactHanbit()->assertCreated()->json('data.id');
     contactHanbit()->assertJsonValidationErrors('from_company_id')->assertJsonPath('errors.conversation_id.0', (string) $id);
+});
+
+it('allows one active thread per pair of companies even for requests sent at the same moment', function () {
+    $thread = fn (Company $from, Company $to, string $status) => (new Conversation)->forceFill([
+        'initiator_company_id' => $from->id, 'recipient_company_id' => $to->id,
+        'purpose' => 'buying', 'subject' => 'Parts', 'status' => $status,
+    ])->save();
+
+    $thread($this->acme, $this->hanbit, 'declined');
+    $thread($this->acme, $this->hanbit, 'pending');
+    // Bypassing the contact form's check, as a simultaneous request would.
+    expect(fn () => $thread($this->hanbit, $this->acme, 'open'))->toThrow(UniqueConstraintViolationException::class);
 });
 
 it('limits new requests per day', function () {
@@ -134,6 +156,16 @@ it('limits new requests per day', function () {
     $this->postJson("/api/v1/companies/{$other->slug}/contact", [
         'from_company_id' => $this->acme->id, 'purpose' => 'other', 'subject' => 'Hello', 'message' => str_repeat('b', 30),
     ])->assertJsonValidationErrors('from_company_id');
+});
+
+it('limits new requests per person across all their companies', function () {
+    config(['plans.max_daily_requests_per_user' => 1]);
+    $this->actingAs($this->alice);
+    $second = Company::factory()->published()->ownedBy($this->alice)->create(['claimed_at' => now()]);
+
+    contactHanbit()->assertCreated();
+    contactHanbit(['from_company_id' => $second->id])
+        ->assertJsonValidationErrors(['from_company_id' => __('api.contact_user_daily_limit')]);
 });
 
 it('keeps threads private to the two companies', function () {
@@ -166,6 +198,16 @@ it('stores attachments privately and serves them to the two companies only', fun
     $this->actingAs(User::factory()->create())->get("/api/v1/conversations/{$id}/attachments/{$attachment['id']}")->assertNotFound();
 
     contactHanbit(['attachments' => [UploadedFile::fake()->create('run.exe', 10)]])->assertJsonValidationErrors('attachments.0');
+});
+
+it('deletes attachment files with a deleted company\'s conversations', function () {
+    $this->actingAs($this->alice);
+    $id = contactHanbit(['attachments' => [UploadedFile::fake()->create('specs.pdf', 200, 'application/pdf')]])->json('data.id');
+    expect(Storage::disk('local')->allFiles("conversations/{$id}"))->toHaveCount(1);
+
+    app(CompanyRemover::class)->delete($this->hanbit);
+
+    expect(Storage::disk('local')->exists("conversations/{$id}"))->toBeFalse();
 });
 
 it('records reports, and reporting a request declines it', function () {

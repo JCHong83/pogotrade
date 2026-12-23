@@ -5,12 +5,15 @@ namespace App\Companies;
 use App\Http\Controllers\Billing\BillingController;
 use App\Media\ImageStore;
 use App\Models\Company;
+use App\Models\Conversation;
 use App\Plans\Plan;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * Deletes a company for good: its Pro subscription is cancelled at Stripe
  * first (it would otherwise keep charging), then its images, then the
- * company with everything that belongs to it.
+ * company with everything that belongs to it. Its conversations go with it
+ * (on both sides), so their attachment files are deleted too.
  */
 class CompanyRemover
 {
@@ -27,7 +30,14 @@ class CompanyRemover
             }
         }
 
+        $conversations = Conversation::involving($company->id)->pluck('id');
+
         $company->delete();
+
+        $disk = Storage::disk(config('messaging.disk'));
+        foreach ($conversations as $id) {
+            $disk->deleteDirectory("conversations/{$id}");
+        }
     }
 
     /** Ends a running subscription at once, e.g. when no one is left to pay for or manage it. */

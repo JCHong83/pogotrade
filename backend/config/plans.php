@@ -44,6 +44,14 @@ return [
         ],
     ],
 
+    // Companies a user may create while belonging to this many (abuse
+    // protection: the daily request limit is per company).
+    'max_companies_per_user' => 10,
+
+    // New contact requests one person may send per 24 hours, across all their
+    // companies (abuse protection, on top of each company's plan limit).
+    'max_daily_requests_per_user' => 100,
+
     // Products a company may list, whatever its plan's `products` limit (abuse
     // protection, not a plan limit: on Pro each product is machine-translated).
     'max_products' => 200,

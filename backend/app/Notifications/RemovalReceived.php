@@ -7,8 +7,10 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use Illuminate\Queue\Attributes\DeleteWhenMissingModels;
 
 /** Confirms to the requester that a removal request arrived. */
+#[DeleteWhenMissingModels]
 class RemovalReceived extends Notification implements ShouldQueue
 {
     use Queueable;

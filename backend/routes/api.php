@@ -29,7 +29,7 @@ use App\Http\Controllers\Team\TeamController;
 use Illuminate\Support\Facades\Route;
 
 // For uptime monitors (see HealthController).
-Route::get('/health', HealthController::class);
+Route::get('/health', HealthController::class)->middleware('throttle:60,1,health');
 
 // Every throttle:max,minutes,<name> has its own name: without one, all of them
 // share a single counter per user (or per IP), whatever the route.

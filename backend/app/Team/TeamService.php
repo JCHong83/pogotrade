@@ -20,6 +20,9 @@ use Illuminate\Validation\ValidationException;
  */
 class TeamService
 {
+    /** Minutes before the same invitation can be emailed again. */
+    public const RESEND_AFTER_MINUTES = 10;
+
     /** Invite someone, or renew and resend their open invitation. */
     public function invite(Company $company, User $inviter, string $email, CompanyRole $role): CompanyInvitation
     {
@@ -34,6 +37,10 @@ class TeamService
         }
 
         $invitation = $company->invitations()->firstOrNew(['email' => $email]);
+        // Resending is for a lost email, not a way to send the same address mail after mail.
+        if ($invitation->exists && $invitation->updated_at?->gt(now()->subMinutes(self::RESEND_AFTER_MINUTES))) {
+            $this->fail('email', 'team_invitation_recent');
+        }
         if (! $invitation->exists) {
             if ($company->invitations()->active()->count() >= config('plans.max_pending_invitations')) {
                 $this->fail('email', 'team_too_many_invitations');

@@ -5,6 +5,7 @@ use App\Models\Company;
 use App\Models\CompanyInvitation;
 use App\Models\User;
 use App\Notifications\TeamInvitation;
+use App\Team\TeamService;
 use Illuminate\Notifications\AnonymousNotifiable;
 use Illuminate\Support\Facades\Notification;
 
@@ -68,6 +69,13 @@ it('only lets the invited email accept, before the invitation expires', function
 it('renews an open invitation instead of duplicating it and refuses current members', function () {
     $this->actingAs($this->owner);
     $this->postJson(teamUrl('/invitations'), ['email' => 'mina@example.com', 'role' => 'member'])->assertCreated();
+
+    // Not emailed again straight away (resending isn't a way to flood an inbox).
+    $this->postJson(teamUrl('/invitations'), ['email' => 'mina@example.com', 'role' => 'admin'])
+        ->assertJsonValidationErrors(['email' => __('api.team_invitation_recent')]);
+    Notification::assertSentTimes(TeamInvitation::class, 1);
+
+    $this->travel(TeamService::RESEND_AFTER_MINUTES + 1)->minutes();
     $this->postJson(teamUrl('/invitations'), ['email' => 'mina@example.com', 'role' => 'admin'])->assertCreated();
 
     expect(CompanyInvitation::sole()->role)->toBe(CompanyRole::Admin);

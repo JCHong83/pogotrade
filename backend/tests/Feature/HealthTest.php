@@ -22,3 +22,10 @@ it('reports the services uptime monitors care about', function () {
     Cache::put(Heartbeat::QUEUE, now()->subMinutes(10)->getTimestamp());
     $this->getJson('/api/health')->assertStatus(503)->assertJsonPath('checks.queue', false);
 });
+
+it('is rate limited, since every call reaches the database and the search engine', function () {
+    for ($i = 0; $i < 60; $i++) {
+        $this->getJson('/api/health');
+    }
+    $this->getJson('/api/health')->assertTooManyRequests();
+});

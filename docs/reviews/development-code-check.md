@@ -1,6 +1,6 @@
 # Phase 11 — Development code check
 
-Status: **first pass done; must-fix items 1–7 fixed and tested** (2026-12-23)
+Status: **first pass done; must-fix (1–7) and should-fix (8–20) items fixed and tested** (2026-12-23)
 
 ## Baseline
 
@@ -36,21 +36,25 @@ Each fix has a Pest test. 173 tests pass.
 
 **Deploy:** set the same `FRONTEND_API_KEY` in the API and on Vercel, then run the two new migrations.
 
-### Should fix
+### Should fix — fixed
 
-8. **Unlimited companies per user.** The spam limit (20 requests a day) applies per company, and `POST /manage/companies` only has `throttle:10,1`, so one account can create companies to multiply its quota. Fix: cap companies per user, or count requests per user too.
-9. **Invitation resend can be used to send spam.** Re-inviting the same address resends the email each time (20 a minute). The company name in the email is user-controlled, so this works as a spam relay. Fix: a resend cooldown per invitation.
-10. **A removal is reported even when nothing was removed.** `Removals::approve` emails "removed" even if the company was claimed in the meantime and so not deleted. Fix: reject or report that case.
-11. **Attachment files are orphaned.** Deleting a company, which cascades to its conversations and messages, leaves the `conversations/{id}` files on the private disk. This is also a GDPR erasure item.
-12. **Queued jobs and notifications fail when their model is gone.** `TranslateFields` and the notifications serialize models, so a deleted company or conversation throws `ModelNotFoundException` and fills `failed_jobs`. The job's "deleted meanwhile" check never runs. Fix: `$deleteWhenMissingModels = true`.
-13. **`after_commit` is false on every queue connection.** `Removals::approve` and `ClaimService::approve` notify from inside or around transactions. Fix: set `after_commit => true` to rule out jobs running before the commit.
-14. **Two active threads between the same pair are possible.** Two concurrent contact requests can both pass `Conversation::activeBetween`. Fix: a partial unique index on the pair while the thread is pending or open (normalized least/greatest), or a lock.
-15. **A user in both companies of a thread can't answer as the recipient.** `Conversation::sideOf` always returns the initiator, so such a user can open a request from A to B but never accept it as B.
-16. **Claim search is a full table scan.** `ClaimController::search` uses `name ilike '%q%'`, which scans every company once the directory is imported. Fix: use Meilisearch (filter `claimed = false`) or a `pg_trgm` index.
-17. **The inbox badge reloads every open thread.** `Conversation::countsFor` loads every open thread of every company of the user on each poll (every 30 s without Reverb). Fix: count in SQL.
-18. **`/api/health` is public and unthrottled**, and it calls Meilisearch over HTTP on every request. Fix: add a throttle.
-19. **No integer caps.** `products.position` has no `max` (`ProductController::update`), so values above 2³¹ give a 500.
-20. **The admin user delete bypasses `AccountService`.** `Filament/Users/Pages/EditUser.php` leaves sessions and pending invitations to the user's email behind.
+Each fix has a Pest test. 182 tests pass.
+
+8. **Unlimited companies per user.** Fixed: a user can create a company only while they belong to fewer than `plans.max_companies_per_user` (10). Contact requests are also limited per person across all their companies (`plans.max_daily_requests_per_user`, 100 a day).
+9. **Invitation resend spam.** Fixed: the same invitation can be emailed again only after 10 minutes (`TeamService::RESEND_AFTER_MINUTES`).
+10. **Removal reported though nothing was removed.** Fixed: `Removals::approve` returns false for a listing claimed in the meantime. Nothing is decided or emailed, and the admin sees a warning.
+11. **Orphaned attachment files.** Fixed: `CompanyRemover` deletes the attachment folders of the company's conversations.
+12. **Jobs failing on deleted models.** Fixed: `#[DeleteWhenMissingModels]` on `TranslateFields` and every queued notification that carries a model.
+13. **`after_commit`.** Fixed: `true` on every queue connection. Work dispatched in a rolled-back transaction is never queued.
+14. **Two active threads per pair.** Fixed: a partial unique index on the normalized pair while a thread is pending or open. A simultaneous second request gets the usual "already in touch" answer.
+15. **User in both companies.** Fixed: the API refuses a contact request to a company the user is also in, as the frontend already did.
+16. **Claim search full scan.** Fixed: a `pg_trgm` GIN index on the names of unclaimed companies. With 200,000 rows the planner uses a bitmap index scan.
+17. **Inbox badge loaded every thread.** Fixed: `Conversation::countsFor` counts in SQL.
+18. **`/api/health` unthrottled.** Fixed: 60 a minute per IP.
+19. **No integer cap on `position`.** Fixed in the first batch: `max:10000`.
+20. **Admin user delete bypassed `AccountService`.** Fixed: the Filament delete action uses `AccountService::delete`, so sessions and invitations to the user's email go too.
+
+**Deploy:** four new migrations in total (foreign-key indexes, `translation_sources`, one active thread per pair, trigram index). The trigram migration runs `CREATE EXTENSION IF NOT EXISTS pg_trgm`.
 
 ### Minor / notes
 

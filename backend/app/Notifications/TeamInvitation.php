@@ -7,8 +7,10 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use Illuminate\Queue\Attributes\DeleteWhenMissingModels;
 
 /** Invites someone (with or without an account) to join a company's team. */
+#[DeleteWhenMissingModels]
 class TeamInvitation extends Notification implements ShouldQueue
 {
     use Queueable;

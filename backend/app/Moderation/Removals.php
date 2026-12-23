@@ -29,13 +29,21 @@ class Removals
         return $request;
     }
 
-    /** Remove the listing for good and keep imports from bringing it back. */
-    public function approve(RemovalRequest $request, User $admin): void
+    /**
+     * Remove the listing for good and keep imports from bringing it back.
+     *
+     * @return bool false when the company was claimed meanwhile: its team now
+     *              controls the profile, so nothing is removed or decided
+     */
+    public function approve(RemovalRequest $request, User $admin): bool
     {
         $company = $request->company;
+        if ($company?->isClaimed()) {
+            return false;
+        }
 
         DB::transaction(function () use ($request, $admin, $company) {
-            if ($company && ! $company->isClaimed()) {
+            if ($company) {
                 ImportSuppression::forCompany($company, 'removal_request');
                 $this->remover->delete($company);
             }
@@ -45,6 +53,8 @@ class Removals
                 ->each(fn (RemovalRequest $other) => $this->decide($other, RemovalStatus::Removed, $admin));
             $this->decide($request, RemovalStatus::Removed, $admin);
         });
+
+        return true;
     }
 
     public function reject(RemovalRequest $request, User $admin): void

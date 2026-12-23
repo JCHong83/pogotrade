@@ -93,7 +93,13 @@ class RemovalRequestResource extends Resource
                     ->requiresConfirmation()
                     ->modalDescription('The listing is deleted and later imports skip it. The requester is emailed. If the company has been claimed since, it is kept: its team decides.')
                     ->action(function (RemovalRequest $record, Removals $removals) {
-                        $removals->approve($record, self::admin());
+                        if (! $removals->approve($record, self::admin())) {
+                            Notification::make()->title('Claimed since the request: kept')
+                                ->body('Its team now controls the profile. Reject the request, or contact the company.')
+                                ->warning()->send();
+
+                            return;
+                        }
                         Notification::make()->title('Listing removed')->success()->send();
                     }),
                 Action::make('reject')

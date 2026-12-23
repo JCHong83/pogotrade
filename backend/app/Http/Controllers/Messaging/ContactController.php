@@ -10,6 +10,7 @@ use App\Models\Company;
 use App\Models\Conversation;
 use App\Models\User;
 use App\Plans\Plan;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -76,7 +77,8 @@ class ContactController extends Controller
 
         $fail = fn (string $key) => throw ValidationException::withMessages(['from_company_id' => __("api.{$key}")]);
 
-        if ($from->id === $to->id) {
+        // Also when writing as another of the user's companies: they'd be on both sides of the thread.
+        if ($from->id === $to->id || $user->companies()->whereKey($to->id)->exists()) {
             $fail('contact_own_company');
         }
         // Unclaimed profiles have no one to answer: their public email and phone are shown instead.
@@ -90,19 +92,30 @@ class ContactController extends Controller
         if (! $from->isPublished()) {
             $fail('contact_publish_first');
         }
+        // The id lets the contact page link to the thread that's already there.
+        $alreadyActive = fn (Conversation $existing) => throw ValidationException::withMessages([
+            'from_company_id' => __('api.contact_existing'),
+            'conversation_id' => (string) $existing->id,
+        ]);
         if ($existing = Conversation::activeBetween($from->id, $to->id)) {
-            // The id lets the contact page link to the thread that's already there.
-            throw ValidationException::withMessages([
-                'from_company_id' => __('api.contact_existing'),
-                'conversation_id' => (string) $existing->id,
-            ]);
+            $alreadyActive($existing);
         }
         $limit = Plan::for($from)->limit('daily_requests');
         if ($limit !== null && $from->contactRequestsSentToday() >= $limit) {
             $fail('contact_daily_limit');
         }
+        // Per person too, so creating more companies doesn't multiply the limit.
+        $sentByUser = Conversation::where('initiator_user_id', $user->id)->where('created_at', '>=', now()->subDay())->count();
+        if ($sentByUser >= (int) config('plans.max_daily_requests_per_user')) {
+            $fail('contact_user_daily_limit');
+        }
 
-        $conversation = $messenger->request($user, $from, $to, $data, $request->file('attachments', []));
+        try {
+            $conversation = $messenger->request($user, $from, $to, $data, $request->file('attachments', []));
+        } catch (UniqueConstraintViolationException $e) {
+            // Sent at the same moment as another request between the two (see the one-active-per-pair index).
+            $alreadyActive(Conversation::activeBetween($from->id, $to->id) ?? throw $e);
+        }
 
         return response()->json(['data' => ['id' => $conversation->id, 'status' => ConversationStatus::Pending]], 201);
     }

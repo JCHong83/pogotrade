@@ -7,12 +7,14 @@ use App\Models\Product;
 use App\Translation\Translator;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Queue\Attributes\DeleteWhenMissingModels;
 use Illuminate\Support\Facades\DB;
 
 /**
  * Machine-translates fields from a company's (or product's) source language
  * into every other platform language, skipping texts the company corrected.
  */
+#[DeleteWhenMissingModels]
 class TranslateFields implements ShouldQueue
 {
     use Queueable;

@@ -39,6 +39,13 @@ class CompanyController extends Controller
             'source_locale' => ['required', Rule::in(config('app.supported_locales'))],
         ]);
 
+        /** @var User $user */
+        $user = $request->user();
+        $max = (int) config('plans.max_companies_per_user');
+        if ($user->companies()->count() >= $max) {
+            throw ValidationException::withMessages(['name' => __('api.too_many_companies', ['max' => $max])]);
+        }
+
         // Already listed from public sources: take that profile over instead of duplicating it.
         if ($existing = $this->unclaimedListing($data)) {
             return response()->json([

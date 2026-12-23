@@ -8,8 +8,10 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use Illuminate\Queue\Attributes\DeleteWhenMissingModels;
 
 /** Tells the requester whether the listing was removed. */
+#[DeleteWhenMissingModels]
 class RemovalDecided extends Notification implements ShouldQueue
 {
     use Queueable;

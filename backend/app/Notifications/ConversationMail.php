@@ -8,11 +8,13 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use Illuminate\Queue\Attributes\DeleteWhenMissingModels;
 
 /**
  * Emails about a thread, in the recipient's language: a new contact request,
  * the answer to one, or a new message.
  */
+#[DeleteWhenMissingModels]
 class ConversationMail extends Notification implements ShouldQueue
 {
     use Queueable;

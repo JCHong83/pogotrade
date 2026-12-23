@@ -97,10 +97,14 @@ class Conversation extends Model
      */
     public static function countsFor(Company $company): array
     {
-        $open = static::involving($company->id)->where('status', ConversationStatus::Open)->whereNotNull('last_message_id')->get();
+        // Counted in the database: the badge asks often, and a busy company has many threads.
+        $readMarker = 'CASE WHEN initiator_company_id = ? THEN initiator_read_id ELSE recipient_read_id END';
 
         return [
-            'unread' => $open->filter(fn (Conversation $c) => $c->isUnreadFor($company))->count(),
+            'unread' => static::involving($company->id)->where('status', ConversationStatus::Open)
+                ->whereNotNull('last_message_id')
+                ->whereRaw("COALESCE({$readMarker}, 0) < last_message_id", [$company->id])
+                ->count(),
             'requests' => static::where('recipient_company_id', $company->id)->where('status', ConversationStatus::Pending)->count(),
         ];
     }

@@ -55,3 +55,19 @@ it('only takes requests for unclaimed listings', function () {
     ])->assertStatus(422);
     expect(RemovalRequest::count())->toBe(0);
 });
+
+it('keeps a listing claimed after the request, and does not tell the requester it was removed', function () {
+    $company = (new CompanyImporter('de-registry'))->import(removalRecord())['company'];
+    $this->postJson("/api/v1/companies/{$company->slug}/removal-request", [
+        'name' => 'Hans Klein', 'email' => 'hans@example.com', 'relationship' => 'other', 'reason' => 'Please remove this company listing.',
+    ])->assertCreated();
+    $request = RemovalRequest::sole();
+    $company->forceFill(['claimed_at' => now()])->save();
+
+    $this->actingAs(User::factory()->admin()->create());
+    Livewire::test(ListRemovalRequests::class)->callTableAction('remove', $request)->assertNotified('Claimed since the request: kept');
+
+    expect(Company::find($company->id))->not->toBeNull()
+        ->and($request->fresh()->status)->toBe(RemovalStatus::Pending);
+    Notification::assertNotSentTo($request, RemovalDecided::class);
+});

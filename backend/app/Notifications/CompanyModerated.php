@@ -8,8 +8,10 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use Illuminate\Queue\Attributes\DeleteWhenMissingModels;
 
 /** Tells a company's owners what the platform team decided: verified, suspended or reinstated. */
+#[DeleteWhenMissingModels]
 class CompanyModerated extends Notification implements ShouldQueue
 {
     use Queueable;
