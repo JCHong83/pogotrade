@@ -86,12 +86,15 @@
     "createTitle": "Criar um perfil de empresa",
     "createText": "Apresente a sua empresa e os seus produtos para que parceiros na Coreia e na Europa o encontrem.",
     "joinTitle": "Juntar-se à sua empresa",
-    "joinText": "A sua empresa já está no Pogo Trade? Junte-se com o convite de um colega.",
-    "soon": "Em breve",
+    "joinText": "Peça a um colega que gere a sua empresa no Pogo Trade para o convidar em {email}. O convite aparecerá aqui.",
     "yourCompanies": "As suas empresas",
     "createAction": "Criar perfil de empresa",
     "findTitle": "Encontre a sua empresa",
-    "findText": "A sua empresa pode já estar na plataforma. Encontre-a e reivindique o perfil em vez de começar do zero."
+    "findText": "A sua empresa pode já estar na plataforma. Encontre-a e reivindique o perfil em vez de começar do zero.",
+    "invitationsTitle": "Convites",
+    "invitedBy": "{name} convidou-o como {role}",
+    "accept": "Aderir",
+    "decline": "Recusar"
   },
   "Manage": {
     "editorTitle": "Editar empresa",
@@ -181,7 +184,8 @@
       "confirmDelete": "Eliminar este produto? Não é possível anular."
     },
     "contactVisibility": "A sua morada aparece no perfil público. O e-mail e o telefone são mostrados quando um visitante os pede, se o permitir abaixo.",
-    "showContact": "Mostrar e-mail e telefone no nosso perfil público"
+    "showContact": "Mostrar e-mail e telefone no nosso perfil público",
+    "backToDashboard": "Painel"
   },
   "Company": {
     "machineTranslated": "Traduzido automaticamente do {language}",
@@ -337,5 +341,103 @@
     "reportSend": "Enviar denúncia",
     "reportSent": "Obrigado. A nossa equipa vai analisar.",
     "cancel": "Cancelar"
+  },
+  "Dashboard": {
+    "title": "Painel da empresa",
+    "allCompanies": "As suas empresas",
+    "editProfile": "Editar perfil",
+    "viewProfile": "Ver detalhes do perfil",
+    "draftNote": "O seu perfil é um rascunho. Adicione uma descrição e publique-o para que outras empresas o encontrem.",
+    "draftNoteMember": "Este perfil é um rascunho. Um proprietário ou administrador pode publicá-lo.",
+    "roles": {
+      "owner": "Proprietário",
+      "admin": "Administrador",
+      "member": "Membro"
+    },
+    "visibility": "Visibilidade",
+    "periodHint": "Últimos {days} dias, comparados com os {days} dias anteriores",
+    "tiles": {
+      "profile_views": "Visualizações do perfil",
+      "search_appearances": "Aparições em pesquisas",
+      "contact_requests": "Pedidos de contacto"
+    },
+    "delta": {
+      "same": "Igual ao período anterior",
+      "new": "Nenhum no período anterior",
+      "up": "Mais {pct}% do que no período anterior",
+      "down": "Menos {pct}% do que no período anterior"
+    },
+    "chartTitle": "Visualizações do perfil por dia, últimos {days} dias",
+    "chartLabel": "Gráfico de barras: {total} visualizações do perfil nos últimos {days} dias",
+    "showTable": "Ver como tabela",
+    "showChart": "Ver como gráfico",
+    "date": "Data",
+    "viewsOn": "visualizações em {date}",
+    "today": "Hoje",
+    "inbox": "Caixa de entrada",
+    "openInbox": "Abrir caixa de entrada",
+    "unread": "Conversas por ler",
+    "pendingRequests": "Pedidos por responder",
+    "noRequests": "Nenhum pedido de contacto à espera de resposta.",
+    "completeness": "Perfil preenchido",
+    "completenessHint": "Perfis completos aparecem mais acima no diretório.",
+    "complete": "Completo",
+    "done": "feito",
+    "todo": "por fazer",
+    "checks": {
+      "claimed": "Perfil reivindicado",
+      "description": "Adicionar uma descrição",
+      "tagline": "Adicionar um slogan",
+      "logo": "Carregar um logótipo",
+      "products": "Adicionar um produto",
+      "website": "Adicionar o seu website",
+      "city": "Adicionar a sua cidade"
+    },
+    "team": "Equipa",
+    "viewTeam": "Ver equipa",
+    "manageTeam": "Gerir equipa",
+    "members": "{count, plural, one {# membro} other {# membros}}",
+    "openInvitations": "{count, plural, one {# convite pendente} other {# convites pendentes}}",
+    "teamHint": "Toda a equipa vê a caixa de entrada e pode responder nas conversas. Proprietários e administradores editam o perfil e respondem a pedidos de contacto.",
+    "plan": "Plano",
+    "plans": {
+      "free": "Gratuito"
+    },
+    "usage": {
+      "daily_requests": "Pedidos de contacto enviados hoje",
+      "team_members": "Membros da equipa",
+      "products": "Produtos"
+    },
+    "unlimited": "ilimitado",
+    "usedOf": "{used} de {limit}",
+    "plansSoon": "Em breve haverá planos pagos com tradução automática, pesquisa com IA e muito mais. O seu perfil e o diretório continuam gratuitos."
+  },
+  "Team": {
+    "title": "Equipa",
+    "subtitle": "As pessoas que gerem {company} no Pogo Trade.",
+    "backToDashboard": "Painel",
+    "members": "Membros",
+    "you": "você",
+    "roleOf": "Função de {name}",
+    "roles": {
+      "owner": "Proprietário",
+      "admin": "Administrador",
+      "member": "Membro"
+    },
+    "leave": "Sair",
+    "remove": "Remover",
+    "confirmLeave": "Sair desta empresa? Perderá o acesso ao perfil e à caixa de entrada.",
+    "confirmRemove": "Remover {name} da equipa?",
+    "rolesHint": "Os proprietários gerem a equipa e a empresa. Os administradores editam o perfil, respondem a pedidos de contacto e convidam membros. Os membros leem e respondem na caixa de entrada.",
+    "inviteTitle": "Convidar um colega",
+    "inviteSent": "Convite enviado para {email}.",
+    "email": "Endereço de email",
+    "emailHint": "Aceita ao iniciar sessão ou registar-se com este endereço.",
+    "role": "Função",
+    "invite": "Enviar convite",
+    "invitations": "Convites pendentes",
+    "expired": "Expirado",
+    "expires": "Expira a {date}",
+    "cancelInvitation": "Cancelar"
   }
 }

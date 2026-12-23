@@ -191,3 +191,91 @@ export type ConversationDetail = Omit<ConversationSummary, "last_message" | "unr
 
 /** company id -> unread conversations and open requests */
 export type InboxCounts = Record<string, { unread: number; requests: number }>;
+
+export type DailyStats = { date: string; profile_views: number; search_appearances: number };
+export type StatTotals = {
+  profile_views: number;
+  search_appearances: number;
+  contact_requests: number;
+};
+export type CompletenessKey =
+  "claimed" | "description" | "tagline" | "logo" | "products" | "website" | "city";
+/** A usage counter against a plan limit (null = unlimited). */
+export type Usage = { used: number; limit: number | null };
+
+/** The company dashboard: visibility, inbox, profile, team and plan. */
+export type Dashboard = {
+  company: {
+    id: number;
+    name: string;
+    slug: string;
+    status: CompanyStatus;
+    logo: LogoUrls;
+    role: CompanyRole;
+  };
+  stats: {
+    period_days: number;
+    /** One entry per day, oldest first, today last. */
+    days: DailyStats[];
+    totals: StatTotals;
+    /** The same totals for the period before. */
+    previous: StatTotals;
+  };
+  inbox: {
+    unread: number;
+    requests: number;
+    recent_requests: {
+      id: number;
+      subject: string;
+      purpose: ContactPurpose;
+      company: CompanyBadge;
+      created_at: string;
+    }[];
+  };
+  completeness: {
+    score: number;
+    checks: { key: CompletenessKey; points: number; done: boolean }[];
+  };
+  /** Open invitations are only counted for owners and admins. */
+  team: { members: number; invitations: number | null };
+  plan: {
+    key: string;
+    usage: Record<"daily_requests" | "team_members" | "products", Usage>;
+  };
+};
+
+export type TeamMember = {
+  id: number;
+  name: string;
+  email: string;
+  role: CompanyRole;
+  joined_at: string;
+  you: boolean;
+};
+
+export type SentInvitation = {
+  id: number;
+  email: string;
+  role: CompanyRole;
+  invited_by: string | null;
+  expires_at: string;
+  expired: boolean;
+};
+
+export type Team = {
+  company: { id: number; name: string; slug: string };
+  role: CompanyRole;
+  members: TeamMember[];
+  /** Only for owners and admins. */
+  invitations: SentInvitation[];
+  limit: number | null;
+};
+
+/** An invitation the current user received. */
+export type ReceivedInvitation = {
+  id: number;
+  company: { id: number; name: string; slug: string };
+  role: CompanyRole;
+  invited_by: string | null;
+  expires_at: string;
+};

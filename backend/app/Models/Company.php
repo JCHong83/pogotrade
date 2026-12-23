@@ -106,6 +106,12 @@ class Company extends Model
         return $this->hasMany(Product::class)->orderBy('position')->orderBy('id');
     }
 
+    /** @return HasMany<CompanyInvitation, $this> */
+    public function invitations(): HasMany
+    {
+        return $this->hasMany(CompanyInvitation::class);
+    }
+
     /** @return HasMany<CompanyClaim, $this> */
     public function claims(): HasMany
     {
@@ -155,20 +161,39 @@ class Company extends Model
 
     /**
      * How complete the profile is, 0–100: ranks the directory (claimed, filled-in
-     * profiles first) and will feed the dashboard's completeness score.
+     * profiles first) and is the dashboard's completeness score.
      */
     public function completeness(): int
     {
+        return array_sum(array_map(fn (array $check) => $check['done'] ? $check['points'] : 0, $this->completenessChecks()));
+    }
+
+    /**
+     * The parts of the completeness score: what each is worth and whether it's done.
+     *
+     * @return array<string, array{points: int, done: bool}>
+     */
+    public function completenessChecks(): array
+    {
         $source = $this->source_locale;
         $products = $this->relationLoaded('products') ? $this->products->count() : $this->products()->count();
+        $checks = [
+            'claimed' => [40, $this->isClaimed()],
+            'description' => [15, (bool) $this->getTranslation('description', $source, false)],
+            'tagline' => [5, (bool) $this->getTranslation('tagline', $source, false)],
+            'logo' => [15, (bool) $this->logo_path],
+            'products' => [15, $products > 0],
+            'website' => [5, (bool) $this->website],
+            'city' => [5, (bool) $this->city],
+        ];
 
-        return ($this->isClaimed() ? 40 : 0)
-            + ($this->getTranslation('description', $source, false) ? 15 : 0)
-            + ($this->getTranslation('tagline', $source, false) ? 5 : 0)
-            + ($this->logo_path ? 15 : 0)
-            + ($products > 0 ? 15 : 0)
-            + ($this->website ? 5 : 0)
-            + ($this->city ? 5 : 0);
+        return array_map(fn (array $c) => ['points' => $c[0], 'done' => $c[1]], $checks);
+    }
+
+    /** Contact requests sent in the last 24 hours (limited per plan). */
+    public function contactRequestsSentToday(): int
+    {
+        return Conversation::where('initiator_company_id', $this->id)->where('created_at', '>=', now()->subDay())->count();
     }
 
     public function shouldBeSearchable(): bool

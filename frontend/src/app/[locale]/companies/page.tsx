@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { CompanyCard } from "@/components/directory/company-card";
+import { TrackAppearances } from "@/components/stats/track";
 import {
   DirectoryProvider,
   Filters,
@@ -121,6 +122,7 @@ async function Directory({ params, searchParams }: Props) {
                           <CompanyCard company={company} locale={locale} />
                         </li>
                       ))}
+                      <TrackAppearances slugs={results.data.map((c) => c.slug)} />
                     </ul>
                   ) : (
                     <div className="flex flex-col items-start gap-2 rounded-2xl border border-dashed border-black/15 p-6 dark:border-white/20">

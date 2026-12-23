@@ -12,9 +12,13 @@ use App\Http\Controllers\Companies\DirectoryController;
 use App\Http\Controllers\Companies\ProductController;
 use App\Http\Controllers\Companies\ProductImageController;
 use App\Http\Controllers\Companies\PublicCompanyController;
+use App\Http\Controllers\Companies\StatsController;
 use App\Http\Controllers\Companies\TaxonomyController;
+use App\Http\Controllers\Dashboard\DashboardController;
 use App\Http\Controllers\Messaging\ContactController;
 use App\Http\Controllers\Messaging\ConversationController;
+use App\Http\Controllers\Team\InvitationController;
+use App\Http\Controllers\Team\TeamController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -45,6 +49,10 @@ Route::prefix('v1')->group(function () {
     Route::get('/companies/{slug}/products/{productSlug}', [PublicCompanyController::class, 'product']);
     Route::get('/companies/{slug}/contact-details', [ContactController::class, 'details'])->middleware('throttle:20,1');
 
+    // Sent by the browser once a public page has loaded, for company dashboards
+    Route::post('/stats/views', [StatsController::class, 'view'])->middleware('throttle:60,1');
+    Route::post('/stats/appearances', [StatsController::class, 'appearances'])->middleware('throttle:60,1');
+
     // Contact between companies (verified email required)
     Route::middleware(['auth:sanctum', 'verified'])->group(function () {
         Route::get('/companies/{slug}/contact', [ContactController::class, 'show']);
@@ -67,6 +75,13 @@ Route::prefix('v1')->group(function () {
         Route::post('/{slug}', [ClaimController::class, 'store'])->middleware('throttle:5,1');
     });
 
+    // Invitations to join a company's team, for the person invited (verified email required)
+    Route::middleware(['auth:sanctum', 'verified'])->prefix('invitations')->group(function () {
+        Route::get('/', [InvitationController::class, 'index']);
+        Route::post('/{invitation}/accept', [InvitationController::class, 'accept']);
+        Route::post('/{invitation}/decline', [InvitationController::class, 'decline']);
+    });
+
     // Managing your own company (verified email required)
     Route::middleware(['auth:sanctum', 'verified'])->prefix('manage')->group(function () {
         Route::get('/companies', [CompanyController::class, 'index']);
@@ -77,6 +92,13 @@ Route::prefix('v1')->group(function () {
         Route::post('/companies/{company}/translate', [CompanyController::class, 'translate'])->middleware('throttle:3,1');
         Route::post('/companies/{company}/logo', [CompanyLogoController::class, 'store']);
         Route::delete('/companies/{company}/logo', [CompanyLogoController::class, 'destroy']);
+        Route::get('/companies/{company}/dashboard', DashboardController::class);
+
+        Route::get('/companies/{company}/team', [TeamController::class, 'show']);
+        Route::post('/companies/{company}/invitations', [TeamController::class, 'invite'])->middleware('throttle:20,1');
+        Route::delete('/companies/{company}/invitations/{invitation}', [TeamController::class, 'cancel']);
+        Route::patch('/companies/{company}/members/{member}', [TeamController::class, 'updateMember']);
+        Route::delete('/companies/{company}/members/{member}', [TeamController::class, 'removeMember']);
 
         Route::post('/companies/{company}/products', [ProductController::class, 'store']);
         Route::get('/products/{product}', [ProductController::class, 'show']);

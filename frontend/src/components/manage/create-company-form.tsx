@@ -44,7 +44,7 @@ export function CreateCompanyForm() {
             source_locale: form.get("source_locale"),
           },
         });
-        router.replace(`/manage/companies/${data.id}`);
+        router.replace(`/manage/companies/${data.id}/edit`);
       } catch (e) {
         if (e instanceof ApiError && e.status === 409 && typeof e.body.claim_slug === "string") {
           setExisting(e.body.claim_slug);

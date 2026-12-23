@@ -126,7 +126,7 @@ it('refuses requests that are not allowed', function () {
 });
 
 it('limits new requests per day', function () {
-    config(['messaging.daily_requests' => 1]);
+    config(['plans.plans.free.daily_requests' => 1]);
     $this->actingAs($this->alice);
     $other = Company::factory()->published()->create(['claimed_at' => now()]);
 

@@ -86,12 +86,15 @@
     "createTitle": "Unternehmensprofil erstellen",
     "createText": "Präsentieren Sie Ihr Unternehmen und Ihre Produkte, damit Partner in Korea und Europa Sie finden.",
     "joinTitle": "Ihrem Unternehmen beitreten",
-    "joinText": "Ihr Unternehmen ist bereits auf Pogo Trade? Treten Sie mit der Einladung einer Kollegin oder eines Kollegen bei.",
-    "soon": "Demnächst",
+    "joinText": "Bitten Sie eine Kollegin oder einen Kollegen, die Ihr Unternehmen auf Pogo Trade verwalten, Sie unter {email} einzuladen. Die Einladung erscheint dann hier.",
     "yourCompanies": "Ihre Unternehmen",
     "createAction": "Unternehmensprofil erstellen",
     "findTitle": "Ihr Unternehmen finden",
-    "findText": "Ihr Unternehmen ist vielleicht schon gelistet. Finden Sie es und übernehmen Sie das Profil, statt bei null anzufangen."
+    "findText": "Ihr Unternehmen ist vielleicht schon gelistet. Finden Sie es und übernehmen Sie das Profil, statt bei null anzufangen.",
+    "invitationsTitle": "Einladungen",
+    "invitedBy": "{name} hat Sie als {role} eingeladen",
+    "accept": "Beitreten",
+    "decline": "Ablehnen"
   },
   "Manage": {
     "editorTitle": "Unternehmen bearbeiten",
@@ -181,7 +184,8 @@
       "confirmDelete": "Dieses Produkt löschen? Das kann nicht rückgängig gemacht werden."
     },
     "contactVisibility": "Ihre Adresse wird im öffentlichen Profil angezeigt. E-Mail und Telefon erscheinen, wenn Besucher sie anfordern – sofern Sie es unten erlauben.",
-    "showContact": "E-Mail und Telefon im öffentlichen Profil anzeigen"
+    "showContact": "E-Mail und Telefon im öffentlichen Profil anzeigen",
+    "backToDashboard": "Dashboard"
   },
   "Company": {
     "machineTranslated": "Automatisch übersetzt (Original: {language})",
@@ -337,5 +341,103 @@
     "reportSend": "Meldung senden",
     "reportSent": "Danke. Unser Team prüft die Meldung.",
     "cancel": "Abbrechen"
+  },
+  "Dashboard": {
+    "title": "Unternehmens-Dashboard",
+    "allCompanies": "Ihre Unternehmen",
+    "editProfile": "Profil bearbeiten",
+    "viewProfile": "Profildetails ansehen",
+    "draftNote": "Ihr Profil ist ein Entwurf. Fügen Sie eine Beschreibung hinzu und veröffentlichen Sie es, damit andere Unternehmen Sie finden.",
+    "draftNoteMember": "Dieses Profil ist ein Entwurf. Inhaber oder Administratoren können es veröffentlichen.",
+    "roles": {
+      "owner": "Inhaber",
+      "admin": "Administrator",
+      "member": "Mitglied"
+    },
+    "visibility": "Sichtbarkeit",
+    "periodHint": "Letzte {days} Tage, verglichen mit den {days} Tagen davor",
+    "tiles": {
+      "profile_views": "Profilaufrufe",
+      "search_appearances": "Sucheinblendungen",
+      "contact_requests": "Kontaktanfragen"
+    },
+    "delta": {
+      "same": "Wie im vorherigen Zeitraum",
+      "new": "Keine im vorherigen Zeitraum",
+      "up": "{pct} % mehr als im vorherigen Zeitraum",
+      "down": "{pct} % weniger als im vorherigen Zeitraum"
+    },
+    "chartTitle": "Profilaufrufe pro Tag, letzte {days} Tage",
+    "chartLabel": "Balkendiagramm: {total} Profilaufrufe in den letzten {days} Tagen",
+    "showTable": "Als Tabelle anzeigen",
+    "showChart": "Als Diagramm anzeigen",
+    "date": "Datum",
+    "viewsOn": "Aufrufe am {date}",
+    "today": "Heute",
+    "inbox": "Posteingang",
+    "openInbox": "Posteingang öffnen",
+    "unread": "Ungelesene Unterhaltungen",
+    "pendingRequests": "Offene Anfragen",
+    "noRequests": "Keine Kontaktanfragen warten auf Antwort.",
+    "completeness": "Profilvollständigkeit",
+    "completenessHint": "Vollständige Profile stehen im Verzeichnis weiter oben.",
+    "complete": "Vollständig",
+    "done": "erledigt",
+    "todo": "offen",
+    "checks": {
+      "claimed": "Profil übernommen",
+      "description": "Beschreibung hinzufügen",
+      "tagline": "Slogan hinzufügen",
+      "logo": "Logo hochladen",
+      "products": "Produkt hinzufügen",
+      "website": "Website hinzufügen",
+      "city": "Stadt hinzufügen"
+    },
+    "team": "Team",
+    "viewTeam": "Team ansehen",
+    "manageTeam": "Team verwalten",
+    "members": "{count, plural, one {# Mitglied} other {# Mitglieder}}",
+    "openInvitations": "{count, plural, one {# offene Einladung} other {# offene Einladungen}}",
+    "teamHint": "Alle im Team sehen den Posteingang und können in Unterhaltungen antworten. Inhaber und Administratoren bearbeiten das Profil und beantworten Kontaktanfragen.",
+    "plan": "Tarif",
+    "plans": {
+      "free": "Kostenlos"
+    },
+    "usage": {
+      "daily_requests": "Heute gesendete Kontaktanfragen",
+      "team_members": "Teammitglieder",
+      "products": "Produkte"
+    },
+    "unlimited": "unbegrenzt",
+    "usedOf": "{used} von {limit}",
+    "plansSoon": "Bezahlte Tarife mit automatischer Übersetzung, KI-Suche und mehr folgen bald. Ihr Profil und das Verzeichnis bleiben kostenlos."
+  },
+  "Team": {
+    "title": "Team",
+    "subtitle": "Personen, die {company} auf Pogo Trade verwalten.",
+    "backToDashboard": "Dashboard",
+    "members": "Mitglieder",
+    "you": "Sie",
+    "roleOf": "Rolle von {name}",
+    "roles": {
+      "owner": "Inhaber",
+      "admin": "Administrator",
+      "member": "Mitglied"
+    },
+    "leave": "Verlassen",
+    "remove": "Entfernen",
+    "confirmLeave": "Dieses Unternehmen verlassen? Sie verlieren den Zugriff auf Profil und Posteingang.",
+    "confirmRemove": "{name} aus dem Team entfernen?",
+    "rolesHint": "Inhaber verwalten das Team und das Unternehmen. Administratoren bearbeiten das Profil, beantworten Kontaktanfragen und laden Mitglieder ein. Mitglieder lesen und antworten im Posteingang.",
+    "inviteTitle": "Kollegin oder Kollegen einladen",
+    "inviteSent": "Einladung an {email} gesendet.",
+    "email": "E-Mail-Adresse",
+    "emailHint": "Zum Annehmen melden sie sich mit dieser Adresse an oder registrieren sich.",
+    "role": "Rolle",
+    "invite": "Einladung senden",
+    "invitations": "Offene Einladungen",
+    "expired": "Abgelaufen",
+    "expires": "Läuft am {date} ab",
+    "cancelInvitation": "Zurückziehen"
   }
 }

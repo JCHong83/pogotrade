@@ -9,6 +9,7 @@ use App\Messaging\Messenger;
 use App\Models\Company;
 use App\Models\Conversation;
 use App\Models\User;
+use App\Plans\Plan;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -92,8 +93,8 @@ class ContactController extends Controller
                 'conversation_id' => (string) $existing->id,
             ]);
         }
-        $sentToday = Conversation::where('initiator_company_id', $from->id)->where('created_at', '>=', now()->subDay())->count();
-        if ($sentToday >= config('messaging.daily_requests')) {
+        $limit = Plan::for($from)->limit('daily_requests');
+        if ($limit !== null && $from->contactRequestsSentToday() >= $limit) {
             $fail('contact_daily_limit');
         }
 

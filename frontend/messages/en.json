@@ -86,12 +86,15 @@
     "createTitle": "Create a company profile",
     "createText": "List your company and products so partners in Korea and Europe can find you.",
     "joinTitle": "Join your company",
-    "joinText": "Your company is already on Pogo Trade? Join it with an invitation from a colleague.",
-    "soon": "Coming soon",
+    "joinText": "Ask a colleague who manages your company on Pogo Trade to invite you at {email}. Their invitation will appear here.",
     "yourCompanies": "Your companies",
     "createAction": "Create company profile",
     "findTitle": "Find your company",
-    "findText": "Your company may already be listed. Find it and claim the profile instead of starting from scratch."
+    "findText": "Your company may already be listed. Find it and claim the profile instead of starting from scratch.",
+    "invitationsTitle": "Invitations",
+    "invitedBy": "{name} invited you as {role}",
+    "accept": "Join",
+    "decline": "Decline"
   },
   "Manage": {
     "editorTitle": "Edit company",
@@ -181,7 +184,8 @@
       "confirmDelete": "Delete this product? This can’t be undone."
     },
     "contactVisibility": "Your address is shown on your public profile. Email and phone appear when a visitor asks for them, if you allow it below.",
-    "showContact": "Show email and phone on our public profile"
+    "showContact": "Show email and phone on our public profile",
+    "backToDashboard": "Dashboard"
   },
   "Company": {
     "machineTranslated": "Automatically translated from {language}",
@@ -337,5 +341,103 @@
     "reportSend": "Send report",
     "reportSent": "Thank you. Our team will review it.",
     "cancel": "Cancel"
+  },
+  "Dashboard": {
+    "title": "Company dashboard",
+    "allCompanies": "Your companies",
+    "editProfile": "Edit profile",
+    "viewProfile": "View profile details",
+    "draftNote": "Your profile is a draft. Add a description and publish it so other companies can find you.",
+    "draftNoteMember": "This profile is a draft. An owner or admin can publish it.",
+    "roles": {
+      "owner": "Owner",
+      "admin": "Admin",
+      "member": "Member"
+    },
+    "visibility": "Visibility",
+    "periodHint": "Last {days} days, compared with the {days} days before",
+    "tiles": {
+      "profile_views": "Profile views",
+      "search_appearances": "Search appearances",
+      "contact_requests": "Contact requests"
+    },
+    "delta": {
+      "same": "Same as the previous period",
+      "new": "None in the previous period",
+      "up": "{pct}% more than the previous period",
+      "down": "{pct}% less than the previous period"
+    },
+    "chartTitle": "Profile views per day, last {days} days",
+    "chartLabel": "Bar chart: {total} profile views over the last {days} days",
+    "showTable": "Show as table",
+    "showChart": "Show as chart",
+    "date": "Date",
+    "viewsOn": "views on {date}",
+    "today": "Today",
+    "inbox": "Inbox",
+    "openInbox": "Open inbox",
+    "unread": "Unread conversations",
+    "pendingRequests": "Requests to answer",
+    "noRequests": "No contact requests waiting for an answer.",
+    "completeness": "Profile completeness",
+    "completenessHint": "Complete profiles rank higher in the directory.",
+    "complete": "Complete",
+    "done": "done",
+    "todo": "to do",
+    "checks": {
+      "claimed": "Profile claimed",
+      "description": "Add a description",
+      "tagline": "Add a tagline",
+      "logo": "Upload a logo",
+      "products": "Add a product",
+      "website": "Add your website",
+      "city": "Add your city"
+    },
+    "team": "Team",
+    "viewTeam": "View team",
+    "manageTeam": "Manage team",
+    "members": "{count, plural, one {# member} other {# members}}",
+    "openInvitations": "{count, plural, one {# open invitation} other {# open invitations}}",
+    "teamHint": "Everyone on the team sees the inbox and can reply to conversations. Owners and admins edit the profile and answer contact requests.",
+    "plan": "Plan",
+    "plans": {
+      "free": "Free"
+    },
+    "usage": {
+      "daily_requests": "Contact requests sent today",
+      "team_members": "Team members",
+      "products": "Products"
+    },
+    "unlimited": "unlimited",
+    "usedOf": "{used} of {limit}",
+    "plansSoon": "Paid plans with automatic translation, AI search and more are coming soon. Your profile and the directory stay free."
+  },
+  "Team": {
+    "title": "Team",
+    "subtitle": "People who manage {company} on Pogo Trade.",
+    "backToDashboard": "Dashboard",
+    "members": "Members",
+    "you": "you",
+    "roleOf": "Role of {name}",
+    "roles": {
+      "owner": "Owner",
+      "admin": "Admin",
+      "member": "Member"
+    },
+    "leave": "Leave",
+    "remove": "Remove",
+    "confirmLeave": "Leave this company? You will lose access to its profile and inbox.",
+    "confirmRemove": "Remove {name} from the team?",
+    "rolesHint": "Owners manage the team and the company. Admins edit the profile, answer contact requests and invite members. Members read and reply in the inbox.",
+    "inviteTitle": "Invite a colleague",
+    "inviteSent": "Invitation sent to {email}.",
+    "email": "Email address",
+    "emailHint": "They accept by logging in or signing up with this address.",
+    "role": "Role",
+    "invite": "Send invitation",
+    "invitations": "Open invitations",
+    "expired": "Expired",
+    "expires": "Expires {date}",
+    "cancelInvitation": "Cancel"
   }
 }

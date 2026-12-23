@@ -86,12 +86,15 @@
     "createTitle": "Créer un profil d’entreprise",
     "createText": "Présentez votre entreprise et vos produits pour que des partenaires en Corée et en Europe vous trouvent.",
     "joinTitle": "Rejoindre votre entreprise",
-    "joinText": "Votre entreprise est déjà sur Pogo Trade ? Rejoignez-la grâce à l’invitation d’un collègue.",
-    "soon": "Bientôt disponible",
+    "joinText": "Demandez à un collègue qui gère votre entreprise sur Pogo Trade de vous inviter à l'adresse {email}. Son invitation apparaîtra ici.",
     "yourCompanies": "Vos entreprises",
     "createAction": "Créer un profil d’entreprise",
     "findTitle": "Trouver votre entreprise",
-    "findText": "Votre entreprise est peut-être déjà référencée. Trouvez-la et revendiquez le profil au lieu de partir de zéro."
+    "findText": "Votre entreprise est peut-être déjà référencée. Trouvez-la et revendiquez le profil au lieu de partir de zéro.",
+    "invitationsTitle": "Invitations",
+    "invitedBy": "{name} vous a invité en tant que {role}",
+    "accept": "Rejoindre",
+    "decline": "Refuser"
   },
   "Manage": {
     "editorTitle": "Modifier l’entreprise",
@@ -181,7 +184,8 @@
       "confirmDelete": "Supprimer ce produit ? Cette action est irréversible."
     },
     "contactVisibility": "Votre adresse apparaît sur votre profil public. L’e-mail et le téléphone s’affichent quand un visiteur les demande, si vous l’autorisez ci-dessous.",
-    "showContact": "Afficher l’e-mail et le téléphone sur notre profil public"
+    "showContact": "Afficher l’e-mail et le téléphone sur notre profil public",
+    "backToDashboard": "Tableau de bord"
   },
   "Company": {
     "machineTranslated": "Traduit automatiquement depuis le {language}",
@@ -337,5 +341,103 @@
     "reportSend": "Envoyer le signalement",
     "reportSent": "Merci. Notre équipe va l’examiner.",
     "cancel": "Annuler"
+  },
+  "Dashboard": {
+    "title": "Tableau de bord de l'entreprise",
+    "allCompanies": "Vos entreprises",
+    "editProfile": "Modifier le profil",
+    "viewProfile": "Voir le détail du profil",
+    "draftNote": "Votre profil est un brouillon. Ajoutez une description et publiez-le pour que d'autres entreprises vous trouvent.",
+    "draftNoteMember": "Ce profil est un brouillon. Un propriétaire ou un administrateur peut le publier.",
+    "roles": {
+      "owner": "Propriétaire",
+      "admin": "Administrateur",
+      "member": "Membre"
+    },
+    "visibility": "Visibilité",
+    "periodHint": "{days} derniers jours, comparés aux {days} jours précédents",
+    "tiles": {
+      "profile_views": "Vues du profil",
+      "search_appearances": "Apparitions dans les recherches",
+      "contact_requests": "Demandes de contact"
+    },
+    "delta": {
+      "same": "Identique à la période précédente",
+      "new": "Aucune sur la période précédente",
+      "up": "{pct} % de plus que la période précédente",
+      "down": "{pct} % de moins que la période précédente"
+    },
+    "chartTitle": "Vues du profil par jour, {days} derniers jours",
+    "chartLabel": "Graphique en barres : {total} vues du profil sur les {days} derniers jours",
+    "showTable": "Afficher en tableau",
+    "showChart": "Afficher en graphique",
+    "date": "Date",
+    "viewsOn": "vues le {date}",
+    "today": "Aujourd'hui",
+    "inbox": "Messagerie",
+    "openInbox": "Ouvrir la messagerie",
+    "unread": "Conversations non lues",
+    "pendingRequests": "Demandes à traiter",
+    "noRequests": "Aucune demande de contact en attente de réponse.",
+    "completeness": "Complétude du profil",
+    "completenessHint": "Les profils complets sont mieux classés dans l'annuaire.",
+    "complete": "Complet",
+    "done": "fait",
+    "todo": "à faire",
+    "checks": {
+      "claimed": "Profil revendiqué",
+      "description": "Ajouter une description",
+      "tagline": "Ajouter un slogan",
+      "logo": "Importer un logo",
+      "products": "Ajouter un produit",
+      "website": "Ajouter votre site web",
+      "city": "Ajouter votre ville"
+    },
+    "team": "Équipe",
+    "viewTeam": "Voir l'équipe",
+    "manageTeam": "Gérer l'équipe",
+    "members": "{count, plural, one {# membre} other {# membres}}",
+    "openInvitations": "{count, plural, one {# invitation en attente} other {# invitations en attente}}",
+    "teamHint": "Toute l'équipe voit la messagerie et peut répondre aux conversations. Les propriétaires et administrateurs modifient le profil et répondent aux demandes de contact.",
+    "plan": "Formule",
+    "plans": {
+      "free": "Gratuite"
+    },
+    "usage": {
+      "daily_requests": "Demandes de contact envoyées aujourd'hui",
+      "team_members": "Membres de l'équipe",
+      "products": "Produits"
+    },
+    "unlimited": "illimité",
+    "usedOf": "{used} sur {limit}",
+    "plansSoon": "Des formules payantes avec traduction automatique, recherche par IA et plus encore arrivent bientôt. Votre profil et l'annuaire restent gratuits."
+  },
+  "Team": {
+    "title": "Équipe",
+    "subtitle": "Les personnes qui gèrent {company} sur Pogo Trade.",
+    "backToDashboard": "Tableau de bord",
+    "members": "Membres",
+    "you": "vous",
+    "roleOf": "Rôle de {name}",
+    "roles": {
+      "owner": "Propriétaire",
+      "admin": "Administrateur",
+      "member": "Membre"
+    },
+    "leave": "Quitter",
+    "remove": "Retirer",
+    "confirmLeave": "Quitter cette entreprise ? Vous perdrez l'accès à son profil et à sa messagerie.",
+    "confirmRemove": "Retirer {name} de l'équipe ?",
+    "rolesHint": "Les propriétaires gèrent l'équipe et l'entreprise. Les administrateurs modifient le profil, répondent aux demandes de contact et invitent des membres. Les membres lisent et répondent dans la messagerie.",
+    "inviteTitle": "Inviter un collègue",
+    "inviteSent": "Invitation envoyée à {email}.",
+    "email": "Adresse e-mail",
+    "emailHint": "La personne accepte en se connectant ou en s'inscrivant avec cette adresse.",
+    "role": "Rôle",
+    "invite": "Envoyer l'invitation",
+    "invitations": "Invitations en attente",
+    "expired": "Expirée",
+    "expires": "Expire le {date}",
+    "cancelInvitation": "Annuler"
   }
 }

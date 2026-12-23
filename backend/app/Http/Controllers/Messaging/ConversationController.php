@@ -52,14 +52,7 @@ class ConversationController extends Controller
         /** @var User $user */
         $user = $request->user();
 
-        $counts = $user->companies()->get()->mapWithKeys(function (Company $company) {
-            $open = Conversation::involving($company->id)->where('status', ConversationStatus::Open)->whereNotNull('last_message_id')->get();
-
-            return [$company->id => [
-                'unread' => $open->filter(fn (Conversation $c) => $c->isUnreadFor($company))->count(),
-                'requests' => Conversation::where('recipient_company_id', $company->id)->where('status', ConversationStatus::Pending)->count(),
-            ]];
-        });
+        $counts = $user->companies()->get()->mapWithKeys(fn (Company $company) => [$company->id => Conversation::countsFor($company)]);
 
         return response()->json(['data' => $counts]);
     }

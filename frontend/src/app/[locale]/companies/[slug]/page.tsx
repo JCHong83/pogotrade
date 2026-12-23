@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { CompanyLogo } from "@/components/company/company-logo";
 import { MachineNote } from "@/components/company/machine-note";
 import { RevealContact } from "@/components/company/reveal-contact";
+import { TrackView } from "@/components/stats/track";
 import { Badge } from "@/components/ui/badge";
 import { buttonClass } from "@/components/ui/button";
 import { RemoteImage } from "@/components/ui/remote-image";
@@ -186,6 +187,7 @@ async function CompanyProfile({ params }: PageProps<"/[locale]/companies/[slug]"
           </Link>
         </aside>
       )}
+      <TrackView slug={company.slug} />
     </article>
   );
 }

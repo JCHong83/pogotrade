@@ -90,6 +90,21 @@ class Conversation extends Model
             ->first();
     }
 
+    /**
+     * Unread conversations and open requests of a company.
+     *
+     * @return array{unread: int, requests: int}
+     */
+    public static function countsFor(Company $company): array
+    {
+        $open = static::involving($company->id)->where('status', ConversationStatus::Open)->whereNotNull('last_message_id')->get();
+
+        return [
+            'unread' => $open->filter(fn (Conversation $c) => $c->isUnreadFor($company))->count(),
+            'requests' => static::where('recipient_company_id', $company->id)->where('status', ConversationStatus::Pending)->count(),
+        ];
+    }
+
     /** The side a user writes as: the company of theirs taking part, or null. */
     public function sideOf(User $user): ?Company
     {

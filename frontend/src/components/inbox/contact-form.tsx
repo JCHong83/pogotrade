@@ -129,7 +129,7 @@ function ContactContent() {
         <div className="flex flex-col gap-3">
           <Alert>{t("publishFirst")}</Alert>
           <Link
-            href={`/manage/companies/${from.id}`}
+            href={`/manage/companies/${from.id}/edit`}
             className={buttonClass("primary", "sm:self-start")}
           >
             {t("publishAction")}

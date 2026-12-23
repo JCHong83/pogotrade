@@ -5,8 +5,7 @@ return [
     // Private disk for attachments: never publicly reachable, downloaded through the API.
     'disk' => env('MESSAGING_DISK', 'local'),
 
-    // New contact requests a company may send per 24 hours (per plan later on).
-    'daily_requests' => 20,
+    // The daily limit of new contact requests depends on the plan: see config/plans.php.
 
     'attachments' => [
         'max_files' => 5,

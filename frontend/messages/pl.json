@@ -86,12 +86,15 @@
     "createTitle": "Utwórz profil firmy",
     "createText": "Przedstaw swoją firmę i produkty, aby partnerzy w Korei i Europie mogli Cię znaleźć.",
     "joinTitle": "Dołącz do swojej firmy",
-    "joinText": "Twoja firma jest już w Pogo Trade? Dołącz dzięki zaproszeniu od współpracownika.",
-    "soon": "Wkrótce",
+    "joinText": "Poproś współpracownika, który zarządza Twoją firmą w Pogo Trade, aby zaprosił Cię na adres {email}. Zaproszenie pojawi się tutaj.",
     "yourCompanies": "Twoje firmy",
     "createAction": "Utwórz profil firmy",
     "findTitle": "Znajdź swoją firmę",
-    "findText": "Twoja firma może już być w serwisie. Znajdź ją i przejmij profil, zamiast zaczynać od zera."
+    "findText": "Twoja firma może już być w serwisie. Znajdź ją i przejmij profil, zamiast zaczynać od zera.",
+    "invitationsTitle": "Zaproszenia",
+    "invitedBy": "{name} zaprasza Cię w roli: {role}",
+    "accept": "Dołącz",
+    "decline": "Odrzuć"
   },
   "Manage": {
     "editorTitle": "Edytuj firmę",
@@ -181,7 +184,8 @@
       "confirmDelete": "Usunąć ten produkt? Tej operacji nie można cofnąć."
     },
     "contactVisibility": "Twój adres jest widoczny w profilu publicznym. E-mail i telefon pojawiają się, gdy odwiedzający o nie poprosi – jeśli zezwolisz na to poniżej.",
-    "showContact": "Pokazuj e-mail i telefon w naszym profilu publicznym"
+    "showContact": "Pokazuj e-mail i telefon w naszym profilu publicznym",
+    "backToDashboard": "Panel"
   },
   "Company": {
     "machineTranslated": "Przetłumaczono automatycznie z języka: {language}",
@@ -337,5 +341,103 @@
     "reportSend": "Wyślij zgłoszenie",
     "reportSent": "Dziękujemy. Nasz zespół je sprawdzi.",
     "cancel": "Anuluj"
+  },
+  "Dashboard": {
+    "title": "Panel firmy",
+    "allCompanies": "Twoje firmy",
+    "editProfile": "Edytuj profil",
+    "viewProfile": "Zobacz szczegóły profilu",
+    "draftNote": "Twój profil jest wersją roboczą. Dodaj opis i opublikuj go, aby inne firmy mogły Cię znaleźć.",
+    "draftNoteMember": "Ten profil jest wersją roboczą. Może go opublikować właściciel lub administrator.",
+    "roles": {
+      "owner": "Właściciel",
+      "admin": "Administrator",
+      "member": "Członek"
+    },
+    "visibility": "Widoczność",
+    "periodHint": "Ostatnie {days} dni w porównaniu z {days} dniami wcześniej",
+    "tiles": {
+      "profile_views": "Wyświetlenia profilu",
+      "search_appearances": "Wyświetlenia w wynikach wyszukiwania",
+      "contact_requests": "Prośby o kontakt"
+    },
+    "delta": {
+      "same": "Tyle samo co w poprzednim okresie",
+      "new": "Brak w poprzednim okresie",
+      "up": "O {pct}% więcej niż w poprzednim okresie",
+      "down": "O {pct}% mniej niż w poprzednim okresie"
+    },
+    "chartTitle": "Wyświetlenia profilu dziennie, ostatnie {days} dni",
+    "chartLabel": "Wykres słupkowy: {total} wyświetleń profilu w ciągu ostatnich {days} dni",
+    "showTable": "Pokaż jako tabelę",
+    "showChart": "Pokaż jako wykres",
+    "date": "Data",
+    "viewsOn": "wyświetleń, {date}",
+    "today": "Dziś",
+    "inbox": "Skrzynka",
+    "openInbox": "Otwórz skrzynkę",
+    "unread": "Nieprzeczytane rozmowy",
+    "pendingRequests": "Prośby do rozpatrzenia",
+    "noRequests": "Brak próśb o kontakt czekających na odpowiedź.",
+    "completeness": "Kompletność profilu",
+    "completenessHint": "Kompletne profile są wyżej w katalogu.",
+    "complete": "Kompletny",
+    "done": "zrobione",
+    "todo": "do zrobienia",
+    "checks": {
+      "claimed": "Profil przejęty",
+      "description": "Dodaj opis",
+      "tagline": "Dodaj hasło",
+      "logo": "Prześlij logo",
+      "products": "Dodaj produkt",
+      "website": "Dodaj stronę internetową",
+      "city": "Dodaj miasto"
+    },
+    "team": "Zespół",
+    "viewTeam": "Zobacz zespół",
+    "manageTeam": "Zarządzaj zespołem",
+    "members": "{count, plural, one {# członek} few {# członków} many {# członków} other {# członka}}",
+    "openInvitations": "{count, plural, one {# otwarte zaproszenie} few {# otwarte zaproszenia} many {# otwartych zaproszeń} other {# otwartego zaproszenia}}",
+    "teamHint": "Cały zespół widzi skrzynkę i może odpowiadać w rozmowach. Właściciele i administratorzy edytują profil i odpowiadają na prośby o kontakt.",
+    "plan": "Plan",
+    "plans": {
+      "free": "Bezpłatny"
+    },
+    "usage": {
+      "daily_requests": "Prośby o kontakt wysłane dziś",
+      "team_members": "Członkowie zespołu",
+      "products": "Produkty"
+    },
+    "unlimited": "bez limitu",
+    "usedOf": "{used} z {limit}",
+    "plansSoon": "Wkrótce pojawią się płatne plany z automatycznym tłumaczeniem, wyszukiwaniem AI i nie tylko. Twój profil i katalog pozostają bezpłatne."
+  },
+  "Team": {
+    "title": "Zespół",
+    "subtitle": "Osoby zarządzające firmą {company} w Pogo Trade.",
+    "backToDashboard": "Panel",
+    "members": "Członkowie",
+    "you": "Ty",
+    "roleOf": "Rola: {name}",
+    "roles": {
+      "owner": "Właściciel",
+      "admin": "Administrator",
+      "member": "Członek"
+    },
+    "leave": "Opuść",
+    "remove": "Usuń",
+    "confirmLeave": "Opuścić tę firmę? Stracisz dostęp do jej profilu i skrzynki.",
+    "confirmRemove": "Usunąć {name} z zespołu?",
+    "rolesHint": "Właściciele zarządzają zespołem i firmą. Administratorzy edytują profil, odpowiadają na prośby o kontakt i zapraszają członków. Członkowie czytają i odpowiadają w skrzynce.",
+    "inviteTitle": "Zaproś współpracownika",
+    "inviteSent": "Wysłano zaproszenie na adres {email}.",
+    "email": "Adres e-mail",
+    "emailHint": "Zaproszenie przyjmuje się, logując się lub rejestrując z tym adresem.",
+    "role": "Rola",
+    "invite": "Wyślij zaproszenie",
+    "invitations": "Otwarte zaproszenia",
+    "expired": "Wygasło",
+    "expires": "Wygasa {date}",
+    "cancelInvitation": "Anuluj"
   }
 }

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { api, ApiError } from "@/lib/api";
 import { cn } from "@/lib/cn";
@@ -34,7 +34,10 @@ function Editor() {
   const { id } = useParams<{ id: string }>();
   const [company, setCompany] = useState<EditableCompany | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [section, setSection] = useState<Section>("profile");
+  const requested = useSearchParams().get("section");
+  const [section, setSection] = useState<Section>(
+    SECTIONS.find((s) => s === requested) ?? "profile",
+  );
 
   const load = useCallback(async () => {
     try {
@@ -64,6 +67,12 @@ function Editor() {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-10">
       <div className="flex flex-col gap-4">
+        <Link
+          href={`/manage/companies/${company.id}`}
+          className="self-start text-sm text-zinc-600 hover:underline dark:text-zinc-400"
+        >
+          ← {t("backToDashboard")}
+        </Link>
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{company.name}</h1>
           <Badge tone={company.status === "published" ? "success" : "warning"}>

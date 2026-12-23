@@ -116,7 +116,7 @@ The tech stack is:
 - [x] Sanctum SPA auth (cookie-based); the browser reaches the API through Next.js rewrites (same origin, no CORS)
 - [x] Platform roles (`member`, `platform_admin`) and `access-admin` gate; company roles come with companies in Phase 3
 - [x] Emails sent in the user's language; language switch saved to the account
-- [x] Onboarding flow: after signup → verify email → onboarding screen with "create company"; "join company" arrives with team invitations (Phase 6)
+- [x] Onboarding flow: after signup → verify email → onboarding screen with "create company", "find your company" and invitations to join a company
 
 ### Phase 3 — Companies & Products (Week 3–5)
 
@@ -166,18 +166,19 @@ The tech stack is:
 - [x] Conversations between the two companies after acceptance; one active thread per pair of companies
 - [x] Real-time inbox via Laravel Reverb (private channel per company, header badge with unread and requests); falls back to refreshing every 30 seconds
 - [x] Email notifications (queued, in each recipient's language): new request, answer, new message (one email per unread streak, not per message)
-- [x] Spam & abuse protection: rate limits, 20 new requests per company per day (`config/messaging.php`; per plan later), report button (reporting a request also declines it; reports wait for the Phase 8 moderation queue)
-- [ ] Inbox for team members other than the owner: comes with team invitations (Phase 6)
+- [x] Spam & abuse protection: rate limits, 20 new requests per company per day (per plan in `config/plans.php`), report button (reporting a request also declines it; reports wait for the Phase 8 moderation queue)
+- [x] Inbox for team members other than the owner: everyone on the team reads and replies; owners and admins answer requests (Phase 6)
 - Communication support for unclaimed companies and message translation are paid features (see below)
 
 ### Phase 6 — Company Dashboard (Week 8–9)
 
-- [ ] **Company dashboard**
-  - [ ] Overview: profile views, search appearances, contact requests
-  - [ ] Inbox shortcut and pending requests
-  - [ ] Profile completeness score
-  - [ ] Team members management (invite / remove)
-  - [ ] Current plan and usage limits
+- [x] **Company dashboard** (`/manage/companies/{id}`, the company's home; the editor moved to `/edit`)
+  - [x] Overview: profile views, search appearances and contact requests over the last 30 days vs. the 30 before, views per day as a chart (with a table view). The browser reports views and directory appearances once a page has loaded (public pages are cached); each visitor counts once per company and day, crawlers and the company's own team are ignored, nothing about visitors is stored and no tracking cookie is set
+  - [x] Inbox shortcut and pending requests (live, like the inbox)
+  - [x] Profile completeness score with a checklist linking to the editor section to fill in (same score that ranks the directory)
+  - [x] Team members management: owners and admins invite by email (14-day invitations, sent in the invitee's language); the invitee accepts on their account home with a verified account on that address. Owners change roles and remove anyone; admins invite and remove plain members; anyone can leave; a company always keeps an owner
+  - [x] Current plan and usage limits (free plan only for now; limits live in `config/plans.php`, the daily contact-request limit moved there)
+- [ ] Behind a proxy or load balancer, configure trusted proxies so the API sees visitors' real IP addresses (visitor counting and rate limits depend on it)
 
 ### Phase 7 — Pricing & Subscriptions (Week 9–10)
 

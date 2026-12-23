@@ -20,6 +20,12 @@ class CompanyPolicy
         return (bool) $company->roleOf($user)?->canEdit();
     }
 
+    /** Invite people and cancel invitations: owners and admins (TeamService sets the finer rules). */
+    public function manageTeam(User $user, Company $company): bool
+    {
+        return (bool) $company->roleOf($user)?->canEdit();
+    }
+
     public function delete(User $user, Company $company): bool
     {
         return $company->roleOf($user) === CompanyRole::Owner;

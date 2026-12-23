@@ -69,7 +69,7 @@ function Editor() {
   if (!company || !product || !taxonomy) return <Spinner />;
 
   const canEdit = company.role === "owner" || company.role === "admin";
-  const backHref = `/manage/companies/${company.id}`;
+  const backHref = `/manage/companies/${company.id}/edit?section=products`;
 
   async function saveTexts(locale: string, values: Record<string, string>) {
     const ok = await texts.save(`/manage/products/${product!.id}`, "PATCH", { locale, ...values });

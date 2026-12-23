@@ -86,12 +86,15 @@
     "createTitle": "Bedrijfsprofiel maken",
     "createText": "Presenteer je bedrijf en producten zodat partners in Korea en Europa je vinden.",
     "joinTitle": "Bij je bedrijf aansluiten",
-    "joinText": "Staat je bedrijf al op Pogo Trade? Sluit je aan met een uitnodiging van een collega.",
-    "soon": "Binnenkort",
+    "joinText": "Vraag een collega die uw bedrijf op Pogo Trade beheert om u uit te nodigen op {email}. De uitnodiging verschijnt dan hier.",
     "yourCompanies": "Je bedrijven",
     "createAction": "Bedrijfsprofiel maken",
     "findTitle": "Vind je bedrijf",
-    "findText": "Je bedrijf staat misschien al op het platform. Zoek het op en claim het profiel in plaats van opnieuw te beginnen."
+    "findText": "Je bedrijf staat misschien al op het platform. Zoek het op en claim het profiel in plaats van opnieuw te beginnen.",
+    "invitationsTitle": "Uitnodigingen",
+    "invitedBy": "{name} heeft u uitgenodigd als {role}",
+    "accept": "Deelnemen",
+    "decline": "Afwijzen"
   },
   "Manage": {
     "editorTitle": "Bedrijf bewerken",
@@ -181,7 +184,8 @@
       "confirmDelete": "Dit product verwijderen? Dit kan niet ongedaan worden gemaakt."
     },
     "contactVisibility": "Je adres staat op je openbare profiel. E-mail en telefoon verschijnen wanneer een bezoeker erom vraagt, als je dat hieronder toestaat.",
-    "showContact": "E-mail en telefoon tonen op ons openbare profiel"
+    "showContact": "E-mail en telefoon tonen op ons openbare profiel",
+    "backToDashboard": "Dashboard"
   },
   "Company": {
     "machineTranslated": "Automatisch vertaald uit het {language}",
@@ -337,5 +341,103 @@
     "reportSend": "Melding versturen",
     "reportSent": "Bedankt. Ons team bekijkt het.",
     "cancel": "Annuleren"
+  },
+  "Dashboard": {
+    "title": "Bedrijfsdashboard",
+    "allCompanies": "Uw bedrijven",
+    "editProfile": "Profiel bewerken",
+    "viewProfile": "Profielgegevens bekijken",
+    "draftNote": "Uw profiel is een concept. Voeg een beschrijving toe en publiceer het, zodat andere bedrijven u kunnen vinden.",
+    "draftNoteMember": "Dit profiel is een concept. Een eigenaar of beheerder kan het publiceren.",
+    "roles": {
+      "owner": "Eigenaar",
+      "admin": "Beheerder",
+      "member": "Lid"
+    },
+    "visibility": "Zichtbaarheid",
+    "periodHint": "Afgelopen {days} dagen, vergeleken met de {days} dagen daarvoor",
+    "tiles": {
+      "profile_views": "Profielweergaven",
+      "search_appearances": "Vermeldingen in zoekresultaten",
+      "contact_requests": "Contactverzoeken"
+    },
+    "delta": {
+      "same": "Gelijk aan de vorige periode",
+      "new": "Geen in de vorige periode",
+      "up": "{pct}% meer dan de vorige periode",
+      "down": "{pct}% minder dan de vorige periode"
+    },
+    "chartTitle": "Profielweergaven per dag, afgelopen {days} dagen",
+    "chartLabel": "Staafdiagram: {total} profielweergaven in de afgelopen {days} dagen",
+    "showTable": "Als tabel tonen",
+    "showChart": "Als grafiek tonen",
+    "date": "Datum",
+    "viewsOn": "weergaven op {date}",
+    "today": "Vandaag",
+    "inbox": "Inbox",
+    "openInbox": "Inbox openen",
+    "unread": "Ongelezen gesprekken",
+    "pendingRequests": "Te beantwoorden verzoeken",
+    "noRequests": "Geen contactverzoeken die op antwoord wachten.",
+    "completeness": "Volledigheid van het profiel",
+    "completenessHint": "Volledige profielen staan hoger in de bedrijvengids.",
+    "complete": "Volledig",
+    "done": "gedaan",
+    "todo": "te doen",
+    "checks": {
+      "claimed": "Profiel geclaimd",
+      "description": "Beschrijving toevoegen",
+      "tagline": "Slogan toevoegen",
+      "logo": "Logo uploaden",
+      "products": "Product toevoegen",
+      "website": "Website toevoegen",
+      "city": "Plaats toevoegen"
+    },
+    "team": "Team",
+    "viewTeam": "Team bekijken",
+    "manageTeam": "Team beheren",
+    "members": "{count, plural, one {# lid} other {# leden}}",
+    "openInvitations": "{count, plural, one {# openstaande uitnodiging} other {# openstaande uitnodigingen}}",
+    "teamHint": "Iedereen in het team ziet de inbox en kan in gesprekken antwoorden. Eigenaren en beheerders bewerken het profiel en beantwoorden contactverzoeken.",
+    "plan": "Abonnement",
+    "plans": {
+      "free": "Gratis"
+    },
+    "usage": {
+      "daily_requests": "Vandaag verstuurde contactverzoeken",
+      "team_members": "Teamleden",
+      "products": "Producten"
+    },
+    "unlimited": "onbeperkt",
+    "usedOf": "{used} van {limit}",
+    "plansSoon": "Betaalde abonnementen met automatische vertaling, AI-zoeken en meer komen binnenkort. Uw profiel en de bedrijvengids blijven gratis."
+  },
+  "Team": {
+    "title": "Team",
+    "subtitle": "Mensen die {company} beheren op Pogo Trade.",
+    "backToDashboard": "Dashboard",
+    "members": "Leden",
+    "you": "u",
+    "roleOf": "Rol van {name}",
+    "roles": {
+      "owner": "Eigenaar",
+      "admin": "Beheerder",
+      "member": "Lid"
+    },
+    "leave": "Verlaten",
+    "remove": "Verwijderen",
+    "confirmLeave": "Dit bedrijf verlaten? U verliest de toegang tot het profiel en de inbox.",
+    "confirmRemove": "{name} uit het team verwijderen?",
+    "rolesHint": "Eigenaren beheren het team en het bedrijf. Beheerders bewerken het profiel, beantwoorden contactverzoeken en nodigen leden uit. Leden lezen en antwoorden in de inbox.",
+    "inviteTitle": "Een collega uitnodigen",
+    "inviteSent": "Uitnodiging verstuurd naar {email}.",
+    "email": "E-mailadres",
+    "emailHint": "Accepteren kan door in te loggen of zich aan te melden met dit adres.",
+    "role": "Rol",
+    "invite": "Uitnodiging versturen",
+    "invitations": "Openstaande uitnodigingen",
+    "expired": "Verlopen",
+    "expires": "Verloopt op {date}",
+    "cancelInvitation": "Intrekken"
   }
 }
