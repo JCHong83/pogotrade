@@ -95,13 +95,14 @@ The tech stack is:
 
 ### Phase 2 — Authentication & Accounts (Week 2–3)
 
-- [ ] **Login / Signup page**
-  - [ ] Email + password signup, email verification
-  - [ ] Password reset
+- [x] **Login / Signup page** (mobile-first, all 9 languages)
+  - [x] Email + password signup, email verification (link works on any device)
+  - [x] Password reset
   - [ ] Optional: Google / Kakao / Naver login (Laravel Socialite)
-- [ ] Sanctum SPA auth (cookie-based) between Next.js and Laravel
-- [ ] Roles & policies (member, company admin, platform admin)
-- [ ] Onboarding flow: after signup → create or join a company
+- [x] Sanctum SPA auth (cookie-based); the browser reaches the API through Next.js rewrites (same origin, no CORS)
+- [x] Platform roles (`member`, `platform_admin`) and `access-admin` gate; company roles come with companies in Phase 3
+- [x] Emails sent in the user's language; language switch saved to the account
+- [~] Onboarding flow: after signup → verify email → onboarding screen; "create / join company" actions arrive in Phase 3
 
 ### Phase 3 — Companies & Products (Week 3–5)
 

@@ -7,7 +7,10 @@
     "companies": "Bedrijven",
     "pricing": "Prijzen",
     "login": "Inloggen",
-    "signup": "Registreren"
+    "signup": "Registreren",
+    "openMenu": "Menu openen",
+    "closeMenu": "Menu sluiten",
+    "logout": "Uitloggen"
   },
   "Home": {
     "headline": "Vind partners en klanten tussen Korea en Europa",
@@ -20,5 +23,69 @@
   "NotFound": {
     "title": "Pagina niet gevonden",
     "back": "Terug naar home"
+  },
+  "Form": {
+    "show": "Tonen",
+    "hide": "Verbergen"
+  },
+  "Auth": {
+    "fields": {
+      "name": "Volledige naam",
+      "email": "E-mail",
+      "password": "Wachtwoord",
+      "passwordConfirm": "Wachtwoord bevestigen",
+      "newPassword": "Nieuw wachtwoord",
+      "passwordHint": "Minstens 8 tekens, met letters en cijfers."
+    },
+    "errors": {
+      "generic": "Er is iets misgegaan. Probeer het opnieuw."
+    },
+    "backToLogin": "Terug naar inloggen",
+    "logout": "Uitloggen",
+    "Login": {
+      "title": "Inloggen",
+      "subtitle": "Nieuw bij Pogo Trade? <link>Maak een account</link>",
+      "remember": "Ingelogd blijven",
+      "forgot": "Wachtwoord vergeten?",
+      "submit": "Inloggen"
+    },
+    "Signup": {
+      "title": "Maak je account",
+      "subtitle": "Heb je al een account? <link>Inloggen</link>",
+      "terms": "Ik ga akkoord met de Servicevoorwaarden en het Privacybeleid",
+      "submit": "Account maken"
+    },
+    "ForgotPassword": {
+      "title": "Wachtwoord opnieuw instellen",
+      "subtitle": "Vul je e-mailadres in en we sturen je een link om een nieuw wachtwoord te kiezen.",
+      "submit": "Link versturen"
+    },
+    "ResetPassword": {
+      "title": "Kies een nieuw wachtwoord",
+      "subtitle": "Vul je e-mailadres en je nieuwe wachtwoord in.",
+      "submit": "Nieuw wachtwoord opslaan",
+      "success": "Je wachtwoord is gewijzigd. Je kunt nu inloggen.",
+      "invalidLink": "Deze link is onvolledig. Vraag een nieuwe aan.",
+      "requestNew": "Nieuwe link aanvragen"
+    },
+    "VerifyEmail": {
+      "title": "E-mailverificatie",
+      "success": "Je e-mailadres is geverifieerd.",
+      "invalid": "Deze verificatielink is ongeldig of verlopen.",
+      "continue": "Doorgaan",
+      "resend": "Nieuwe link versturen",
+      "checkInboxTitle": "Controleer je inbox",
+      "checkInbox": "We hebben een verificatielink gestuurd naar <email></email>. Open de link om je account te activeren."
+    }
+  },
+  "Onboarding": {
+    "title": "Aan de slag",
+    "welcome": "Welkom, {name}",
+    "subtitle": "Hoe wil je Pogo Trade gebruiken?",
+    "createTitle": "Bedrijfsprofiel maken",
+    "createText": "Presenteer je bedrijf en producten zodat partners in Korea en Europa je vinden.",
+    "joinTitle": "Bij je bedrijf aansluiten",
+    "joinText": "Staat je bedrijf al op Pogo Trade? Sluit je aan met een uitnodiging van een collega.",
+    "soon": "Binnenkort"
   }
 }

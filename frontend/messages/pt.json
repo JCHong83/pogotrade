@@ -7,7 +7,10 @@
     "companies": "Empresas",
     "pricing": "Preços",
     "login": "Entrar",
-    "signup": "Registar"
+    "signup": "Registar",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "logout": "Terminar sessão"
   },
   "Home": {
     "headline": "Encontre parceiros e clientes entre a Coreia e a Europa",
@@ -20,5 +23,69 @@
   "NotFound": {
     "title": "Página não encontrada",
     "back": "Voltar ao início"
+  },
+  "Form": {
+    "show": "Mostrar",
+    "hide": "Ocultar"
+  },
+  "Auth": {
+    "fields": {
+      "name": "Nome completo",
+      "email": "Email",
+      "password": "Palavra-passe",
+      "passwordConfirm": "Confirmar palavra-passe",
+      "newPassword": "Nova palavra-passe",
+      "passwordHint": "Pelo menos 8 caracteres, com letras e números."
+    },
+    "errors": {
+      "generic": "Ocorreu um erro. Tente novamente."
+    },
+    "backToLogin": "Voltar ao início de sessão",
+    "logout": "Terminar sessão",
+    "Login": {
+      "title": "Iniciar sessão",
+      "subtitle": "Novo no Pogo Trade? <link>Criar uma conta</link>",
+      "remember": "Manter sessão iniciada",
+      "forgot": "Esqueceu a palavra-passe?",
+      "submit": "Iniciar sessão"
+    },
+    "Signup": {
+      "title": "Crie a sua conta",
+      "subtitle": "Já tem uma conta? <link>Iniciar sessão</link>",
+      "terms": "Aceito os Termos de Serviço e a Política de Privacidade",
+      "submit": "Criar conta"
+    },
+    "ForgotPassword": {
+      "title": "Redefinir a palavra-passe",
+      "subtitle": "Introduza o seu email e enviaremos um link para escolher uma nova palavra-passe.",
+      "submit": "Enviar link"
+    },
+    "ResetPassword": {
+      "title": "Escolha uma nova palavra-passe",
+      "subtitle": "Introduza o seu email e a nova palavra-passe.",
+      "submit": "Guardar nova palavra-passe",
+      "success": "A sua palavra-passe foi alterada. Já pode iniciar sessão.",
+      "invalidLink": "Este link está incompleto. Peça um novo.",
+      "requestNew": "Pedir um novo link"
+    },
+    "VerifyEmail": {
+      "title": "Verificação de email",
+      "success": "O seu endereço de email foi verificado.",
+      "invalid": "Este link de verificação é inválido ou expirou.",
+      "continue": "Continuar",
+      "resend": "Enviar um novo link",
+      "checkInboxTitle": "Verifique a sua caixa de entrada",
+      "checkInbox": "Enviámos um link de verificação para <email></email>. Abra-o para ativar a sua conta."
+    }
+  },
+  "Onboarding": {
+    "title": "Começar",
+    "welcome": "Bem-vindo, {name}",
+    "subtitle": "Como pretende usar o Pogo Trade?",
+    "createTitle": "Criar um perfil de empresa",
+    "createText": "Apresente a sua empresa e os seus produtos para que parceiros na Coreia e na Europa o encontrem.",
+    "joinTitle": "Juntar-se à sua empresa",
+    "joinText": "A sua empresa já está no Pogo Trade? Junte-se com o convite de um colega.",
+    "soon": "Em breve"
   }
 }

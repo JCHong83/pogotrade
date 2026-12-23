@@ -7,7 +7,10 @@
     "companies": "Companies",
     "pricing": "Pricing",
     "login": "Log in",
-    "signup": "Sign up"
+    "signup": "Sign up",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "logout": "Log out"
   },
   "Home": {
     "headline": "Find partners and customers between Korea and Europe",
@@ -20,5 +23,69 @@
   "NotFound": {
     "title": "Page not found",
     "back": "Back to home"
+  },
+  "Form": {
+    "show": "Show",
+    "hide": "Hide"
+  },
+  "Auth": {
+    "fields": {
+      "name": "Full name",
+      "email": "Email",
+      "password": "Password",
+      "passwordConfirm": "Confirm password",
+      "newPassword": "New password",
+      "passwordHint": "At least 8 characters, with letters and numbers."
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again."
+    },
+    "backToLogin": "Back to log in",
+    "logout": "Log out",
+    "Login": {
+      "title": "Log in",
+      "subtitle": "New to Pogo Trade? <link>Create an account</link>",
+      "remember": "Remember me",
+      "forgot": "Forgot password?",
+      "submit": "Log in"
+    },
+    "Signup": {
+      "title": "Create your account",
+      "subtitle": "Already have an account? <link>Log in</link>",
+      "terms": "I agree to the Terms of Service and the Privacy Policy",
+      "submit": "Create account"
+    },
+    "ForgotPassword": {
+      "title": "Reset your password",
+      "subtitle": "Enter your email and we’ll send you a link to choose a new password.",
+      "submit": "Send reset link"
+    },
+    "ResetPassword": {
+      "title": "Choose a new password",
+      "subtitle": "Enter your email and your new password.",
+      "submit": "Save new password",
+      "success": "Your password has been changed. You can now log in.",
+      "invalidLink": "This link is incomplete. Request a new one.",
+      "requestNew": "Request a new link"
+    },
+    "VerifyEmail": {
+      "title": "Email verification",
+      "success": "Your email address is verified.",
+      "invalid": "This verification link is invalid or has expired.",
+      "continue": "Continue",
+      "resend": "Send a new link",
+      "checkInboxTitle": "Check your inbox",
+      "checkInbox": "We sent a verification link to <email></email>. Open it to activate your account."
+    }
+  },
+  "Onboarding": {
+    "title": "Get started",
+    "welcome": "Welcome, {name}",
+    "subtitle": "How would you like to use Pogo Trade?",
+    "createTitle": "Create a company profile",
+    "createText": "List your company and products so partners in Korea and Europe can find you.",
+    "joinTitle": "Join your company",
+    "joinText": "Your company is already on Pogo Trade? Join it with an invitation from a colleague.",
+    "soon": "Coming soon"
   }
 }

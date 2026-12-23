@@ -23,3 +23,9 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
 }
+
+/* Korean: wrap lines between words, not in the middle of a word. */
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}

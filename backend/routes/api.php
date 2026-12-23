@@ -1,8 +1,30 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\Auth\CurrentUserController;
+use App\Http\Controllers\Auth\EmailVerificationController;
+use App\Http\Controllers\Auth\PasswordResetController;
+use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Auth\SessionController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
-    Route::get('/user', fn (Request $request) => $request->user())->middleware('auth:sanctum');
+    // Auth (cookie-based Sanctum SPA sessions)
+    Route::group([], function () {
+        Route::post('/register', RegisterController::class)->middleware('throttle:10,1');
+        Route::post('/login', [SessionController::class, 'store']);
+        Route::post('/forgot-password', [PasswordResetController::class, 'sendLink'])->middleware('throttle:5,1');
+        Route::post('/reset-password', [PasswordResetController::class, 'reset'])->middleware('throttle:10,1');
+    });
+
+    Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
+        ->middleware(['signed:relative', 'throttle:10,1'])
+        ->name('verification.verify');
+
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::post('/logout', [SessionController::class, 'destroy']);
+        Route::get('/user', [CurrentUserController::class, 'show']);
+        Route::patch('/user', [CurrentUserController::class, 'update']);
+        Route::post('/email/verification-notification', [EmailVerificationController::class, 'resend'])
+            ->middleware('throttle:6,1');
+    });
 });

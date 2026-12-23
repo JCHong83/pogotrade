@@ -7,7 +7,10 @@
     "companies": "Firmy",
     "pricing": "Cennik",
     "login": "Zaloguj się",
-    "signup": "Zarejestruj się"
+    "signup": "Zarejestruj się",
+    "openMenu": "Otwórz menu",
+    "closeMenu": "Zamknij menu",
+    "logout": "Wyloguj się"
   },
   "Home": {
     "headline": "Znajdź partnerów i klientów między Koreą a Europą",
@@ -20,5 +23,69 @@
   "NotFound": {
     "title": "Nie znaleziono strony",
     "back": "Wróć na stronę główną"
+  },
+  "Form": {
+    "show": "Pokaż",
+    "hide": "Ukryj"
+  },
+  "Auth": {
+    "fields": {
+      "name": "Imię i nazwisko",
+      "email": "E-mail",
+      "password": "Hasło",
+      "passwordConfirm": "Potwierdź hasło",
+      "newPassword": "Nowe hasło",
+      "passwordHint": "Co najmniej 8 znaków, w tym litery i cyfry."
+    },
+    "errors": {
+      "generic": "Coś poszło nie tak. Spróbuj ponownie."
+    },
+    "backToLogin": "Wróć do logowania",
+    "logout": "Wyloguj się",
+    "Login": {
+      "title": "Zaloguj się",
+      "subtitle": "Nie masz jeszcze konta w Pogo Trade? <link>Załóż konto</link>",
+      "remember": "Zapamiętaj mnie",
+      "forgot": "Nie pamiętasz hasła?",
+      "submit": "Zaloguj się"
+    },
+    "Signup": {
+      "title": "Załóż konto",
+      "subtitle": "Masz już konto? <link>Zaloguj się</link>",
+      "terms": "Akceptuję Regulamin i Politykę prywatności",
+      "submit": "Załóż konto"
+    },
+    "ForgotPassword": {
+      "title": "Zresetuj hasło",
+      "subtitle": "Podaj swój e-mail, a wyślemy Ci link do ustawienia nowego hasła.",
+      "submit": "Wyślij link"
+    },
+    "ResetPassword": {
+      "title": "Ustaw nowe hasło",
+      "subtitle": "Podaj swój e-mail i nowe hasło.",
+      "submit": "Zapisz nowe hasło",
+      "success": "Hasło zostało zmienione. Możesz się teraz zalogować.",
+      "invalidLink": "Ten link jest niekompletny. Poproś o nowy.",
+      "requestNew": "Poproś o nowy link"
+    },
+    "VerifyEmail": {
+      "title": "Weryfikacja e-maila",
+      "success": "Twój adres e-mail został zweryfikowany.",
+      "invalid": "Ten link weryfikacyjny jest nieprawidłowy lub wygasł.",
+      "continue": "Dalej",
+      "resend": "Wyślij nowy link",
+      "checkInboxTitle": "Sprawdź skrzynkę odbiorczą",
+      "checkInbox": "Wysłaliśmy link weryfikacyjny na adres <email></email>. Otwórz go, aby aktywować konto."
+    }
+  },
+  "Onboarding": {
+    "title": "Pierwsze kroki",
+    "welcome": "Witaj, {name}",
+    "subtitle": "Jak chcesz korzystać z Pogo Trade?",
+    "createTitle": "Utwórz profil firmy",
+    "createText": "Przedstaw swoją firmę i produkty, aby partnerzy w Korei i Europie mogli Cię znaleźć.",
+    "joinTitle": "Dołącz do swojej firmy",
+    "joinText": "Twoja firma jest już w Pogo Trade? Dołącz dzięki zaproszeniu od współpracownika.",
+    "soon": "Wkrótce"
   }
 }

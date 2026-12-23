@@ -17,6 +17,9 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Global, so the locale is set before auth and for every error response.
         $middleware->append(SetLocale::class);
+
+        // Cookie-based sessions for requests coming from the Next.js frontend.
+        $middleware->statefulApi();
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

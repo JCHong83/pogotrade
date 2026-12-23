@@ -26,6 +26,15 @@ cd frontend && pnpm dev
 - Mailpit (outgoing email): http://localhost:8025
 - Meilisearch: http://localhost:7700
 
+## Development accounts
+
+After `make artisan c="db:seed"` (password `password` for both):
+
+- `admin@pogotrade.test`: platform admin
+- `test@example.com`: regular member
+
+Emails (verification, password reset) land in Mailpit.
+
 ## Everyday commands
 
 ```sh

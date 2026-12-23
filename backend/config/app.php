@@ -87,6 +87,12 @@ return [
     | Keep in sync with frontend/src/i18n/routing.ts.
     */
 
+    /*
+    | Public URL of the Next.js frontend; links in emails point here.
+    */
+
+    'frontend_url' => env('FRONTEND_URL', 'http://localhost:3000'),
+
     'supported_locales' => ['en', 'ko', 'it', 'de', 'fr', 'es', 'pt', 'nl', 'pl'],
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),

@@ -17,9 +17,20 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // Local development accounts (password: "password").
+        // Safe to run more than once: existing accounts are left alone.
+        if (! User::where('email', 'admin@pogotrade.test')->exists()) {
+            User::factory()->admin()->create([
+                'name' => 'Platform Admin',
+                'email' => 'admin@pogotrade.test',
+            ]);
+        }
+
+        if (! User::where('email', 'test@example.com')->exists()) {
+            User::factory()->create([
+                'name' => 'Test User',
+                'email' => 'test@example.com',
+            ]);
+        }
     }
 }
