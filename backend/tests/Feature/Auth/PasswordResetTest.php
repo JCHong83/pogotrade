@@ -14,7 +14,8 @@ it('sends a reset link pointing to the frontend', function () {
     $this->postJson('/api/v1/forgot-password', ['email' => $user->email])->assertAccepted();
 
     Notification::assertSentTo($user, QueuedResetPassword::class, function (QueuedResetPassword $n) use ($user) {
-        expect($n->toMail($user)->actionUrl)->toStartWith('http://localhost:3000/es/reset-password?token=');
+        expect($n->toMail($user)->actionUrl)->toStartWith('http://localhost:3000/es/reset-password?token=')
+            ->not->toContain('email')->not->toContain(urlencode($user->email)); // never in a URL (logs, analytics)
 
         return true;
     });

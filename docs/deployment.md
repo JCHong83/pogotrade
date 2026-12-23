@@ -14,7 +14,7 @@ The browser only talks to the website. Next.js forwards `/api/*` and `/sanctum/*
 | PostgreSQL 17 | all data | managed database with daily backups and point-in-time recovery |
 | Redis | cache, queue, rate limits | managed Redis (data can be lost without harm) |
 | Meilisearch | directory search | Meilisearch Cloud, or self-hosted; rebuilt from the database with `php artisan scout:import` |
-| S3-compatible storage | logos, product images, message attachments | AWS S3 in an EU region, versioning on |
+| S3-compatible storage | logos and product images (public bucket); message attachments (separate private bucket, encrypted) | AWS S3 in an EU region, versioning on with old versions expiring after 30 days |
 | Email (SMTP or API) | verification, messages, billing | Postmark, Amazon SES or similar; SPF, DKIM and DMARC set up for the sending domain |
 | Reverb | live inbox updates | `php artisan reverb:start` as a daemon (Laravel Cloud: WebSockets add-on) |
 | Stripe | Pro subscriptions | see `backend/.env.example` |
@@ -40,13 +40,22 @@ TRUSTED_PROXIES=*            # "*" only if the API is reachable solely through t
 FRONTEND_API_KEY=…           # `openssl rand -hex 32`; same value on Vercel (server-rendered pages skip the per-IP limit)
 
 FILESYSTEM_DISK=s3           # plus AWS_* (bucket, region, AWS_URL for public files)
+MEDIA_DISK=s3                # logos and product images: the public bucket
+MESSAGING_DISK=attachments   # message attachments: a second, private bucket (never AWS_BUCKET)
+ATTACHMENTS_BUCKET=…         # block all public access; /api/health fails until this is set
+
+LOG_STACK=daily              # or the platform's log drain; either way keep logs 30 days
+LOG_DAILY_DAYS=30            # what the privacy policy promises
+LOG_LEVEL=warning
 MEILISEARCH_HOST=…  MEILISEARCH_KEY=…   # a search key with the rights Scout needs
 MAIL_MAILER=…  MAIL_FROM_ADDRESS=hello@pogotrade.com
 REVERB_HOST=ws.pogotrade.com  REVERB_PORT=443  REVERB_SCHEME=https
 STRIPE_KEY=…  STRIPE_SECRET=…  STRIPE_WEBHOOK_SECRET=…  STRIPE_PRICE_PRO_MONTHLY=…  STRIPE_PRICE_PRO_YEARLY=…
 DEEPL_KEY=…
-SENTRY_LARAVEL_DSN=…  SENTRY_TRACES_SAMPLE_RATE=0.1
+SENTRY_LARAVEL_DSN=…  SENTRY_TRACES_SAMPLE_RATE=0.1   # EU region (*.ingest.de.sentry.io); set data retention to 30 days
 ```
+
+PHP settings: `expose_php = Off`, and keep `zend.exception_ignore_args = On` (the production default), so stack traces in logs don't carry function arguments.
 
 ## API: processes
 

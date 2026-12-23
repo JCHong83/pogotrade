@@ -15,7 +15,6 @@ export function ResetPasswordForm() {
   const t = useTranslations("Auth");
   const params = useSearchParams();
   const token = params.get("token");
-  const email = params.get("email") ?? "";
   const [done, setDone] = useState(false);
   const { pending, submit, fieldError, formError } = useFormSubmit();
 
@@ -71,7 +70,6 @@ export function ResetPasswordForm() {
           name="email"
           type="email"
           autoComplete="email"
-          defaultValue={email}
           required
           error={fieldError("email")}
         />

@@ -31,6 +31,7 @@ class HealthController extends Controller
             'search' => fn () => Http::timeout(3)
                 ->get(rtrim((string) config('scout.meilisearch.host'), '/').'/health')->successful(),
             'scheduler' => fn () => $this->fresh(Heartbeat::SCHEDULER),
+            'attachments' => fn () => self::attachmentsArePrivate(),
             'queue' => fn () => $this->fresh(Heartbeat::QUEUE),
         ];
 
@@ -46,6 +47,26 @@ class HealthController extends Controller
 
         return response()->json(['status' => $ok ? 'ok' : 'failing', 'checks' => $results], $ok ? 200 : 503)
             ->header('Cache-Control', 'no-store');
+    }
+
+    /**
+     * In production, message attachments must be on a private bucket of their
+     * own: the local disk is lost on redeploys and isn't shared between
+     * servers, and the media bucket is publicly readable.
+     */
+    public static function attachmentsArePrivate(): bool
+    {
+        if (! app()->isProduction()) {
+            return true;
+        }
+
+        $disk = (string) config('messaging.disk');
+        $config = (array) config("filesystems.disks.{$disk}");
+
+        return ($config['driver'] ?? null) === 's3'
+            && ! empty($config['bucket'])
+            && $config['bucket'] !== config('filesystems.disks.'.config('media.disk').'.bucket')
+            && ($config['visibility'] ?? 'private') === 'private';
     }
 
     private function fresh(string $key): bool

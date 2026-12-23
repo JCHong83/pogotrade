@@ -60,6 +60,23 @@ return [
             'report' => false,
         ],
 
+        // Message attachments in production (MESSAGING_DISK=attachments): a bucket of
+        // their own, never the public media bucket. Block all public access on it;
+        // files are encrypted at rest and only downloaded through the API.
+        'attachments' => [
+            'driver' => 's3',
+            'key' => env('ATTACHMENTS_ACCESS_KEY_ID', env('AWS_ACCESS_KEY_ID')),
+            'secret' => env('ATTACHMENTS_SECRET_ACCESS_KEY', env('AWS_SECRET_ACCESS_KEY')),
+            'region' => env('ATTACHMENTS_REGION', env('AWS_DEFAULT_REGION')),
+            'bucket' => env('ATTACHMENTS_BUCKET'),
+            'endpoint' => env('AWS_ENDPOINT'),
+            'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
+            'visibility' => 'private',
+            'options' => ['ServerSideEncryption' => 'AES256'],
+            'throw' => true,
+            'report' => false,
+        ],
+
     ],
 
     /*

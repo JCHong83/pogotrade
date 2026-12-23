@@ -54,7 +54,11 @@ The Service connects companies in Korea and the EU, so data is transferred betwe
 - Account data: until you delete your account.
 - Messages: as long as one of the companies in the conversation exists; after you delete your account, messages you sent stay with your company's conversations without your name.
 - Billing records: as long as tax law requires ([10] years).
-- Logs: [30] days.
+- Logs and error reports: 30 days.
+- Requests to remove a listing: the requester's name, email address and reason are deleted 12 months after the decision; the company name, the outcome and the date are kept as proof that the request was handled.
+- Requests to take over a company profile: the message is deleted 12 months after the decision.
+- Reports of misuse: the details are deleted 24 months after the report was closed.
+- Sign-in sessions (including IP address and browser): deleted when they expire; password-reset links expire after 60 minutes and are deleted daily.
 
 ## 7. Your rights
 

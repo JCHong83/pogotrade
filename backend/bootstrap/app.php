@@ -1,8 +1,11 @@
 <?php
 
 use App\Http\Middleware\EnsurePlanFeature;
+use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
+use App\Support\QueryFailed;
 use Illuminate\Auth\AuthenticationException;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -22,6 +25,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Global, so the locale is set before auth and for every error response.
         $middleware->append(SetLocale::class);
+        $middleware->append(SecurityHeaders::class);
 
         // Cookie-based sessions for requests coming from the Next.js frontend.
         $middleware->statefulApi();
@@ -31,6 +35,9 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions): void {
         // Reports to Sentry when SENTRY_LARAVEL_DSN is set; does nothing otherwise.
         Integration::handles($exceptions);
+
+        // Logs and Sentry get database errors without the values (personal data).
+        $exceptions->map(QueryException::class, fn (QueryException $e) => QueryFailed::from($e));
 
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),

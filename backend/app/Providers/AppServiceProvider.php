@@ -104,9 +104,10 @@ class AppServiceProvider extends ServiceProvider
             ]);
         });
 
+        // Only the token: the form asks for the email address, so it never sits in a URL
+        // (browser history, the website's access logs, analytics).
         ResetPassword::createUrlUsing(fn (User $user, string $token) => "{$frontend}/{$user->locale}/reset-password?".http_build_query([
             'token' => $token,
-            'email' => $user->getEmailForPasswordReset(),
         ]));
     }
 }
