@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Http\Resources\Companies;
+
+use App\Media\ImageStore;
+use App\Models\Company;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+/** @mixin Company */
+class PublicCompanyResource extends JsonResource
+{
+    use Localizes;
+
+    /** @return array<string, mixed> */
+    public function toArray(Request $request): array
+    {
+        return [
+            'slug' => $this->slug,
+            'name' => $this->name,
+            ...$this->localizedFields($this->resource, ['tagline', 'description']),
+            'source_locale' => $this->source_locale,
+            'country' => $this->country,
+            'sector' => $this->sector($this->sector),
+            'size' => $this->size,
+            'founded_year' => $this->founded_year,
+            'website' => $this->website,
+            'city' => $this->city,
+            'logo' => app(ImageStore::class)->urls($this->logo_path, 'logo'),
+            'verified' => $this->verified_at !== null,
+            'products' => PublicProductResource::collection($this->whenLoaded('products')),
+        ];
+    }
+}

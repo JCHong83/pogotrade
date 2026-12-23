@@ -86,6 +86,104 @@
     "createText": "Presenteer je bedrijf en producten zodat partners in Korea en Europa je vinden.",
     "joinTitle": "Bij je bedrijf aansluiten",
     "joinText": "Staat je bedrijf al op Pogo Trade? Sluit je aan met een uitnodiging van een collega.",
-    "soon": "Binnenkort"
+    "soon": "Binnenkort",
+    "yourCompanies": "Je bedrijven",
+    "createAction": "Bedrijfsprofiel maken"
+  },
+  "Manage": {
+    "editorTitle": "Bedrijf bewerken",
+    "productEditorTitle": "Product bewerken",
+    "choose": "Kies…",
+    "optional": "Optioneel",
+    "sizeOption": "{size} medewerkers",
+    "save": "Opslaan",
+    "saved": "Opgeslagen",
+    "noAccess": "Je hebt geen toegang tot dit bedrijf.",
+    "loadError": "De gegevens konden niet worden geladen. Laad de pagina opnieuw.",
+    "readOnly": "Je kunt dit profiel bekijken, maar alleen eigenaren en beheerders kunnen het wijzigen.",
+    "viewPage": "Openbare pagina bekijken",
+    "publish": "Publiceren",
+    "unpublish": "Publicatie intrekken",
+    "contactPrivate": "Niet zichtbaar op je openbare pagina. Pogo Trade gebruikt dit om je te bereiken.",
+    "status": {
+      "draft": "Concept",
+      "published": "Gepubliceerd"
+    },
+    "sections": {
+      "profile": "Profiel",
+      "texts": "Beschrijving",
+      "contact": "Contact",
+      "products": "Producten"
+    },
+    "create": {
+      "title": "Maak je bedrijfsprofiel",
+      "subtitle": "Begin met de basis. Daarna kun je een beschrijving, logo en producten toevoegen.",
+      "submit": "Profiel maken"
+    },
+    "fields": {
+      "name": "Bedrijfsnaam",
+      "country": "Land",
+      "city": "Plaats",
+      "sector": "Sector",
+      "size": "Bedrijfsgrootte",
+      "foundedYear": "Oprichtingsjaar",
+      "website": "Website",
+      "sourceLocale": "Jouw taal",
+      "sourceLocaleHint": "Je schrijft je teksten in deze taal; wij vertalen ze naar de andere talen.",
+      "tagline": "Slogan",
+      "description": "Beschrijving",
+      "email": "E-mail",
+      "phone": "Telefoon",
+      "address": "Adres",
+      "productName": "Productnaam",
+      "productDescription": "Productbeschrijving",
+      "productSector": "Productcategorie"
+    },
+    "logo": {
+      "label": "Logo",
+      "upload": "Logo uploaden",
+      "change": "Logo wijzigen",
+      "remove": "Verwijderen",
+      "hint": "Vierkante afbeelding, minstens 512 × 512 px. JPG, PNG of WebP."
+    },
+    "languages": {
+      "label": "Taal",
+      "state": {
+        "original": "Origineel",
+        "machine": "Automatisch",
+        "edited": "Door jou bewerkt",
+        "missing": "Niet vertaald"
+      },
+      "note": {
+        "source": "Dit is je originele tekst. Bij het opslaan worden de andere talen automatisch vertaald.",
+        "machine": "Automatisch vertaald uit het {language}. Bewerk de tekst om hem te verbeteren; jouw versie wordt niet overschreven.",
+        "edited": "Je hebt deze vertaling bewerkt. Ze blijft behouden als het origineel verandert.",
+        "missing": "Nog niet vertaald. Schrijf zelf een vertaling, of die verschijnt hier zodra de automatische vertaling uit het {language} is uitgevoerd."
+      },
+      "original": "Origineel ({language})",
+      "useAutomatic": "Automatische vertaling gebruiken"
+    },
+    "products": {
+      "empty": "Nog geen producten. Voeg hieronder je eerste product toe.",
+      "add": "Product toevoegen",
+      "addHint": "Schrijf in deze taal: {language}. De andere talen worden automatisch vertaald.",
+      "images": "Afbeeldingen",
+      "addImages": "Afbeeldingen toevoegen",
+      "imagesHint": "Tot 8 afbeeldingen. JPG, PNG of WebP; grote foto’s worden automatisch verkleind.",
+      "removeImage": "Afbeelding verwijderen",
+      "texts": "Naam en beschrijving",
+      "delete": "Product verwijderen",
+      "confirmDelete": "Dit product verwijderen? Dit kan niet ongedaan worden gemaakt."
+    }
+  },
+  "Company": {
+    "machineTranslated": "Automatisch vertaald uit het {language}",
+    "verified": "Geverifieerd",
+    "employees": "{size} medewerkers",
+    "founded": "Opgericht in {year}",
+    "about": "Over ons",
+    "products": "{count, plural, =0 {Producten} one {1 product} other {# producten}}",
+    "noProducts": "Dit bedrijf heeft nog geen producten toegevoegd.",
+    "byCompany": "Van <company>{name}</company>"
   }
 }

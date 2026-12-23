@@ -40,7 +40,7 @@ async function ensureCsrfCookie() {
   }
 }
 
-type Options = { method?: string; body?: unknown };
+type Options = { method?: string; body?: unknown | FormData };
 
 export async function api<T = unknown>(path: string, { method = "GET", body }: Options = {}) {
   if (MUTATING.includes(method)) await ensureCsrfCookie();
@@ -51,12 +51,13 @@ export async function api<T = unknown>(path: string, { method = "GET", body }: O
       credentials: "include",
       headers: {
         Accept: "application/json",
-        "Content-Type": "application/json",
+        // FormData (file uploads) sets its own multipart Content-Type.
+        ...(body instanceof FormData ? {} : { "Content-Type": "application/json" }),
         // The page's <html lang> is the active locale; the API answers in it.
         "Accept-Language": document.documentElement.lang || "en",
         ...(MUTATING.includes(method) ? { "X-XSRF-TOKEN": readCookie("XSRF-TOKEN") ?? "" } : {}),
       },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: body === undefined ? undefined : body instanceof FormData ? body : JSON.stringify(body),
     });
 
   let response = await send();

@@ -86,6 +86,104 @@
     "createText": "Präsentieren Sie Ihr Unternehmen und Ihre Produkte, damit Partner in Korea und Europa Sie finden.",
     "joinTitle": "Ihrem Unternehmen beitreten",
     "joinText": "Ihr Unternehmen ist bereits auf Pogo Trade? Treten Sie mit der Einladung einer Kollegin oder eines Kollegen bei.",
-    "soon": "Demnächst"
+    "soon": "Demnächst",
+    "yourCompanies": "Ihre Unternehmen",
+    "createAction": "Unternehmensprofil erstellen"
+  },
+  "Manage": {
+    "editorTitle": "Unternehmen bearbeiten",
+    "productEditorTitle": "Produkt bearbeiten",
+    "choose": "Auswählen…",
+    "optional": "Optional",
+    "sizeOption": "{size} Mitarbeitende",
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "noAccess": "Sie haben keinen Zugriff auf dieses Unternehmen.",
+    "loadError": "Die Daten konnten nicht geladen werden. Bitte laden Sie die Seite neu.",
+    "readOnly": "Sie können dieses Profil ansehen, aber nur Inhaber und Admins können es ändern.",
+    "viewPage": "Öffentliche Seite ansehen",
+    "publish": "Veröffentlichen",
+    "unpublish": "Veröffentlichung aufheben",
+    "contactPrivate": "Wird nicht auf Ihrer öffentlichen Seite angezeigt. Pogo Trade nutzt diese Angaben, um Sie zu erreichen.",
+    "status": {
+      "draft": "Entwurf",
+      "published": "Veröffentlicht"
+    },
+    "sections": {
+      "profile": "Profil",
+      "texts": "Beschreibung",
+      "contact": "Kontakt",
+      "products": "Produkte"
+    },
+    "create": {
+      "title": "Unternehmensprofil erstellen",
+      "subtitle": "Beginnen Sie mit den Grunddaten. Beschreibung, Logo und Produkte fügen Sie danach hinzu.",
+      "submit": "Profil erstellen"
+    },
+    "fields": {
+      "name": "Unternehmensname",
+      "country": "Land",
+      "city": "Stadt",
+      "sector": "Branche",
+      "size": "Unternehmensgröße",
+      "foundedYear": "Gründungsjahr",
+      "website": "Website",
+      "sourceLocale": "Ihre Sprache",
+      "sourceLocaleHint": "Sie schreiben Ihre Texte in dieser Sprache; wir übersetzen sie in die anderen Sprachen.",
+      "tagline": "Slogan",
+      "description": "Beschreibung",
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "address": "Adresse",
+      "productName": "Produktname",
+      "productDescription": "Produktbeschreibung",
+      "productSector": "Produktkategorie"
+    },
+    "logo": {
+      "label": "Logo",
+      "upload": "Logo hochladen",
+      "change": "Logo ändern",
+      "remove": "Entfernen",
+      "hint": "Quadratisches Bild, mindestens 512 × 512 px. JPG, PNG oder WebP."
+    },
+    "languages": {
+      "label": "Sprache",
+      "state": {
+        "original": "Original",
+        "machine": "Automatisch",
+        "edited": "Von Ihnen bearbeitet",
+        "missing": "Nicht übersetzt"
+      },
+      "note": {
+        "source": "Das ist Ihr Originaltext. Beim Speichern werden die anderen Sprachen automatisch übersetzt.",
+        "machine": "Automatisch übersetzt (Original: {language}). Bearbeiten Sie den Text, um ihn zu korrigieren – Ihre Fassung wird nicht überschrieben.",
+        "edited": "Sie haben diese Übersetzung bearbeitet. Sie bleibt erhalten, wenn sich das Original ändert.",
+        "missing": "Noch nicht übersetzt. Schreiben Sie selbst eine Übersetzung, oder sie erscheint hier, sobald die automatische Übersetzung (Original: {language}) gelaufen ist."
+      },
+      "original": "Original ({language})",
+      "useAutomatic": "Stattdessen automatische Übersetzung verwenden"
+    },
+    "products": {
+      "empty": "Noch keine Produkte. Fügen Sie unten Ihr erstes Produkt hinzu.",
+      "add": "Produkt hinzufügen",
+      "addHint": "Schreiben Sie in dieser Sprache: {language}. Die anderen Sprachen werden automatisch übersetzt.",
+      "images": "Bilder",
+      "addImages": "Bilder hinzufügen",
+      "imagesHint": "Bis zu 8 Bilder. JPG, PNG oder WebP; große Fotos werden automatisch verkleinert.",
+      "removeImage": "Bild entfernen",
+      "texts": "Name und Beschreibung",
+      "delete": "Produkt löschen",
+      "confirmDelete": "Dieses Produkt löschen? Das kann nicht rückgängig gemacht werden."
+    }
+  },
+  "Company": {
+    "machineTranslated": "Automatisch übersetzt (Original: {language})",
+    "verified": "Verifiziert",
+    "employees": "{size} Mitarbeitende",
+    "founded": "Gegründet {year}",
+    "about": "Über uns",
+    "products": "{count, plural, =0 {Produkte} one {1 Produkt} other {# Produkte}}",
+    "noProducts": "Dieses Unternehmen hat noch keine Produkte hinzugefügt.",
+    "byCompany": "Von <company>{name}</company>"
   }
 }

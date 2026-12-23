@@ -86,6 +86,104 @@
     "createText": "List your company and products so partners in Korea and Europe can find you.",
     "joinTitle": "Join your company",
     "joinText": "Your company is already on Pogo Trade? Join it with an invitation from a colleague.",
-    "soon": "Coming soon"
+    "soon": "Coming soon",
+    "yourCompanies": "Your companies",
+    "createAction": "Create company profile"
+  },
+  "Manage": {
+    "editorTitle": "Edit company",
+    "productEditorTitle": "Edit product",
+    "choose": "Choose…",
+    "optional": "Optional",
+    "sizeOption": "{size} employees",
+    "save": "Save",
+    "saved": "Saved",
+    "noAccess": "You don’t have access to this company.",
+    "loadError": "Couldn’t load the data. Please reload the page.",
+    "readOnly": "You can view this profile, but only owners and admins can change it.",
+    "viewPage": "View public page",
+    "publish": "Publish",
+    "unpublish": "Unpublish",
+    "contactPrivate": "Not shown on your public page. Used by Pogo Trade to reach you.",
+    "status": {
+      "draft": "Draft",
+      "published": "Published"
+    },
+    "sections": {
+      "profile": "Profile",
+      "texts": "Description",
+      "contact": "Contact",
+      "products": "Products"
+    },
+    "create": {
+      "title": "Create your company profile",
+      "subtitle": "Start with the basics. You can add a description, logo and products next.",
+      "submit": "Create profile"
+    },
+    "fields": {
+      "name": "Company name",
+      "country": "Country",
+      "city": "City",
+      "sector": "Sector",
+      "size": "Company size",
+      "foundedYear": "Year founded",
+      "website": "Website",
+      "sourceLocale": "Your language",
+      "sourceLocaleHint": "You write your texts in this language; we translate them into the other languages.",
+      "tagline": "Tagline",
+      "description": "Description",
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address",
+      "productName": "Product name",
+      "productDescription": "Product description",
+      "productSector": "Product category"
+    },
+    "logo": {
+      "label": "Logo",
+      "upload": "Upload logo",
+      "change": "Change logo",
+      "remove": "Remove",
+      "hint": "Square image, at least 512 × 512 px. JPG, PNG or WebP."
+    },
+    "languages": {
+      "label": "Language",
+      "state": {
+        "original": "Original",
+        "machine": "Automatic",
+        "edited": "Edited by you",
+        "missing": "Not translated"
+      },
+      "note": {
+        "source": "This is your original text. When you save it, the other languages are translated automatically.",
+        "machine": "Automatically translated from {language}. Edit the text to correct it; your version won’t be overwritten.",
+        "edited": "You edited this translation. It stays as it is when the original changes.",
+        "missing": "Not translated yet. Write a translation yourself, or it will appear here once automatic translation from {language} runs."
+      },
+      "original": "Original ({language})",
+      "useAutomatic": "Use automatic translation instead"
+    },
+    "products": {
+      "empty": "No products yet. Add your first product below.",
+      "add": "Add a product",
+      "addHint": "Write in {language}; the other languages are translated automatically.",
+      "images": "Images",
+      "addImages": "Add images",
+      "imagesHint": "Up to 8 images. JPG, PNG or WebP; large photos are resized automatically.",
+      "removeImage": "Remove image",
+      "texts": "Name and description",
+      "delete": "Delete product",
+      "confirmDelete": "Delete this product? This can’t be undone."
+    }
+  },
+  "Company": {
+    "machineTranslated": "Automatically translated from {language}",
+    "verified": "Verified",
+    "employees": "{size} employees",
+    "founded": "Founded {year}",
+    "about": "About",
+    "products": "{count, plural, =0 {Products} one {1 product} other {# products}}",
+    "noProducts": "This company hasn’t added products yet.",
+    "byCompany": "By <company>{name}</company>"
   }
 }

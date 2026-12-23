@@ -102,20 +102,20 @@ The tech stack is:
 - [x] Sanctum SPA auth (cookie-based); the browser reaches the API through Next.js rewrites (same origin, no CORS)
 - [x] Platform roles (`member`, `platform_admin`) and `access-admin` gate; company roles come with companies in Phase 3
 - [x] Emails sent in the user's language; language switch saved to the account
-- [~] Onboarding flow: after signup → verify email → onboarding screen; "create / join company" actions arrive in Phase 3
+- [x] Onboarding flow: after signup → verify email → onboarding screen with "create company"; "join company" arrives with team invitations (Phase 6)
 
 ### Phase 3 — Companies & Products (Week 3–5)
 
-- [ ] Migrations + models for Company, Product, taxonomy
-- [ ] CRUD API endpoints with authorization policies
-- [ ] Image upload (logo, product images) to S3 with resizing
-- [ ] **Company editing page**
-  - [ ] Multi-section form: profile, description, contact info, products
-  - [ ] Company writes in its own language → auto-translated to the other 8 via DeepL (queued job)
-  - [ ] Per-language tab to review / correct translations
-  - [ ] Live preview of the public company page
-- [ ] **Company page** (public, SSR, SEO-friendly)
-- [ ] **Products page** (list + product detail)
+- [x] Migrations + models for Company, Product, ProductImage, company members (owner / admin / member); taxonomy (19 sectors, KR + EU/EEA countries) in config, labels in 9 languages
+- [x] CRUD API endpoints with authorization policies (`/api/v1/manage/...`, public `/api/v1/companies/{slug}`)
+- [~] Image upload (logo, product images) with resizing to WebP variants; stored on the `MEDIA_DISK` (local `public` in dev; S3 to configure for production)
+- [x] **Company editing page** (mobile-first)
+  - [x] Multi-section form: profile, description, contact info, products
+  - [x] Company writes in its own language → auto-translated to the other 8 via DeepL (queued job; `fake` driver in dev, set `TRANSLATION_DRIVER=deepl` + `DEEPL_KEY`)
+  - [x] Per-language tab to review / correct translations; corrected translations are never overwritten, clearing one hands it back to machine translation
+  - [ ] Live preview of the public company page (for now: the published page itself)
+- [x] **Company page** (public, server-rendered and cached, hreflang alternates, "automatically translated" notes; contact details stay private)
+- [x] **Products page** (list on the company page + product detail with swipeable gallery)
 
 ### Phase 4 — Directory, Search & Filtering (Week 5–6)
 

@@ -1,0 +1,151 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
+import { Suspense } from "react";
+import { CompanyLogo } from "@/components/company/company-logo";
+import { MachineNote } from "@/components/company/machine-note";
+import { Badge } from "@/components/ui/badge";
+import { buttonClass } from "@/components/ui/button";
+import { RemoteImage } from "@/components/ui/remote-image";
+import { Spinner } from "@/components/ui/spinner";
+import { Link } from "@/i18n/navigation";
+import { type Locale, locales } from "@/i18n/routing";
+import { countryName, flag } from "@/lib/regions";
+import { getCompany } from "@/lib/server-api";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/companies/[slug]">): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const company = await getCompany(slug, locale);
+  if (!company) return {};
+
+  return {
+    title: company.name,
+    description: company.tagline ?? company.description?.slice(0, 160),
+    alternates: {
+      languages: Object.fromEntries(locales.map((l) => [l, `/${l}/companies/${slug}`])),
+    },
+    openGraph: { title: company.name, images: company.logo ? [company.logo.lg] : [] },
+  };
+}
+
+export default function CompanyPage(props: PageProps<"/[locale]/companies/[slug]">) {
+  return (
+    <Suspense fallback={<Spinner />}>
+      <CompanyProfile {...props} />
+    </Suspense>
+  );
+}
+
+async function CompanyProfile({ params }: PageProps<"/[locale]/companies/[slug]">) {
+  const { locale, slug } = await params;
+  const company = await getCompany(slug, locale);
+  if (!company) notFound();
+
+  const t = await getTranslations({ locale: locale as Locale, namespace: "Company" });
+  const host = company.website ? new URL(company.website).host.replace(/^www\./, "") : null;
+
+  const facts = [
+    `${flag(company.country)} ${[company.city, countryName(company.country, locale)].filter(Boolean).join(", ")}`,
+    company.sector.label,
+    company.size && t("employees", { size: company.size }),
+    company.founded_year && t("founded", { year: company.founded_year }),
+  ].filter(Boolean) as string[];
+
+  return (
+    <article className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-4 py-6 sm:px-6 sm:py-12">
+      <header className="flex flex-col gap-5">
+        <div className="flex items-start gap-4">
+          <CompanyLogo
+            logo={company.logo}
+            name={company.name}
+            className="size-16 text-2xl sm:size-24 sm:text-3xl"
+          />
+          <div className="flex min-w-0 flex-col gap-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-2xl font-semibold tracking-tight break-words sm:text-4xl">
+                {company.name}
+              </h1>
+              {company.verified && <Badge tone="success">✓ {t("verified")}</Badge>}
+            </div>
+            {company.tagline && (
+              <p className="text-base text-zinc-600 sm:text-lg dark:text-zinc-400">
+                {company.tagline}
+              </p>
+            )}
+          </div>
+        </div>
+
+        <ul className="flex flex-wrap gap-2">
+          {facts.map((fact) => (
+            <li key={fact}>
+              <Badge className="px-3 py-1.5 text-sm font-normal">{fact}</Badge>
+            </li>
+          ))}
+        </ul>
+
+        {company.website && (
+          <a
+            href={company.website}
+            target="_blank"
+            rel="noopener nofollow"
+            className={buttonClass("secondary", "sm:self-start")}
+          >
+            {host} ↗
+          </a>
+        )}
+      </header>
+
+      {company.description && (
+        <section className="flex flex-col gap-3">
+          <h2 className="text-xl font-semibold">{t("about")}</h2>
+          <div className="max-w-3xl leading-relaxed whitespace-pre-line text-zinc-800 dark:text-zinc-200">
+            {company.description}
+          </div>
+          {company.machine_translated.description && (
+            <MachineNote locale={locale} source={company.source_locale} />
+          )}
+        </section>
+      )}
+
+      <section className="flex flex-col gap-4">
+        <h2 className="text-xl font-semibold">
+          {t("products", { count: company.products.length })}
+        </h2>
+        {company.products.length === 0 ? (
+          <p className="text-zinc-600 dark:text-zinc-400">{t("noProducts")}</p>
+        ) : (
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {company.products.map((product) => (
+              <li key={product.slug}>
+                <Link
+                  href={`/companies/${company.slug}/products/${product.slug}`}
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-black/10 transition hover:shadow-md dark:border-white/15"
+                >
+                  <div className="aspect-[4/3] bg-black/5 dark:bg-white/10">
+                    {product.images[0] && (
+                      <RemoteImage
+                        src={product.images[0].thumb}
+                        alt={product.name}
+                        className="size-full object-cover"
+                      />
+                    )}
+                  </div>
+                  <div className="flex flex-col gap-1 p-4">
+                    <h3 className="font-semibold group-hover:underline">{product.name}</h3>
+                    {product.description && (
+                      <p className="line-clamp-2 text-sm text-zinc-600 dark:text-zinc-400">
+                        {product.description}
+                      </p>
+                    )}
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </article>
+  );
+}

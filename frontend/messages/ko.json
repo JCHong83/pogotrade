@@ -86,6 +86,104 @@
     "createText": "회사와 제품을 등록해 한국과 유럽의 파트너가 찾을 수 있도록 하세요.",
     "joinTitle": "회사에 합류하기",
     "joinText": "회사가 이미 Pogo Trade에 있나요? 동료의 초대로 합류하세요.",
-    "soon": "준비 중"
+    "soon": "준비 중",
+    "yourCompanies": "내 회사",
+    "createAction": "기업 프로필 만들기"
+  },
+  "Manage": {
+    "editorTitle": "회사 편집",
+    "productEditorTitle": "제품 편집",
+    "choose": "선택하세요…",
+    "optional": "선택 사항",
+    "sizeOption": "직원 {size}명",
+    "save": "저장",
+    "saved": "저장됨",
+    "noAccess": "이 회사에 접근할 수 없습니다.",
+    "loadError": "데이터를 불러오지 못했습니다. 페이지를 새로고침하세요.",
+    "readOnly": "이 프로필을 볼 수 있지만 수정은 소유자와 관리자만 할 수 있습니다.",
+    "viewPage": "공개 페이지 보기",
+    "publish": "게시",
+    "unpublish": "게시 취소",
+    "contactPrivate": "공개 페이지에 표시되지 않습니다. Pogo Trade가 연락할 때 사용합니다.",
+    "status": {
+      "draft": "초안",
+      "published": "게시됨"
+    },
+    "sections": {
+      "profile": "프로필",
+      "texts": "소개",
+      "contact": "연락처",
+      "products": "제품"
+    },
+    "create": {
+      "title": "기업 프로필 만들기",
+      "subtitle": "기본 정보부터 시작하세요. 소개, 로고, 제품은 다음에 추가할 수 있습니다.",
+      "submit": "프로필 만들기"
+    },
+    "fields": {
+      "name": "회사명",
+      "country": "국가",
+      "city": "도시",
+      "sector": "업종",
+      "size": "회사 규모",
+      "foundedYear": "설립 연도",
+      "website": "웹사이트",
+      "sourceLocale": "작성 언어",
+      "sourceLocaleHint": "이 언어로 작성하시면 다른 언어로 자동 번역됩니다.",
+      "tagline": "한 줄 소개",
+      "description": "소개",
+      "email": "이메일",
+      "phone": "전화번호",
+      "address": "주소",
+      "productName": "제품명",
+      "productDescription": "제품 설명",
+      "productSector": "제품 분류"
+    },
+    "logo": {
+      "label": "로고",
+      "upload": "로고 업로드",
+      "change": "로고 변경",
+      "remove": "삭제",
+      "hint": "정사각형 이미지, 최소 512 × 512 px. JPG, PNG 또는 WebP."
+    },
+    "languages": {
+      "label": "언어",
+      "state": {
+        "original": "원문",
+        "machine": "자동 번역",
+        "edited": "직접 수정",
+        "missing": "번역 없음"
+      },
+      "note": {
+        "source": "원문입니다. 저장하면 다른 언어로 자동 번역됩니다.",
+        "machine": "{language}에서 자동 번역되었습니다. 텍스트를 수정해 바로잡을 수 있으며, 수정한 내용은 덮어쓰지 않습니다.",
+        "edited": "직접 수정한 번역입니다. 원문이 바뀌어도 그대로 유지됩니다.",
+        "missing": "아직 번역되지 않았습니다. 직접 번역을 작성하거나, {language}에서 자동 번역이 실행되면 여기에 표시됩니다."
+      },
+      "original": "원문 ({language})",
+      "useAutomatic": "자동 번역으로 되돌리기"
+    },
+    "products": {
+      "empty": "아직 제품이 없습니다. 아래에서 첫 제품을 추가하세요.",
+      "add": "제품 추가",
+      "addHint": "{language}로 작성하세요. 다른 언어로 자동 번역됩니다.",
+      "images": "이미지",
+      "addImages": "이미지 추가",
+      "imagesHint": "최대 8장. JPG, PNG 또는 WebP이며 큰 사진은 자동으로 크기가 조정됩니다.",
+      "removeImage": "이미지 삭제",
+      "texts": "이름과 설명",
+      "delete": "제품 삭제",
+      "confirmDelete": "이 제품을 삭제할까요? 되돌릴 수 없습니다."
+    }
+  },
+  "Company": {
+    "machineTranslated": "{language}에서 자동 번역됨",
+    "verified": "인증됨",
+    "employees": "직원 {size}명",
+    "founded": "{year}년 설립",
+    "about": "회사 소개",
+    "products": "{count, plural, =0 {제품} other {제품 #개}}",
+    "noProducts": "이 회사는 아직 제품을 등록하지 않았습니다.",
+    "byCompany": "<company>{name}</company> 제공"
   }
 }

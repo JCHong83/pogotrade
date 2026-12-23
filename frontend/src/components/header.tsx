@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { Suspense } from "react";
 import { Link } from "@/i18n/navigation";
 import { AuthNav } from "./auth/auth-nav";
 import { LanguageSwitcher } from "./language-switcher";
@@ -32,11 +33,14 @@ export function Header() {
           <AuthNav />
         </div>
 
-        <MobileMenu
-          openLabel={t("openMenu")}
-          closeLabel={t("closeMenu")}
-          links={links.map((l) => ({ ...l }))}
-        />
+        {/* Reads the current path, which is request-time data on dynamic routes. */}
+        <Suspense fallback={<div className="size-12 md:hidden" />}>
+          <MobileMenu
+            openLabel={t("openMenu")}
+            closeLabel={t("closeMenu")}
+            links={links.map((l) => ({ ...l }))}
+          />
+        </Suspense>
       </div>
     </header>
   );

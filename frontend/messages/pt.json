@@ -86,6 +86,104 @@
     "createText": "Apresente a sua empresa e os seus produtos para que parceiros na Coreia e na Europa o encontrem.",
     "joinTitle": "Juntar-se à sua empresa",
     "joinText": "A sua empresa já está no Pogo Trade? Junte-se com o convite de um colega.",
-    "soon": "Em breve"
+    "soon": "Em breve",
+    "yourCompanies": "As suas empresas",
+    "createAction": "Criar perfil de empresa"
+  },
+  "Manage": {
+    "editorTitle": "Editar empresa",
+    "productEditorTitle": "Editar produto",
+    "choose": "Escolha…",
+    "optional": "Opcional",
+    "sizeOption": "{size} colaboradores",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "noAccess": "Não tem acesso a esta empresa.",
+    "loadError": "Não foi possível carregar os dados. Recarregue a página.",
+    "readOnly": "Pode ver este perfil, mas só os proprietários e administradores o podem alterar.",
+    "viewPage": "Ver página pública",
+    "publish": "Publicar",
+    "unpublish": "Despublicar",
+    "contactPrivate": "Não é mostrado na sua página pública. Usado pela Pogo Trade para o contactar.",
+    "status": {
+      "draft": "Rascunho",
+      "published": "Publicado"
+    },
+    "sections": {
+      "profile": "Perfil",
+      "texts": "Descrição",
+      "contact": "Contacto",
+      "products": "Produtos"
+    },
+    "create": {
+      "title": "Crie o perfil da sua empresa",
+      "subtitle": "Comece pelo essencial. Depois pode adicionar uma descrição, um logótipo e produtos.",
+      "submit": "Criar perfil"
+    },
+    "fields": {
+      "name": "Nome da empresa",
+      "country": "País",
+      "city": "Cidade",
+      "sector": "Setor",
+      "size": "Dimensão da empresa",
+      "foundedYear": "Ano de fundação",
+      "website": "Website",
+      "sourceLocale": "O seu idioma",
+      "sourceLocaleHint": "Escreve os seus textos neste idioma; nós traduzimo-los para os outros idiomas.",
+      "tagline": "Slogan",
+      "description": "Descrição",
+      "email": "Email",
+      "phone": "Telefone",
+      "address": "Morada",
+      "productName": "Nome do produto",
+      "productDescription": "Descrição do produto",
+      "productSector": "Categoria do produto"
+    },
+    "logo": {
+      "label": "Logótipo",
+      "upload": "Carregar logótipo",
+      "change": "Alterar logótipo",
+      "remove": "Remover",
+      "hint": "Imagem quadrada, pelo menos 512 × 512 px. JPG, PNG ou WebP."
+    },
+    "languages": {
+      "label": "Idioma",
+      "state": {
+        "original": "Original",
+        "machine": "Automática",
+        "edited": "Editada por si",
+        "missing": "Sem tradução"
+      },
+      "note": {
+        "source": "Este é o seu texto original. Ao guardá-lo, os outros idiomas são traduzidos automaticamente.",
+        "machine": "Traduzido automaticamente do {language}. Edite o texto para o corrigir; a sua versão não será substituída.",
+        "edited": "Editou esta tradução. Mantém-se quando o original muda.",
+        "missing": "Ainda sem tradução. Escreva a tradução, ou ela aparecerá aqui quando a tradução automática do {language} for executada."
+      },
+      "original": "Original ({language})",
+      "useAutomatic": "Usar a tradução automática"
+    },
+    "products": {
+      "empty": "Ainda não há produtos. Adicione o primeiro abaixo.",
+      "add": "Adicionar um produto",
+      "addHint": "Escreva em {language}; os outros idiomas são traduzidos automaticamente.",
+      "images": "Imagens",
+      "addImages": "Adicionar imagens",
+      "imagesHint": "Até 8 imagens. JPG, PNG ou WebP; as fotos grandes são redimensionadas automaticamente.",
+      "removeImage": "Remover imagem",
+      "texts": "Nome e descrição",
+      "delete": "Eliminar produto",
+      "confirmDelete": "Eliminar este produto? Não é possível anular."
+    }
+  },
+  "Company": {
+    "machineTranslated": "Traduzido automaticamente do {language}",
+    "verified": "Verificada",
+    "employees": "{size} colaboradores",
+    "founded": "Fundada em {year}",
+    "about": "Sobre",
+    "products": "{count, plural, =0 {Produtos} one {1 produto} other {# produtos}}",
+    "noProducts": "Esta empresa ainda não adicionou produtos.",
+    "byCompany": "De <company>{name}</company>"
   }
 }

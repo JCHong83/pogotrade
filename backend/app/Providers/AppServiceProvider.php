@@ -2,7 +2,12 @@
 
 namespace App\Providers;
 
+use App\Media\ImageStore;
 use App\Models\User;
+use App\Translation\DeepLTranslator;
+use App\Translation\FakeTranslator;
+use App\Translation\NullTranslator;
+use App\Translation\Translator;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Support\Facades\Gate;
@@ -14,7 +19,13 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        $this->app->singleton(Translator::class, fn () => match (config('services.translation.driver')) {
+            'deepl' => new DeepLTranslator((string) config('services.deepl.key')),
+            'fake' => new FakeTranslator,
+            default => new NullTranslator,
+        });
+
+        $this->app->singleton(ImageStore::class);
     }
 
     public function boot(): void

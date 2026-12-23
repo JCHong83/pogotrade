@@ -35,6 +35,18 @@ return [
         ],
     ],
 
+    /*
+    | Machine translation of company content: "deepl" (needs DEEPL_KEY),
+    | "fake" (local dev, prefixes "[DE] ") or "null" (off).
+    */
+    'translation' => [
+        'driver' => env('TRANSLATION_DRIVER', 'null'),
+    ],
+
+    'deepl' => [
+        'key' => env('DEEPL_KEY'),
+    ],
+
     'meilisearch' => [
         'host' => env('MEILISEARCH_HOST', 'http://meilisearch:7700'),
         'key' => env('MEILISEARCH_KEY'),

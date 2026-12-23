@@ -1,0 +1,82 @@
+// Shapes returned by the Laravel API.
+
+export type TranslationStatus = "original" | "machine" | "edited";
+/** locale -> field -> status */
+export type StatusMap = Record<string, Record<string, TranslationStatus>>;
+/** field -> locale -> text */
+export type TranslationsMap<F extends string> = Record<F, Record<string, string>>;
+
+export type CompanyStatus = "draft" | "published";
+export type CompanyRole = "owner" | "admin" | "member";
+
+export type LogoUrls = { sm: string; lg: string } | null;
+export type ProductImageUrls = { thumb: string; large: string };
+
+export type Taxonomy = {
+  sectors: { key: string; label: string }[];
+  countries: string[];
+  sizes: string[];
+  locales: string[];
+};
+
+export type EditableProduct = {
+  id: number;
+  slug: string;
+  translations: TranslationsMap<"name" | "description">;
+  translation_status: StatusMap;
+  sector: string | null;
+  position: number;
+  images: ({ id: number } & ProductImageUrls)[];
+};
+
+export type EditableCompany = {
+  id: number;
+  slug: string;
+  name: string;
+  source_locale: string;
+  translations: TranslationsMap<"tagline" | "description">;
+  translation_status: StatusMap;
+  country: string;
+  sector: string;
+  size: string | null;
+  founded_year: number | null;
+  website: string | null;
+  email: string | null;
+  phone: string | null;
+  city: string | null;
+  address: string | null;
+  logo: LogoUrls;
+  status: CompanyStatus;
+  published_at: string | null;
+  verified: boolean;
+  role: CompanyRole | null;
+  products?: EditableProduct[];
+};
+
+export type PublicProduct = {
+  slug: string;
+  name: string;
+  description: string | null;
+  machine_translated: { name: boolean; description: boolean };
+  sector: { key: string; label: string } | null;
+  images: ProductImageUrls[];
+  company?: { slug: string; name: string };
+};
+
+export type PublicCompany = {
+  slug: string;
+  name: string;
+  tagline: string | null;
+  description: string | null;
+  machine_translated: { tagline: boolean; description: boolean };
+  source_locale: string;
+  country: string;
+  sector: { key: string; label: string };
+  size: string | null;
+  founded_year: number | null;
+  website: string | null;
+  city: string | null;
+  logo: LogoUrls;
+  verified: boolean;
+  products: PublicProduct[];
+};

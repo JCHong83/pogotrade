@@ -56,3 +56,16 @@ English (default), Korean, Italian, German, French, Spanish, Portuguese, Dutch, 
   language; translations in `backend/lang/`.
 - The locale list lives in `frontend/src/i18n/routing.ts` and `backend/config/app.php`
   (`supported_locales`): keep them in sync.
+
+## Company content translation
+
+Companies write their profile and products in their own language; a queued job translates the
+text into the other 8 languages. The driver is set by `TRANSLATION_DRIVER` in `backend/.env`:
+
+- `fake` (development and tests): prefixes the text, e.g. `[DE] …`, with no external calls.
+- `deepl`: real translations; also set `DEEPL_KEY` (free-plan keys end in `:fx`).
+- `null`: turns machine translation off.
+
+Translations a company corrects by hand are marked `edited` and never overwritten. Uploaded
+images are stored as WebP variants on `MEDIA_DISK` (`public` locally; run
+`make artisan c="storage:link"` once).

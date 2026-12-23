@@ -86,6 +86,104 @@
     "createText": "Presenta la tua azienda e i tuoi prodotti ai partner in Corea e in Europa.",
     "joinTitle": "Unisciti alla tua azienda",
     "joinText": "La tua azienda è già su Pogo Trade? Unisciti con l’invito di un collega.",
-    "soon": "In arrivo"
+    "soon": "In arrivo",
+    "yourCompanies": "Le tue aziende",
+    "createAction": "Crea profilo aziendale"
+  },
+  "Manage": {
+    "editorTitle": "Modifica azienda",
+    "productEditorTitle": "Modifica prodotto",
+    "choose": "Scegli…",
+    "optional": "Facoltativo",
+    "sizeOption": "{size} dipendenti",
+    "save": "Salva",
+    "saved": "Salvato",
+    "noAccess": "Non hai accesso a questa azienda.",
+    "loadError": "Impossibile caricare i dati. Ricarica la pagina.",
+    "readOnly": "Puoi vedere questo profilo, ma solo titolari e amministratori possono modificarlo.",
+    "viewPage": "Vedi pagina pubblica",
+    "publish": "Pubblica",
+    "unpublish": "Annulla pubblicazione",
+    "contactPrivate": "Non mostrato sulla pagina pubblica. Usato da Pogo Trade per contattarti.",
+    "status": {
+      "draft": "Bozza",
+      "published": "Pubblicato"
+    },
+    "sections": {
+      "profile": "Profilo",
+      "texts": "Descrizione",
+      "contact": "Contatti",
+      "products": "Prodotti"
+    },
+    "create": {
+      "title": "Crea il profilo della tua azienda",
+      "subtitle": "Inizia dalle informazioni di base. Poi potrai aggiungere descrizione, logo e prodotti.",
+      "submit": "Crea profilo"
+    },
+    "fields": {
+      "name": "Nome dell’azienda",
+      "country": "Paese",
+      "city": "Città",
+      "sector": "Settore",
+      "size": "Dimensione aziendale",
+      "foundedYear": "Anno di fondazione",
+      "website": "Sito web",
+      "sourceLocale": "La tua lingua",
+      "sourceLocaleHint": "Scrivi i testi in questa lingua; li traduciamo nelle altre lingue.",
+      "tagline": "Slogan",
+      "description": "Descrizione",
+      "email": "Email",
+      "phone": "Telefono",
+      "address": "Indirizzo",
+      "productName": "Nome del prodotto",
+      "productDescription": "Descrizione del prodotto",
+      "productSector": "Categoria del prodotto"
+    },
+    "logo": {
+      "label": "Logo",
+      "upload": "Carica logo",
+      "change": "Cambia logo",
+      "remove": "Rimuovi",
+      "hint": "Immagine quadrata, almeno 512 × 512 px. JPG, PNG o WebP."
+    },
+    "languages": {
+      "label": "Lingua",
+      "state": {
+        "original": "Originale",
+        "machine": "Automatica",
+        "edited": "Modificata da te",
+        "missing": "Non tradotta"
+      },
+      "note": {
+        "source": "Questo è il tuo testo originale. Quando lo salvi, le altre lingue vengono tradotte automaticamente.",
+        "machine": "Tradotto automaticamente (originale: {language}). Modifica il testo per correggerlo: la tua versione non verrà sovrascritta.",
+        "edited": "Hai modificato questa traduzione. Rimane invariata quando cambia l’originale.",
+        "missing": "Non ancora tradotto. Scrivi tu una traduzione, oppure comparirà qui dopo la traduzione automatica (originale: {language})."
+      },
+      "original": "Originale ({language})",
+      "useAutomatic": "Usa la traduzione automatica"
+    },
+    "products": {
+      "empty": "Ancora nessun prodotto. Aggiungi il primo qui sotto.",
+      "add": "Aggiungi un prodotto",
+      "addHint": "Scrivi in questa lingua: {language}. Le altre lingue vengono tradotte automaticamente.",
+      "images": "Immagini",
+      "addImages": "Aggiungi immagini",
+      "imagesHint": "Fino a 8 immagini. JPG, PNG o WebP; le foto grandi vengono ridimensionate automaticamente.",
+      "removeImage": "Rimuovi immagine",
+      "texts": "Nome e descrizione",
+      "delete": "Elimina prodotto",
+      "confirmDelete": "Eliminare questo prodotto? L’operazione non può essere annullata."
+    }
+  },
+  "Company": {
+    "machineTranslated": "Tradotto automaticamente (originale: {language})",
+    "verified": "Verificata",
+    "employees": "{size} dipendenti",
+    "founded": "Fondata nel {year}",
+    "about": "Chi siamo",
+    "products": "{count, plural, =0 {Prodotti} one {1 prodotto} other {# prodotti}}",
+    "noProducts": "Questa azienda non ha ancora aggiunto prodotti.",
+    "byCompany": "Di <company>{name}</company>"
   }
 }

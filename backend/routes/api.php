@@ -5,6 +5,12 @@ use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\SessionController;
+use App\Http\Controllers\Companies\CompanyController;
+use App\Http\Controllers\Companies\CompanyLogoController;
+use App\Http\Controllers\Companies\ProductController;
+use App\Http\Controllers\Companies\ProductImageController;
+use App\Http\Controllers\Companies\PublicCompanyController;
+use App\Http\Controllers\Companies\TaxonomyController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -26,5 +32,29 @@ Route::prefix('v1')->group(function () {
         Route::patch('/user', [CurrentUserController::class, 'update']);
         Route::post('/email/verification-notification', [EmailVerificationController::class, 'resend'])
             ->middleware('throttle:6,1');
+    });
+
+    // Public directory data
+    Route::get('/taxonomy', TaxonomyController::class);
+    Route::get('/companies/{slug}', [PublicCompanyController::class, 'show']);
+    Route::get('/companies/{slug}/products/{productSlug}', [PublicCompanyController::class, 'product']);
+
+    // Managing your own company (verified email required)
+    Route::middleware(['auth:sanctum', 'verified'])->prefix('manage')->group(function () {
+        Route::get('/companies', [CompanyController::class, 'index']);
+        Route::post('/companies', [CompanyController::class, 'store'])->middleware('throttle:10,1');
+        Route::get('/companies/{company}', [CompanyController::class, 'show']);
+        Route::patch('/companies/{company}', [CompanyController::class, 'update']);
+        Route::delete('/companies/{company}', [CompanyController::class, 'destroy']);
+        Route::post('/companies/{company}/translate', [CompanyController::class, 'translate'])->middleware('throttle:3,1');
+        Route::post('/companies/{company}/logo', [CompanyLogoController::class, 'store']);
+        Route::delete('/companies/{company}/logo', [CompanyLogoController::class, 'destroy']);
+
+        Route::post('/companies/{company}/products', [ProductController::class, 'store']);
+        Route::get('/products/{product}', [ProductController::class, 'show']);
+        Route::patch('/products/{product}', [ProductController::class, 'update']);
+        Route::delete('/products/{product}', [ProductController::class, 'destroy']);
+        Route::post('/products/{product}/images', [ProductImageController::class, 'store']);
+        Route::delete('/product-images/{image}', [ProductImageController::class, 'destroy']);
     });
 });
