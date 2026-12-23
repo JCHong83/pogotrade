@@ -18,6 +18,7 @@
         "league/flysystem-aws-s3-v3": "^3.0",
         "meilisearch/meilisearch-php": "^1.17",
         "predis/predis": "^3.8",
+        "sentry/sentry-laravel": "^4.32",
         "spatie/laravel-translatable": "^6.15"
     },
     "require-dev": {

@@ -29,9 +29,12 @@ check:         ## Check database, Redis, Meilisearch, queue and email
 test:          ## Backend tests + frontend checks
 	$(BACKEND) composer test
 	cd frontend && pnpm i18n:check && pnpm typecheck
+e2e:           ## Playwright end-to-end tests (needs `make up` and the frontend running)
+	cd frontend && pnpm e2e
+
 lint:          ## All linters and static analysis
 	$(BACKEND) composer lint
 	$(BACKEND) composer analyse
 	cd frontend && pnpm lint && pnpm format:check
 
-.PHONY: up down setup artisan composer shell reindex check test lint
+.PHONY: up down setup artisan composer shell reindex check test e2e lint

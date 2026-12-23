@@ -44,7 +44,7 @@ class ImportCompanies extends Command
         }
 
         $importer = new CompanyImporter($source, translate: (bool) $this->option('translate') && ! $dryRun);
-        $counts = ['created' => 0, 'updated' => 0, 'unchanged' => 0, 'skipped_claimed' => 0, 'invalid' => 0];
+        $counts = ['created' => 0, 'updated' => 0, 'unchanged' => 0, 'skipped_claimed' => 0, 'suppressed' => 0, 'invalid' => 0];
         $errorLog = $dryRun ? null : fopen("{$path}.errors.jsonl", 'w');
         $shown = 0;
 
@@ -138,7 +138,7 @@ class ImportCompanies extends Command
             'finished_at' => now(),
         ]);
 
-        $this->table(['Created', 'Updated', 'Unchanged', 'Claimed (kept)', 'Invalid'], [array_values($counts)]);
+        $this->table(['Created', 'Updated', 'Unchanged', 'Claimed (kept)', 'Removed on request', 'Invalid'], [array_values($counts)]);
         if ($dryRun) {
             $this->info('Dry run: nothing was saved.');
         } elseif ($counts['invalid'] > 0) {

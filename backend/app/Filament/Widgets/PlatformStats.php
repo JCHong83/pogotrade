@@ -4,10 +4,12 @@ namespace App\Filament\Widgets;
 
 use App\Billing\Revenue;
 use App\Enums\ClaimStatus;
+use App\Enums\RemovalStatus;
 use App\Enums\ReportStatus;
 use App\Models\Company;
 use App\Models\CompanyClaim;
 use App\Models\Conversation;
+use App\Models\RemovalRequest;
 use App\Models\Report;
 use App\Models\User;
 use Filament\Widgets\StatsOverviewWidget;
@@ -26,7 +28,8 @@ class PlatformStats extends StatsOverviewWidget
         $requests = Conversation::where('created_at', '>=', $since)->count();
         $previousRequests = Conversation::whereBetween('created_at', [$before, $since])->count();
         $current = Revenue::current();
-        $waiting = CompanyClaim::where('status', ClaimStatus::Pending)->count() + Report::where('status', ReportStatus::Open)->count();
+        $waiting = CompanyClaim::where('status', ClaimStatus::Pending)->count() + Report::where('status', ReportStatus::Open)->count()
+            + RemovalRequest::where('status', RemovalStatus::Pending)->count();
 
         return [
             Stat::make('Users', number_format(User::count()))
@@ -38,7 +41,7 @@ class PlatformStats extends StatsOverviewWidget
             Stat::make('Pro subscriptions', number_format($current->count()))
                 ->description('Est. '.Revenue::format(Revenue::monthlyRecurring()).' monthly recurring revenue'),
             Stat::make('Waiting for review', number_format($waiting))
-                ->description('Claims and reports')
+                ->description('Claims, reports and removal requests')
                 ->color($waiting ? 'warning' : null),
         ];
     }

@@ -1,0 +1,56 @@
+<?php
+
+use App\Enums\CompanyRole;
+use App\Models\Company;
+use App\Models\Conversation;
+use App\Models\User;
+
+beforeEach(function () {
+    $this->withHeader('Referer', 'http://localhost:3000');
+    $this->user = User::factory()->create(['name' => 'Alice', 'email' => 'alice@acme.example']);
+});
+
+it('exports the user\'s own data as a download', function () {
+    $company = Company::factory()->published()->ownedBy($this->user)->create(['name' => 'Acme', 'claimed_at' => now()]);
+    $other = Company::factory()->published()->create();
+    $conversation = new Conversation;
+    $conversation->forceFill(['initiator_company_id' => $company->id, 'recipient_company_id' => $other->id, 'initiator_user_id' => $this->user->id, 'purpose' => 'buying', 'subject' => 'Parts', 'status' => 'open'])->save();
+    $conversation->messages()->forceCreate(['company_id' => $company->id, 'user_id' => $this->user->id, 'body' => 'Hello from Alice']);
+
+    $response = $this->actingAs($this->user)->get('/api/v1/user/export')->assertOk();
+
+    expect($response->headers->get('Content-Disposition'))->toContain('attachment; filename="pogo-trade-data-')
+        ->and($response->json('account.email'))->toBe('alice@acme.example')
+        ->and($response->json('companies.0'))->toMatchArray(['name' => 'Acme', 'role' => 'owner'])
+        ->and($response->json('messages_written.0.body'))->toBe('Hello from Alice');
+});
+
+it('deletes the account with its own company, and releases imported listings', function () {
+    $registered = Company::factory()->published()->ownedBy($this->user)->create(['claimed_at' => now()]);
+    $imported = Company::factory()->published()->ownedBy($this->user)->create(['origin' => 'imported', 'claimed_at' => now(), 'verified_at' => now()]);
+    $shared = Company::factory()->published()->ownedBy($this->user)->create(['claimed_at' => now()]);
+    $shared->members()->attach(User::factory()->create(), ['role' => CompanyRole::Owner->value]);
+
+    $this->actingAs($this->user)->getJson('/api/v1/user/deletion')
+        ->assertJsonPath('data.blocking', [])
+        ->assertJsonPath('data.deleted.0.id', $registered->id)
+        ->assertJsonPath('data.released.0.id', $imported->id);
+
+    $this->deleteJson('/api/v1/user', ['password' => 'wrong'])->assertJsonValidationErrors('password');
+    $this->deleteJson('/api/v1/user', ['password' => 'password'])->assertNoContent();
+
+    expect(User::find($this->user->id))->toBeNull()
+        ->and(Company::find($registered->id))->toBeNull()
+        ->and($imported->fresh()->isClaimed())->toBeFalse()
+        ->and($imported->fresh()->verified_at)->toBeNull()
+        ->and($shared->fresh()->members()->count())->toBe(1);
+});
+
+it('refuses while the user is the only owner of a team', function () {
+    $company = Company::factory()->published()->ownedBy($this->user)->create(['claimed_at' => now()]);
+    $company->members()->attach(User::factory()->create(), ['role' => CompanyRole::Member->value]);
+
+    $this->actingAs($this->user)->getJson('/api/v1/user/deletion')->assertJsonPath('data.blocking.0.id', $company->id);
+    $this->deleteJson('/api/v1/user', ['password' => 'password'])->assertStatus(409);
+    expect(User::find($this->user->id))->not->toBeNull();
+});

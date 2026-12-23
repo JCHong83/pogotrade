@@ -141,7 +141,7 @@ The tech stack is:
 - [x] Onboarding: "Find your company" search before "Create company"; creating a company with the website of an unclaimed listing points to claiming it instead
 - [ ] Scraping / collection pipeline per source (separate from this app; outputs the JSON Lines format)
 - [ ] Logos for imported companies (download from the source or the website favicon / Open Graph image)
-- [ ] Removal requests: a public "remove this listing" form for companies that don't want to be listed (GDPR / PIPA)
+- [x] Removal requests: a public "remove this listing" form on unclaimed profiles (no account needed); the team reviews them in the admin dashboard, the requester is emailed in their language, and a removed listing is suppressed so later imports (same source id or website) don't bring it back (GDPR / PIPA)
 - [ ] Invite unclaimed companies to claim their profile (email outreach, with opt-out)
 
 ### Phase 4 — Directory, Search & Filtering (Week 5–6) — public and free, no account needed
@@ -178,7 +178,7 @@ The tech stack is:
   - [x] Profile completeness score with a checklist linking to the editor section to fill in (same score that ranks the directory)
   - [x] Team members management: owners and admins invite by email (14-day invitations, sent in the invitee's language); the invitee accepts on their account home with a verified account on that address. Owners change roles and remove anyone; admins invite and remove plain members; anyone can leave; a company always keeps an owner
   - [x] Current plan and usage limits (free plan only for now; limits live in `config/plans.php`, the daily contact-request limit moved there)
-- [ ] Behind a proxy or load balancer, configure trusted proxies so the API sees visitors' real IP addresses (visitor counting and rate limits depend on it)
+- [x] Behind a proxy or load balancer, configure trusted proxies so the API sees visitors' real IP addresses (visitor counting and rate limits depend on it): `TRUSTED_PROXIES` (Phase 10)
 
 ### Phase 7 — Pricing & Subscriptions (Week 9–10)
 
@@ -212,11 +212,14 @@ Plans (decided December 2026): **Free** and **Pro**, €29 a month or €290 a y
 
 ### Phase 10 — Launch Readiness (Week 12–13)
 
-- [ ] Legal: Terms of Service, Privacy Policy, GDPR (EU) and PIPA (Korea) compliance — translated professionally into all 9 languages, not by machine
-- [ ] Data export / account deletion
-- [ ] Tests: feature tests (Pest) on backend, Playwright end-to-end on key flows
-- [ ] Error monitoring (Sentry) and uptime checks
-- [ ] Deployment: Laravel on Forge / Cloud, Next.js on Vercel; backups for DB and storage
+- [~] Legal: Terms of Service, Privacy Policy, Imprint pages (`/terms`, `/privacy`, `/imprint`, linked from the footer and the signup form), written as Markdown in `frontend/content/legal/` so lawyers and translators can edit them. English drafts describe what the app actually does (data, processors, cookies, transfers, retention, rights, PIPA items) with [placeholders]; they show a "draft" banner until reviewed. Languages without a professional translation show the English text with a note
+  - [ ] Lawyer's review, placeholders filled in, drafts approved
+  - [ ] Professional translations into the other 8 languages (`<doc>.<locale>.md`)
+- [x] Data export / account deletion (Account settings, `/account`): download everything stored about you as JSON; delete the account with the password. A company is never left without an owner: a sole owner of a team hands over ownership first; companies with no one else are deleted with the account (Stripe subscription cancelled first), imported listings go back to unclaimed. Messages stay with the companies' conversations, without the name. Deleting a company now always cancels its subscription
+- [x] Tests: feature tests (Pest) on backend; Playwright end-to-end tests (`make e2e`, on a phone and a desktop) on the landing page, search, directory, company page, SEO tags and sitemaps, legal pages, and an account from signup and email verification to company creation, data download and deletion (cleans up after itself)
+- [x] Error monitoring (Sentry, off until a DSN is set; no personal data, no cookies, headers or request bodies, no session replay) and uptime checks: `/api/health` checks database, cache, search, scheduler and queue worker (heartbeats from a new scheduler process), 503 when one fails
+- [~] Deployment: guide in `docs/deployment.md` (Laravel Cloud / Forge + Vercel, environment, processes, deploy script, monitoring, backups, launch checklist)
+  - [ ] Accounts and infrastructure set up, first deploy, backups restored once
 - [ ] Import the initial directory (all target countries and sectors) before public launch
 
 ### Paid Features (later in development, to be detailed)

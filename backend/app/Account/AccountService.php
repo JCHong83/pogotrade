@@ -1,0 +1,131 @@
+<?php
+
+namespace App\Account;
+
+use App\Companies\CompanyRemover;
+use App\Enums\CompanyOrigin;
+use App\Enums\CompanyRole;
+use App\Models\Company;
+use App\Models\CompanyClaim;
+use App\Models\CompanyInvitation;
+use App\Models\Message;
+use App\Models\Report;
+use App\Models\User;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * A person's own data (GDPR Art. 15 and 20, PIPA Art. 35): a copy of it, and
+ * deleting the account. Companies outlive their members, so a company is
+ * never left without an owner: a sole owner with teammates hands over
+ * ownership first; a company with no one else in it goes with the account
+ * (imported listings go back to unclaimed instead).
+ */
+class AccountService
+{
+    public function __construct(private CompanyRemover $remover) {}
+
+    /** @return array<string, mixed> everything stored about the user, as JSON-ready data */
+    public function export(User $user): array
+    {
+        $user->load(['companies']);
+
+        return [
+            'exported_at' => now()->toIso8601String(),
+            'account' => [
+                'name' => $user->name,
+                'email' => $user->email,
+                'email_verified_at' => Carbon::make($user->email_verified_at)?->toIso8601String(),
+                'language' => $user->locale,
+                'platform_role' => $user->role->value,
+                'created_at' => $user->created_at?->toIso8601String(),
+            ],
+            'companies' => $user->companies->map(fn (Company $c) => [
+                'name' => $c->name,
+                'slug' => $c->slug,
+                'role' => $c->getRelationValue('pivot')->getAttribute('role'),
+                'joined_at' => Carbon::make($c->getRelationValue('pivot')->getAttribute('created_at'))?->toIso8601String(),
+            ])->all(),
+            'messages_written' => Message::where('user_id', $user->id)->with(['company:id,name', 'attachments:id,message_id,name'])
+                ->orderBy('id')->get()->map(fn (Message $m) => [
+                    'conversation_id' => $m->conversation_id,
+                    'as_company' => $m->company?->name,
+                    'body' => $m->body,
+                    'attachments' => $m->attachments->pluck('name')->all(),
+                    'sent_at' => $m->created_at?->toIso8601String(),
+                ])->all(),
+            'company_claims' => CompanyClaim::where('user_id', $user->id)->with('company:id,name')->get()
+                ->map(fn (CompanyClaim $c) => [
+                    'company' => $c->company?->name,
+                    'method' => $c->method->value,
+                    'status' => $c->status->value,
+                    'message' => $c->message,
+                    'requested_at' => $c->created_at?->toIso8601String(),
+                ])->all(),
+            'invitations_received' => CompanyInvitation::where('email', $user->email)->with('company:id,name')->get()
+                ->map(fn (CompanyInvitation $i) => [
+                    'company' => $i->company?->name,
+                    'role' => $i->role->value,
+                    'expires_at' => $i->expires_at->toIso8601String(),
+                ])->all(),
+            'reports_filed' => Report::where('reporter_user_id', $user->id)->with('reported:id,name')->get()
+                ->map(fn (Report $r) => [
+                    'reported_company' => $r->reported?->name,
+                    'reason' => $r->reason->value,
+                    'details' => $r->details,
+                    'status' => $r->status->value,
+                    'reported_at' => $r->created_at?->toIso8601String(),
+                ])->all(),
+        ];
+    }
+
+    /**
+     * What deleting the account would do to the user's companies.
+     *
+     * @return array{blocking: list<Company>, deleted: list<Company>, released: list<Company>}
+     */
+    public function preview(User $user): array
+    {
+        $result = ['blocking' => [], 'deleted' => [], 'released' => []];
+
+        $owned = $user->companies()->wherePivot('role', CompanyRole::Owner->value)->withCount('members')->get();
+        foreach ($owned as $company) {
+            $owners = $company->members()->wherePivot('role', CompanyRole::Owner->value)->count();
+            if ($owners > 1) {
+                continue; // another owner keeps it
+            }
+            if ($company->members_count > 1) {
+                $result['blocking'][] = $company; // hand over ownership first
+            } elseif ($company->origin === CompanyOrigin::Imported) {
+                $result['released'][] = $company;
+            } else {
+                $result['deleted'][] = $company;
+            }
+        }
+
+        return $result;
+    }
+
+    /** Deletes the account; call only when preview() has nothing blocking. */
+    public function delete(User $user): void
+    {
+        $preview = $this->preview($user);
+        abort_if($preview['blocking'] !== [], 409, __('api.account_owner_blocking'));
+
+        foreach ($preview['deleted'] as $company) {
+            $this->remover->delete($company);
+        }
+
+        DB::transaction(function () use ($user, $preview) {
+            foreach ($preview['released'] as $company) {
+                // Back to an unclaimed listing: the public data stays, the claim and its perks go.
+                $company->forceFill(['claimed_at' => null, 'verified_at' => null, 'verified_by' => null])->save();
+                $company->invitations()->delete();
+            }
+
+            CompanyInvitation::where('email', $user->email)->delete();
+            DB::table('sessions')->where('user_id', $user->id)->delete();
+            $user->delete(); // memberships and claims go with it; messages stay with their companies
+        });
+    }
+}

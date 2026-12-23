@@ -7,6 +7,7 @@ use App\Enums\CompanySize;
 use App\Enums\CompanyStatus;
 use App\Jobs\TranslateFields;
 use App\Models\Company;
+use App\Models\ImportSuppression;
 use App\Support\Domain;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -35,7 +36,7 @@ class CompanyImporter
 
     /**
      * @param  array<string, mixed>  $record
-     * @return array{result: 'created'|'updated'|'unchanged'|'skipped_claimed'|'invalid', errors?: array<string, list<string>>, company?: Company}
+     * @return array{result: 'created'|'updated'|'unchanged'|'skipped_claimed'|'suppressed'|'invalid', errors?: array<string, list<string>>, company?: Company}
      */
     public function import(array $record): array
     {
@@ -46,6 +47,11 @@ class CompanyImporter
             $errors = $validator->errors()->toArray();
 
             return ['result' => 'invalid', 'errors' => $errors];
+        }
+
+        // Taken down on request: never brought back.
+        if (ImportSuppression::matches($this->source, $record['external_id'], Domain::fromUrl($record['website'] ?? null))) {
+            return ['result' => 'suppressed'];
         }
 
         $company = $this->match($record);

@@ -27,6 +27,7 @@ export function Onboarding() {
 function OnboardingContent() {
   const t = useTranslations("Onboarding");
   const tManage = useTranslations("Manage");
+  const tAccount = useTranslations("Account");
   const { user } = useAuth();
   const [companies, setCompanies] = useState<EditableCompany[] | null>(null);
   const [invitations, setInvitations] = useState<ReceivedInvitation[]>([]);
@@ -51,6 +52,9 @@ function OnboardingContent() {
         <p className="text-zinc-600 dark:text-zinc-400">
           {companies.length ? t("yourCompanies") : t("subtitle")}
         </p>
+        <Link href="/account" className="self-start text-sm underline underline-offset-4">
+          {tAccount("link")}
+        </Link>
       </div>
 
       {invitations.length > 0 && (

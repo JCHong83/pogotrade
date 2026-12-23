@@ -93,7 +93,7 @@
     "Signup": {
       "title": "Maak je account",
       "subtitle": "Heb je al een account? <link>Inloggen</link>",
-      "terms": "Ik ga akkoord met de Servicevoorwaarden en het Privacybeleid",
+      "terms": "Ik ga akkoord met de <terms>Servicevoorwaarden</terms> en het <privacy>Privacybeleid</privacy>",
       "submit": "Account maken"
     },
     "ForgotPassword": {
@@ -250,7 +250,9 @@
     "contactUnclaimed": "Dit bedrijf staat nog niet op Pogo Trade. Neem rechtstreeks contact op via de gegevens hieronder, afkomstig van de openbare website.",
     "showContact": "E-mail en telefoon tonen",
     "showContactError": "De contactgegevens konden niet worden geladen. Probeer het opnieuw.",
-    "contactUnclaimedNone": "Dit bedrijf staat nog niet op Pogo Trade en er zijn geen openbare contactgegevens gevonden."
+    "contactUnclaimedNone": "Dit bedrijf staat nog niet op Pogo Trade en er zijn geen openbare contactgegevens gevonden.",
+    "removalNote": "Vermeld op basis van openbare bronnen en wilt u er niet in staan?",
+    "removalAction": "Verwijdering aanvragen"
   },
   "Claim": {
     "pageTitle": "Claim je bedrijf",
@@ -586,6 +588,57 @@
     "directory": "Bedrijvengids",
     "pricing": "Prijzen",
     "signup": "Aanmelden",
-    "countries": "Bedrijven per land"
+    "countries": "Bedrijven per land",
+    "terms": "Servicevoorwaarden",
+    "privacy": "Privacybeleid",
+    "imprint": "Colofon"
+  },
+  "Legal": {
+    "terms": "Servicevoorwaarden",
+    "privacy": "Privacybeleid",
+    "imprint": "Colofon",
+    "draft": "Concept: deze tekst is nog niet juridisch gecontroleerd en is nog niet van kracht.",
+    "englishOnly": "Dit document is voorlopig alleen in het Engels beschikbaar. Een vertaling is in voorbereiding."
+  },
+  "Account": {
+    "title": "Accountinstellingen",
+    "back": "Uw bedrijven",
+    "profile": "Profiel",
+    "name": "Naam",
+    "email": "E-mailadres",
+    "emailHint": "Neem contact met ons op om uw e-mailadres te wijzigen.",
+    "languageHint": "E-mails worden verzonden in de taal die u in het taalmenu kiest.",
+    "save": "Opslaan",
+    "saved": "Opgeslagen.",
+    "exportTitle": "Uw gegevens",
+    "exportText": "Download een kopie van de gegevens die over u zijn opgeslagen: uw account, uw bedrijven, uw berichten en verzoeken.",
+    "exportAction": "Mijn gegevens downloaden",
+    "deleteTitle": "Account verwijderen",
+    "deleteText": "Uw account wordt definitief verwijderd. Berichten die u hebt verstuurd blijven zonder uw naam in de gesprekken van uw bedrijf.",
+    "deleteStart": "Mijn account verwijderen",
+    "deleteBlocked": "U bent de enige eigenaar van deze bedrijven, die andere leden hebben. Maak eerst iemand anders eigenaar:",
+    "deleteCompanies": "Deze bedrijven hebben geen andere leden en worden met uw account verwijderd: {names}",
+    "releaseCompanies": "Deze vermeldingen worden weer niet-geclaimd: {names}",
+    "password": "Uw wachtwoord, ter bevestiging",
+    "deleteConfirm": "Mijn account definitief verwijderen",
+    "link": "Accountinstellingen"
+  },
+  "Removal": {
+    "title": "Vermelding verwijderen",
+    "heading": "Vermelding van {company} verwijderen",
+    "intro": "Dit profiel is samengesteld uit openbare bronnen. Als u het bedrijf vertegenwoordigt of erin wordt genoemd, kunt u ons vragen het te verwijderen. We beoordelen elk verzoek en antwoorden per e-mail.",
+    "claimedText": "Dit profiel wordt door het bedrijf zelf beheerd. Neem contact op met het bedrijf, of met ons bij een privacyvraag.",
+    "name": "Uw naam",
+    "email": "Uw e-mailadres",
+    "emailHint": "We gebruiken het alleen om op dit verzoek te antwoorden.",
+    "relationship": "Uw relatie tot het bedrijf",
+    "relationships": {
+      "owner": "Eigenaar of directeur",
+      "employee": "Medewerker",
+      "representative": "Wettelijk vertegenwoordiger",
+      "other": "Anders"
+    },
+    "reason": "Waarom moet de vermelding worden verwijderd?",
+    "submit": "Verzoek versturen"
   }
 }

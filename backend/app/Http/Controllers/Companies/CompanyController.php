@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers\Companies;
 
+use App\Companies\CompanyRemover;
 use App\Enums\CompanyRole;
 use App\Enums\CompanyStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Companies\CompanyRules;
 use App\Http\Resources\Companies\EditableCompanyResource;
-use App\Media\ImageStore;
 use App\Models\Company;
 use App\Models\User;
 use App\Support\Domain;
@@ -103,18 +103,11 @@ class CompanyController extends Controller
         return response()->noContent(202);
     }
 
-    public function destroy(Company $company, ImageStore $images): Response
+    public function destroy(Company $company, CompanyRemover $remover): Response
     {
         Gate::authorize('delete', $company);
 
-        $images->delete($company->logo_path, 'logo');
-        foreach ($company->products()->with('images')->get() as $product) {
-            foreach ($product->images as $image) {
-                $images->delete($image->path, 'product');
-            }
-        }
-
-        $company->delete();
+        $remover->delete($company);
 
         return response()->noContent();
     }

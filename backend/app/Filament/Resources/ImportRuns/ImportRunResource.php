@@ -87,6 +87,7 @@ class ImportRunResource extends Resource
                 $count('updated')->label('Updated'),
                 $count('unchanged')->label('Unchanged'),
                 $count('skipped_claimed')->label('Claimed (kept)'),
+                $count('suppressed')->label('Removed on request')->toggleable(isToggledHiddenByDefault: true),
                 $count('invalid')->label('Invalid')->color(fn ($state) => $state ? 'danger' : null),
             ])
             ->defaultSort('started_at', 'desc')

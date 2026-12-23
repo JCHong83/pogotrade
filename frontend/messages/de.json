@@ -93,7 +93,7 @@
     "Signup": {
       "title": "Konto erstellen",
       "subtitle": "Sie haben bereits ein Konto? <link>Anmelden</link>",
-      "terms": "Ich stimme den Nutzungsbedingungen und der Datenschutzerklärung zu",
+      "terms": "Ich stimme den <terms>Nutzungsbedingungen</terms> und der <privacy>Datenschutzerklärung</privacy> zu",
       "submit": "Konto erstellen"
     },
     "ForgotPassword": {
@@ -250,7 +250,9 @@
     "contactUnclaimed": "Dieses Unternehmen ist noch nicht auf Pogo Trade. Kontaktieren Sie es direkt über die Angaben unten, die von seiner öffentlichen Website stammen.",
     "showContact": "E-Mail und Telefon anzeigen",
     "showContactError": "Die Kontaktdaten konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
-    "contactUnclaimedNone": "Dieses Unternehmen ist noch nicht auf Pogo Trade, und es wurden keine öffentlichen Kontaktdaten gefunden."
+    "contactUnclaimedNone": "Dieses Unternehmen ist noch nicht auf Pogo Trade, und es wurden keine öffentlichen Kontaktdaten gefunden.",
+    "removalNote": "Aus öffentlichen Quellen eingetragen und Sie möchten nicht gelistet sein?",
+    "removalAction": "Entfernung beantragen"
   },
   "Claim": {
     "pageTitle": "Unternehmen übernehmen",
@@ -586,6 +588,57 @@
     "directory": "Unternehmensverzeichnis",
     "pricing": "Preise",
     "signup": "Registrieren",
-    "countries": "Unternehmen nach Land"
+    "countries": "Unternehmen nach Land",
+    "terms": "Nutzungsbedingungen",
+    "privacy": "Datenschutzerklärung",
+    "imprint": "Impressum"
+  },
+  "Legal": {
+    "terms": "Nutzungsbedingungen",
+    "privacy": "Datenschutzerklärung",
+    "imprint": "Impressum",
+    "draft": "Entwurf: Dieser Text wurde noch nicht rechtlich geprüft und gilt noch nicht.",
+    "englishOnly": "Dieses Dokument ist vorerst nur auf Englisch verfügbar. Eine Übersetzung ist in Vorbereitung."
+  },
+  "Account": {
+    "title": "Kontoeinstellungen",
+    "back": "Ihre Unternehmen",
+    "profile": "Profil",
+    "name": "Name",
+    "email": "E-Mail-Adresse",
+    "emailHint": "Kontaktieren Sie uns, um Ihre E-Mail-Adresse zu ändern.",
+    "languageHint": "E-Mails werden in der Sprache gesendet, die Sie im Sprachmenü wählen.",
+    "save": "Speichern",
+    "saved": "Gespeichert.",
+    "exportTitle": "Ihre Daten",
+    "exportText": "Laden Sie eine Kopie der über Sie gespeicherten Daten herunter: Konto, Unternehmen, Ihre Nachrichten und Anfragen.",
+    "exportAction": "Meine Daten herunterladen",
+    "deleteTitle": "Konto löschen",
+    "deleteText": "Ihr Konto wird endgültig gelöscht. Von Ihnen gesendete Nachrichten bleiben ohne Ihren Namen in den Unterhaltungen Ihres Unternehmens.",
+    "deleteStart": "Mein Konto löschen",
+    "deleteBlocked": "Sie sind der einzige Inhaber dieser Unternehmen, die weitere Mitglieder haben. Machen Sie zuerst jemand anderen zum Inhaber:",
+    "deleteCompanies": "Diese Unternehmen haben keine weiteren Mitglieder und werden mit Ihrem Konto gelöscht: {names}",
+    "releaseCompanies": "Diese Einträge werden wieder unbeansprucht: {names}",
+    "password": "Ihr Passwort zur Bestätigung",
+    "deleteConfirm": "Mein Konto endgültig löschen",
+    "link": "Kontoeinstellungen"
+  },
+  "Removal": {
+    "title": "Eintrag entfernen",
+    "heading": "Eintrag von {company} entfernen",
+    "intro": "Dieses Profil wurde aus öffentlichen Quellen zusammengestellt. Wenn Sie das Unternehmen vertreten oder darin genannt werden, können Sie die Entfernung beantragen. Wir prüfen jede Anfrage und antworten per E-Mail.",
+    "claimedText": "Dieses Profil wird vom Unternehmen selbst verwaltet. Wenden Sie sich an das Unternehmen oder bei Datenschutzanliegen an uns.",
+    "name": "Ihr Name",
+    "email": "Ihre E-Mail-Adresse",
+    "emailHint": "Wir nutzen sie nur, um auf diese Anfrage zu antworten.",
+    "relationship": "Ihre Beziehung zum Unternehmen",
+    "relationships": {
+      "owner": "Inhaber oder Geschäftsführer",
+      "employee": "Mitarbeiter",
+      "representative": "Rechtlicher Vertreter",
+      "other": "Sonstiges"
+    },
+    "reason": "Warum soll der Eintrag entfernt werden?",
+    "submit": "Anfrage senden"
   }
 }

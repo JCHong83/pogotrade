@@ -93,7 +93,7 @@
     "Signup": {
       "title": "Crea tu cuenta",
       "subtitle": "¿Ya tienes una cuenta? <link>Inicia sesión</link>",
-      "terms": "Acepto los Términos del servicio y la Política de privacidad",
+      "terms": "Acepto los <terms>Términos del servicio</terms> y la <privacy>Política de privacidad</privacy>",
       "submit": "Crear cuenta"
     },
     "ForgotPassword": {
@@ -250,7 +250,9 @@
     "contactUnclaimed": "Esta empresa aún no está en Pogo Trade. Contacta directamente con ella con los datos de abajo, obtenidos de su web pública.",
     "showContact": "Mostrar correo y teléfono",
     "showContactError": "No se pudieron cargar los datos de contacto. Inténtalo de nuevo.",
-    "contactUnclaimedNone": "Esta empresa aún no está en Pogo Trade y no se han encontrado datos de contacto públicos."
+    "contactUnclaimedNone": "Esta empresa aún no está en Pogo Trade y no se han encontrado datos de contacto públicos.",
+    "removalNote": "¿Ficha creada a partir de fuentes públicas y no quieres aparecer?",
+    "removalAction": "Solicitar la eliminación"
   },
   "Claim": {
     "pageTitle": "Reclama tu empresa",
@@ -586,6 +588,57 @@
     "directory": "Directorio de empresas",
     "pricing": "Precios",
     "signup": "Registrarse",
-    "countries": "Empresas por país"
+    "countries": "Empresas por país",
+    "terms": "Términos del servicio",
+    "privacy": "Política de privacidad",
+    "imprint": "Aviso legal"
+  },
+  "Legal": {
+    "terms": "Términos del servicio",
+    "privacy": "Política de privacidad",
+    "imprint": "Aviso legal",
+    "draft": "Borrador: este texto aún no ha sido revisado jurídicamente y no está en vigor.",
+    "englishOnly": "Por ahora este documento solo está disponible en inglés. Estamos preparando la traducción."
+  },
+  "Account": {
+    "title": "Ajustes de la cuenta",
+    "back": "Tus empresas",
+    "profile": "Perfil",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "emailHint": "Contacta con nosotros para cambiar tu correo electrónico.",
+    "languageHint": "Los correos se envían en el idioma que elijas en el menú de idiomas.",
+    "save": "Guardar",
+    "saved": "Guardado.",
+    "exportTitle": "Tus datos",
+    "exportText": "Descarga una copia de los datos que guardamos sobre ti: tu cuenta, tus empresas, los mensajes que escribiste y tus solicitudes.",
+    "exportAction": "Descargar mis datos",
+    "deleteTitle": "Eliminar la cuenta",
+    "deleteText": "Tu cuenta se elimina definitivamente. Los mensajes que enviaste se quedan en las conversaciones de tu empresa, sin tu nombre.",
+    "deleteStart": "Eliminar mi cuenta",
+    "deleteBlocked": "Eres el único propietario de estas empresas, que tienen otros miembros. Nombra primero a otro propietario:",
+    "deleteCompanies": "Estas empresas no tienen otros miembros y se eliminarán con tu cuenta: {names}",
+    "releaseCompanies": "Estas fichas vuelven a quedar sin reclamar: {names}",
+    "password": "Tu contraseña, para confirmar",
+    "deleteConfirm": "Eliminar mi cuenta definitivamente",
+    "link": "Ajustes de la cuenta"
+  },
+  "Removal": {
+    "title": "Eliminar una ficha",
+    "heading": "Eliminar la ficha de {company}",
+    "intro": "Este perfil se ha elaborado a partir de fuentes públicas. Si representas a la empresa o apareces en él, puedes pedirnos que lo eliminemos. Revisamos cada solicitud y respondemos por correo.",
+    "claimedText": "Este perfil lo gestiona la propia empresa. Contacta con la empresa, o con nosotros si tienes una consulta de privacidad.",
+    "name": "Tu nombre",
+    "email": "Tu correo electrónico",
+    "emailHint": "Solo lo usaremos para responder a esta solicitud.",
+    "relationship": "Tu relación con la empresa",
+    "relationships": {
+      "owner": "Propietario o director",
+      "employee": "Empleado",
+      "representative": "Representante legal",
+      "other": "Otra"
+    },
+    "reason": "¿Por qué debería eliminarse la ficha?",
+    "submit": "Enviar solicitud"
   }
 }

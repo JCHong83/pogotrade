@@ -90,7 +90,22 @@ export function SignupForm() {
           autoComplete="new-password"
           required
         />
-        <Checkbox label={t("Signup.terms")} name="terms" error={fieldError("terms")} />
+        <Checkbox
+          label={t.rich("Signup.terms", {
+            terms: (chunks) => (
+              <Link href="/terms" target="_blank" className="underline underline-offset-4">
+                {chunks}
+              </Link>
+            ),
+            privacy: (chunks) => (
+              <Link href="/privacy" target="_blank" className="underline underline-offset-4">
+                {chunks}
+              </Link>
+            ),
+          })}
+          name="terms"
+          error={fieldError("terms")}
+        />
         <Button type="submit" loading={pending} className="sm:w-full">
           {t("Signup.submit")}
         </Button>

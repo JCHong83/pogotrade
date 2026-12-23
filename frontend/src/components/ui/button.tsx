@@ -1,11 +1,12 @@
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant = "primary" | "secondary" | "ghost" | "danger";
 
 const variants: Record<Variant, string> = {
   primary: "bg-foreground text-background hover:opacity-85",
   secondary: "border border-black/15 hover:bg-black/5 dark:border-white/20 dark:hover:bg-white/10",
   ghost: "hover:bg-black/5 dark:hover:bg-white/10",
+  danger: "bg-red-600 text-white hover:bg-red-700",
 };
 
 /** Shared button styles, so links can look like buttons too. */

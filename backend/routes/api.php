@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Account\AccountController;
 use App\Http\Controllers\Auth\CurrentUserController;
 use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\PasswordResetController;
@@ -14,9 +15,11 @@ use App\Http\Controllers\Companies\DirectoryController;
 use App\Http\Controllers\Companies\ProductController;
 use App\Http\Controllers\Companies\ProductImageController;
 use App\Http\Controllers\Companies\PublicCompanyController;
+use App\Http\Controllers\Companies\RemovalRequestController;
 use App\Http\Controllers\Companies\StatsController;
 use App\Http\Controllers\Companies\TaxonomyController;
 use App\Http\Controllers\Dashboard\DashboardController;
+use App\Http\Controllers\HealthController;
 use App\Http\Controllers\Messaging\ContactController;
 use App\Http\Controllers\Messaging\ConversationController;
 use App\Http\Controllers\Site\HomeController;
@@ -24,6 +27,9 @@ use App\Http\Controllers\Site\SitemapController;
 use App\Http\Controllers\Team\InvitationController;
 use App\Http\Controllers\Team\TeamController;
 use Illuminate\Support\Facades\Route;
+
+// For uptime monitors (see HealthController).
+Route::get('/health', HealthController::class);
 
 Route::prefix('v1')->group(function () {
     // Auth (cookie-based Sanctum SPA sessions)
@@ -42,6 +48,9 @@ Route::prefix('v1')->group(function () {
         Route::post('/logout', [SessionController::class, 'destroy']);
         Route::get('/user', [CurrentUserController::class, 'show']);
         Route::patch('/user', [CurrentUserController::class, 'update']);
+        Route::get('/user/export', [AccountController::class, 'export'])->middleware('throttle:5,1');
+        Route::get('/user/deletion', [AccountController::class, 'deletion']);
+        Route::delete('/user', [AccountController::class, 'destroy'])->middleware('throttle:5,1');
         Route::post('/email/verification-notification', [EmailVerificationController::class, 'resend'])
             ->middleware('throttle:6,1');
     });
@@ -56,6 +65,7 @@ Route::prefix('v1')->group(function () {
     Route::get('/companies/{slug}', [PublicCompanyController::class, 'show']);
     Route::get('/companies/{slug}/products/{productSlug}', [PublicCompanyController::class, 'product']);
     Route::get('/companies/{slug}/contact-details', [ContactController::class, 'details'])->middleware('throttle:20,1');
+    Route::post('/companies/{slug}/removal-request', [RemovalRequestController::class, 'store'])->middleware('throttle:5,60');
 
     // Sent by the browser once a public page has loaded, for company dashboards
     Route::post('/stats/views', [StatsController::class, 'view'])->middleware('throttle:60,1');

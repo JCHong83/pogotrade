@@ -53,6 +53,8 @@ export async function sitemap(name: string): Promise<string | null> {
     return urlset(locale, [
       { path: "", updatedAt: index.updated_at },
       { path: "/pricing" },
+      { path: "/terms" },
+      { path: "/privacy" },
       { path: "/companies", updatedAt: index.updated_at },
       ...index.views.map((view) => ({
         path: directoryHref({

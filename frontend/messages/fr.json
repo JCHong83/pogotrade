@@ -93,7 +93,7 @@
     "Signup": {
       "title": "Créer votre compte",
       "subtitle": "Vous avez déjà un compte ? <link>Se connecter</link>",
-      "terms": "J’accepte les Conditions d’utilisation et la Politique de confidentialité",
+      "terms": "J’accepte les <terms>Conditions d’utilisation</terms> et la <privacy>Politique de confidentialité</privacy>",
       "submit": "Créer un compte"
     },
     "ForgotPassword": {
@@ -250,7 +250,9 @@
     "contactUnclaimed": "Cette entreprise n’est pas encore sur Pogo Trade. Contactez-la directement grâce aux coordonnées ci-dessous, issues de son site web public.",
     "showContact": "Afficher l’e-mail et le téléphone",
     "showContactError": "Impossible de charger les coordonnées. Veuillez réessayer.",
-    "contactUnclaimedNone": "Cette entreprise n’est pas encore sur Pogo Trade et aucune coordonnée publique n’a été trouvée."
+    "contactUnclaimedNone": "Cette entreprise n’est pas encore sur Pogo Trade et aucune coordonnée publique n’a été trouvée.",
+    "removalNote": "Fiche issue de sources publiques et vous ne souhaitez pas y figurer ?",
+    "removalAction": "Demander la suppression"
   },
   "Claim": {
     "pageTitle": "Revendiquer votre entreprise",
@@ -586,6 +588,57 @@
     "directory": "Annuaire des entreprises",
     "pricing": "Tarifs",
     "signup": "S'inscrire",
-    "countries": "Entreprises par pays"
+    "countries": "Entreprises par pays",
+    "terms": "Conditions d’utilisation",
+    "privacy": "Politique de confidentialité",
+    "imprint": "Mentions légales"
+  },
+  "Legal": {
+    "terms": "Conditions d’utilisation",
+    "privacy": "Politique de confidentialité",
+    "imprint": "Mentions légales",
+    "draft": "Brouillon : ce texte n’a pas encore été vérifié juridiquement et n’est pas en vigueur.",
+    "englishOnly": "Ce document n’est disponible qu’en anglais pour le moment. Une traduction est en préparation."
+  },
+  "Account": {
+    "title": "Paramètres du compte",
+    "back": "Vos entreprises",
+    "profile": "Profil",
+    "name": "Nom",
+    "email": "Adresse e-mail",
+    "emailHint": "Contactez-nous pour changer votre adresse e-mail.",
+    "languageHint": "Les e-mails sont envoyés dans la langue choisie dans le menu des langues.",
+    "save": "Enregistrer",
+    "saved": "Enregistré.",
+    "exportTitle": "Vos données",
+    "exportText": "Téléchargez une copie des données vous concernant : compte, entreprises, messages que vous avez écrits et demandes.",
+    "exportAction": "Télécharger mes données",
+    "deleteTitle": "Supprimer le compte",
+    "deleteText": "Votre compte est supprimé définitivement. Les messages que vous avez envoyés restent dans les conversations de votre entreprise, sans votre nom.",
+    "deleteStart": "Supprimer mon compte",
+    "deleteBlocked": "Vous êtes le seul propriétaire de ces entreprises, qui comptent d'autres membres. Désignez d'abord un autre propriétaire :",
+    "deleteCompanies": "Ces entreprises n'ont pas d'autres membres et seront supprimées avec votre compte : {names}",
+    "releaseCompanies": "Ces fiches redeviennent non revendiquées : {names}",
+    "password": "Votre mot de passe, pour confirmer",
+    "deleteConfirm": "Supprimer définitivement mon compte",
+    "link": "Paramètres du compte"
+  },
+  "Removal": {
+    "title": "Supprimer une fiche",
+    "heading": "Supprimer la fiche de {company}",
+    "intro": "Ce profil a été établi à partir de sources publiques. Si vous représentez l'entreprise ou y êtes nommé, vous pouvez nous demander de le supprimer. Nous examinons chaque demande et répondons par e-mail.",
+    "claimedText": "Ce profil est géré par l'entreprise elle-même. Contactez l'entreprise, ou nous-mêmes pour une question de confidentialité.",
+    "name": "Votre nom",
+    "email": "Votre adresse e-mail",
+    "emailHint": "Nous l'utiliserons uniquement pour répondre à cette demande.",
+    "relationship": "Votre lien avec l'entreprise",
+    "relationships": {
+      "owner": "Propriétaire ou dirigeant",
+      "employee": "Salarié",
+      "representative": "Représentant légal",
+      "other": "Autre"
+    },
+    "reason": "Pourquoi la fiche devrait-elle être supprimée ?",
+    "submit": "Envoyer la demande"
   }
 }

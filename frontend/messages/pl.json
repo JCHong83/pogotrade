@@ -93,7 +93,7 @@
     "Signup": {
       "title": "Załóż konto",
       "subtitle": "Masz już konto? <link>Zaloguj się</link>",
-      "terms": "Akceptuję Regulamin i Politykę prywatności",
+      "terms": "Akceptuję <terms>Regulamin</terms> i <privacy>Politykę prywatności</privacy>",
       "submit": "Załóż konto"
     },
     "ForgotPassword": {
@@ -250,7 +250,9 @@
     "contactUnclaimed": "Tej firmy nie ma jeszcze w Pogo Trade. Skontaktuj się z nią bezpośrednio, korzystając z poniższych danych z jej publicznej strony internetowej.",
     "showContact": "Pokaż e-mail i telefon",
     "showContactError": "Nie udało się wczytać danych kontaktowych. Spróbuj ponownie.",
-    "contactUnclaimedNone": "Tej firmy nie ma jeszcze w Pogo Trade i nie znaleziono jej publicznych danych kontaktowych."
+    "contactUnclaimedNone": "Tej firmy nie ma jeszcze w Pogo Trade i nie znaleziono jej publicznych danych kontaktowych.",
+    "removalNote": "Wpis ze źródeł publicznych, a nie chcesz tu być?",
+    "removalAction": "Poproś o usunięcie"
   },
   "Claim": {
     "pageTitle": "Przejmij profil firmy",
@@ -586,6 +588,57 @@
     "directory": "Katalog firm",
     "pricing": "Cennik",
     "signup": "Zarejestruj się",
-    "countries": "Firmy według kraju"
+    "countries": "Firmy według kraju",
+    "terms": "Regulamin",
+    "privacy": "Polityka prywatności",
+    "imprint": "Nota prawna"
+  },
+  "Legal": {
+    "terms": "Regulamin",
+    "privacy": "Polityka prywatności",
+    "imprint": "Nota prawna",
+    "draft": "Wersja robocza: ten tekst nie został jeszcze sprawdzony prawnie i nie obowiązuje.",
+    "englishOnly": "Na razie ten dokument jest dostępny tylko po angielsku. Tłumaczenie jest w przygotowaniu."
+  },
+  "Account": {
+    "title": "Ustawienia konta",
+    "back": "Twoje firmy",
+    "profile": "Profil",
+    "name": "Imię i nazwisko",
+    "email": "Adres e-mail",
+    "emailHint": "Aby zmienić adres e-mail, skontaktuj się z nami.",
+    "languageHint": "E-maile są wysyłane w języku wybranym w menu języków.",
+    "save": "Zapisz",
+    "saved": "Zapisano.",
+    "exportTitle": "Twoje dane",
+    "exportText": "Pobierz kopię przechowywanych o Tobie danych: konto, firmy, napisane wiadomości i prośby.",
+    "exportAction": "Pobierz moje dane",
+    "deleteTitle": "Usuń konto",
+    "deleteText": "Twoje konto zostanie trwale usunięte. Wysłane przez Ciebie wiadomości pozostaną w rozmowach Twojej firmy, bez Twojego imienia.",
+    "deleteStart": "Usuń moje konto",
+    "deleteBlocked": "Jesteś jedynym właścicielem tych firm, które mają innych członków. Najpierw ustanów innego właściciela:",
+    "deleteCompanies": "Te firmy nie mają innych członków i zostaną usunięte wraz z kontem: {names}",
+    "releaseCompanies": "Te wpisy wrócą do stanu nieprzejętego: {names}",
+    "password": "Twoje hasło, aby potwierdzić",
+    "deleteConfirm": "Trwale usuń moje konto",
+    "link": "Ustawienia konta"
+  },
+  "Removal": {
+    "title": "Usuń wpis",
+    "heading": "Usuń wpis firmy {company}",
+    "intro": "Ten profil powstał na podstawie źródeł publicznych. Jeśli reprezentujesz firmę lub jesteś w nim wymieniony, możesz poprosić nas o jego usunięcie. Rozpatrujemy każdą prośbę i odpowiadamy e-mailem.",
+    "claimedText": "Tym profilem zarządza sama firma. Skontaktuj się z firmą lub z nami w sprawach prywatności.",
+    "name": "Imię i nazwisko",
+    "email": "Twój adres e-mail",
+    "emailHint": "Użyjemy go tylko do odpowiedzi na tę prośbę.",
+    "relationship": "Twój związek z firmą",
+    "relationships": {
+      "owner": "Właściciel lub członek zarządu",
+      "employee": "Pracownik",
+      "representative": "Przedstawiciel prawny",
+      "other": "Inny"
+    },
+    "reason": "Dlaczego wpis powinien zostać usunięty?",
+    "submit": "Wyślij prośbę"
   }
 }

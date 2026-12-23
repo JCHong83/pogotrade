@@ -45,9 +45,18 @@ export function Footer() {
           </ul>
         </nav>
       </div>
-      <p className="mx-auto w-full max-w-6xl px-4 pb-8 text-xs text-zinc-500 sm:px-6">
-        © Pogo Trade
-      </p>
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap gap-x-5 gap-y-2 px-4 pb-8 text-xs text-zinc-500 sm:px-6">
+        <span>© Pogo Trade</span>
+        <Link href="/terms" className="hover:underline">
+          {t("terms")}
+        </Link>
+        <Link href="/privacy" className="hover:underline">
+          {t("privacy")}
+        </Link>
+        <Link href="/imprint" className="hover:underline">
+          {t("imprint")}
+        </Link>
+      </div>
     </footer>
   );
 }

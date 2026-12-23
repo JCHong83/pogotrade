@@ -32,6 +32,19 @@ services:
     depends_on:
       - backend
 
+  # Scheduled tasks (routes/console.php): heartbeats for /health, cleanup.
+  scheduler:
+    build:
+      context: ./backend/docker
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    command: php artisan schedule:work
+    volumes:
+      - ./backend:/var/www/backend
+    depends_on:
+      - backend
+
   # WebSocket server for live messages (browsers connect on port 8080).
   reverb:
     build:

@@ -62,6 +62,19 @@ URLs, `hreflang` links, sitemaps (`/sitemap.xml`) and sharing images are built f
 Analytics use Plausible and stay off until `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` is set (no cookies, so
 no consent banner).
 
+## Privacy and legal
+
+Account settings (`/account`) let people download their data and delete their account.
+Unclaimed listings have a "remove this listing" form; requests are reviewed in the admin
+dashboard. Legal texts live in `frontend/content/legal/` (see its README): drafts until a
+lawyer has reviewed them.
+
+## Deployment and monitoring
+
+See [docs/deployment.md](docs/deployment.md). Uptime monitors check `/api/health` (database,
+cache, search, scheduler, queue); errors go to Sentry once `SENTRY_LARAVEL_DSN` and
+`NEXT_PUBLIC_SENTRY_DSN` are set. Locally, `make up` also starts the scheduler.
+
 ## Development accounts
 
 After `make artisan c="db:seed"` (password `password` for both):
@@ -80,6 +93,7 @@ make reindex        # apply search settings and re-index all companies
 make artisan c="migrate"
 make composer c="require vendor/package"
 make test           # Pest tests + frontend i18n/type checks
+make e2e            # Playwright end-to-end tests (stack and frontend running)
 make lint           # Pint, Larastan, ESLint, Prettier
 ```
 
