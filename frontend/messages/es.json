@@ -88,7 +88,9 @@
     "joinText": "¿Tu empresa ya está en Pogo Trade? Únete con la invitación de un compañero.",
     "soon": "Próximamente",
     "yourCompanies": "Tus empresas",
-    "createAction": "Crear perfil de empresa"
+    "createAction": "Crear perfil de empresa",
+    "findTitle": "Encuentra tu empresa",
+    "findText": "Puede que tu empresa ya figure en la plataforma. Encuéntrala y reclama el perfil en lugar de empezar desde cero."
   },
   "Manage": {
     "editorTitle": "Editar empresa",
@@ -118,7 +120,10 @@
     "create": {
       "title": "Crea el perfil de tu empresa",
       "subtitle": "Empieza por lo básico. Después podrás añadir una descripción, un logotipo y productos.",
-      "submit": "Crear perfil"
+      "submit": "Crear perfil",
+      "websiteHint": "Opcional. Nos ayuda a comprobar si tu empresa ya figura en la plataforma.",
+      "alreadyListed": "Tu empresa ya figura en Pogo Trade. Reclama el perfil existente para conservar su información y continuar desde ahí.",
+      "claimExisting": "Reclamar el perfil existente"
     },
     "fields": {
       "name": "Nombre de la empresa",
@@ -184,6 +189,31 @@
     "about": "Acerca de",
     "products": "{count, plural, =0 {Productos} one {1 producto} other {# productos}}",
     "noProducts": "Esta empresa aún no ha añadido productos.",
-    "byCompany": "De <company>{name}</company>"
+    "byCompany": "De <company>{name}</company>",
+    "claimTitle": "¿Es tu empresa?",
+    "claimText": "Este perfil se creó a partir de información pública. Reclámalo gratis para actualizar los datos y añadir tus productos.",
+    "claimAction": "Reclamar esta empresa"
+  },
+  "Claim": {
+    "pageTitle": "Reclama tu empresa",
+    "title": "Reclamar {name}",
+    "intro": "Este perfil se creó a partir de información pública. Cuando sea tuyo, podrás corregir los datos, añadir un logotipo y mostrar tus productos, gratis.",
+    "instantText": "Tu correo {email} pertenece al dominio de la empresa, así que puedes hacerte cargo del perfil ahora mismo.",
+    "instantAction": "Reclamar esta empresa",
+    "reviewText": "Cuéntanos tu cargo para confirmar que representas a esta empresa. Consejo: con un correo de trabajo en el dominio de la empresa obtienes acceso al instante.",
+    "messageLabel": "Tu cargo en la empresa",
+    "messageHint": "Por ejemplo, tu puesto y cómo podemos comprobarlo (teléfono de la empresa, registro mercantil…).",
+    "reviewAction": "Enviar solicitud",
+    "pendingTitle": "Solicitud enviada",
+    "pendingText": "La revisaremos y te escribiremos a {email}.",
+    "takenTitle": "Esta empresa ya ha sido reclamada",
+    "takenText": "Alguien de esta empresa ya gestiona el perfil. Si trabajas allí, pídele que te añada.",
+    "alreadyYours": "Ya gestionas esta empresa",
+    "toYourCompanies": "Ir a tus empresas",
+    "notFound": "Empresa no encontrada",
+    "searchLabel": "Nombre de la empresa o sitio web",
+    "searchPlaceholder": "p. ej. Hanbit Electronics o hanbit.co.kr",
+    "noResults": "No se encontró ninguna empresa sin reclamar. Puedes crear un perfil nuevo abajo.",
+    "claimShort": "Reclamar"
   }
 }

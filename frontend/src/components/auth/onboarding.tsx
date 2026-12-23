@@ -10,6 +10,7 @@ import { buttonClass } from "@/components/ui/button";
 import { RemoteImage } from "@/components/ui/remote-image";
 import { Spinner } from "@/components/ui/spinner";
 import { useAuth } from "./auth-provider";
+import { CompanySearch } from "@/components/claim/company-search";
 import { RequireAuth } from "./guards";
 
 export function Onboarding() {
@@ -70,6 +71,12 @@ function OnboardingContent() {
           ))}
         </ul>
       )}
+
+      <div className="flex flex-col gap-2 rounded-2xl border border-black/10 p-5 dark:border-white/15">
+        <h2 className="text-lg font-semibold">{t("findTitle")}</h2>
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">{t("findText")}</p>
+        <CompanySearch />
+      </div>
 
       <ul className="grid gap-4 sm:grid-cols-2">
         <li className="flex flex-col gap-3 rounded-2xl border border-black/10 p-5 dark:border-white/15">

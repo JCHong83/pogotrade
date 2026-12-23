@@ -78,5 +78,29 @@ export type PublicCompany = {
   city: string | null;
   logo: LogoUrls;
   verified: boolean;
+  /** False for profiles imported from public sources that no one has taken over yet. */
+  claimed: boolean;
   products: PublicProduct[];
+};
+
+/** An unclaimed company, as shown when searching for your own. */
+export type ClaimCandidate = {
+  slug: string;
+  name: string;
+  country: string;
+  city: string | null;
+  sector: { key: string; label: string };
+  website_domain: string | null;
+};
+
+/** Whether, and how, the current user can take over a company profile. */
+export type ClaimInfo = {
+  company: ClaimCandidate;
+  claimed: boolean;
+  /** The user already belongs to this company. */
+  member: boolean;
+  /** Their verified email is on the company's domain: no review needed. */
+  instant: boolean;
+  /** They have a request waiting for review. */
+  pending: boolean;
 };

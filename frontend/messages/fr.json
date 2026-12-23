@@ -88,7 +88,9 @@
     "joinText": "Votre entreprise est déjà sur Pogo Trade ? Rejoignez-la grâce à l’invitation d’un collègue.",
     "soon": "Bientôt disponible",
     "yourCompanies": "Vos entreprises",
-    "createAction": "Créer un profil d’entreprise"
+    "createAction": "Créer un profil d’entreprise",
+    "findTitle": "Trouver votre entreprise",
+    "findText": "Votre entreprise est peut-être déjà référencée. Trouvez-la et revendiquez le profil au lieu de partir de zéro."
   },
   "Manage": {
     "editorTitle": "Modifier l’entreprise",
@@ -118,7 +120,10 @@
     "create": {
       "title": "Créez le profil de votre entreprise",
       "subtitle": "Commencez par l’essentiel. Vous ajouterez ensuite une description, un logo et des produits.",
-      "submit": "Créer le profil"
+      "submit": "Créer le profil",
+      "websiteHint": "Facultatif. Nous aide à vérifier si votre entreprise est déjà référencée.",
+      "alreadyListed": "Votre entreprise est déjà référencée sur Pogo Trade. Revendiquez le profil existant pour conserver ses informations et continuer à partir de là.",
+      "claimExisting": "Revendiquer le profil existant"
     },
     "fields": {
       "name": "Nom de l’entreprise",
@@ -184,6 +189,31 @@
     "about": "À propos",
     "products": "{count, plural, =0 {Produits} one {1 produit} other {# produits}}",
     "noProducts": "Cette entreprise n’a pas encore ajouté de produits.",
-    "byCompany": "Par <company>{name}</company>"
+    "byCompany": "Par <company>{name}</company>",
+    "claimTitle": "C’est votre entreprise ?",
+    "claimText": "Ce profil a été créé à partir d’informations publiques. Revendiquez-le gratuitement pour mettre à jour les informations et ajouter vos produits.",
+    "claimAction": "Revendiquer cette entreprise"
+  },
+  "Claim": {
+    "pageTitle": "Revendiquer votre entreprise",
+    "title": "Revendiquer {name}",
+    "intro": "Ce profil a été créé à partir d’informations publiques. Une fois qu’il est à vous, vous pouvez corriger les informations, ajouter un logo et présenter vos produits, gratuitement.",
+    "instantText": "Votre e-mail {email} est sur le domaine de l’entreprise : vous pouvez reprendre le profil immédiatement.",
+    "instantAction": "Revendiquer cette entreprise",
+    "reviewText": "Indiquez-nous votre fonction afin que nous puissions confirmer que vous représentez cette entreprise. Astuce : avec un e-mail professionnel sur le domaine de l’entreprise, l’accès est immédiat.",
+    "messageLabel": "Votre fonction dans l’entreprise",
+    "messageHint": "Par exemple votre poste, et comment nous pouvons le vérifier (numéro de téléphone de l’entreprise, registre du commerce…).",
+    "reviewAction": "Envoyer la demande",
+    "pendingTitle": "Demande envoyée",
+    "pendingText": "Nous allons l’examiner et vous écrire à {email}.",
+    "takenTitle": "Cette entreprise a déjà été revendiquée",
+    "takenText": "Une personne de cette entreprise gère déjà le profil. Si vous y travaillez, demandez-lui de vous ajouter.",
+    "alreadyYours": "Vous gérez déjà cette entreprise",
+    "toYourCompanies": "Voir vos entreprises",
+    "notFound": "Entreprise introuvable",
+    "searchLabel": "Nom de l’entreprise ou site web",
+    "searchPlaceholder": "ex. Hanbit Electronics ou hanbit.co.kr",
+    "noResults": "Aucune entreprise à revendiquer trouvée. Vous pouvez créer un nouveau profil ci-dessous.",
+    "claimShort": "Revendiquer"
   }
 }

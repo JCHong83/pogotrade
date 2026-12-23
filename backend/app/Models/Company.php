@@ -2,10 +2,12 @@
 
 namespace App\Models;
 
+use App\Enums\CompanyOrigin;
 use App\Enums\CompanyRole;
 use App\Enums\CompanySize;
 use App\Enums\CompanyStatus;
 use App\Models\Concerns\HasMachineTranslations;
+use App\Support\Domain;
 use App\Support\Slug;
 use Database\Factories\CompanyFactory;
 use Illuminate\Database\Eloquent\Builder;
@@ -17,6 +19,7 @@ use Illuminate\Support\Str;
 
 /**
  * @property CompanyStatus $status
+ * @property CompanyOrigin $origin
  * @property ?CompanySize $size
  * @property array<string, array<string, string>>|null $translation_status
  */
@@ -33,16 +36,19 @@ class Company extends Model
 
     protected $fillable = [
         'name', 'source_locale', 'country', 'sector', 'size', 'founded_year',
-        'website', 'email', 'phone', 'city', 'address',
+        'website', 'email', 'phone', 'city', 'address', 'registration_number',
     ];
 
     /** @var array<string, mixed> */
-    protected $attributes = ['status' => 'draft'];
+    protected $attributes = ['status' => 'draft', 'origin' => 'registered'];
 
     protected function casts(): array
     {
         return [
             'status' => CompanyStatus::class,
+            'origin' => CompanyOrigin::class,
+            'imported_at' => 'datetime',
+            'claimed_at' => 'datetime',
             'size' => CompanySize::class,
             'translation_status' => 'array',
             'published_at' => 'datetime',
@@ -54,6 +60,12 @@ class Company extends Model
     {
         static::creating(function (Company $company) {
             $company->slug ??= static::uniqueSlug($company->name);
+        });
+
+        static::saving(function (Company $company) {
+            if ($company->isDirty('website')) {
+                $company->website_domain = Domain::fromUrl($company->website);
+            }
         });
     }
 
@@ -87,6 +99,30 @@ class Company extends Model
     public function products(): HasMany
     {
         return $this->hasMany(Product::class)->orderBy('position')->orderBy('id');
+    }
+
+    /** @return HasMany<CompanyClaim, $this> */
+    public function claims(): HasMany
+    {
+        return $this->hasMany(CompanyClaim::class);
+    }
+
+    public function isClaimed(): bool
+    {
+        return $this->claimed_at !== null;
+    }
+
+    /**
+     * Domains that prove someone works here when their verified email is on
+     * them: the website's, and the listed email address's.
+     *
+     * @return list<string>
+     */
+    public function ownDomains(): array
+    {
+        $domains = [$this->website_domain, Domain::fromEmail($this->email)];
+
+        return array_values(array_unique(array_filter($domains, fn ($d) => $d && ! Domain::isShared($d))));
     }
 
     public function roleOf(User $user): ?CompanyRole

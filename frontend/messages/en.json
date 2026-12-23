@@ -88,7 +88,9 @@
     "joinText": "Your company is already on Pogo Trade? Join it with an invitation from a colleague.",
     "soon": "Coming soon",
     "yourCompanies": "Your companies",
-    "createAction": "Create company profile"
+    "createAction": "Create company profile",
+    "findTitle": "Find your company",
+    "findText": "Your company may already be listed. Find it and claim the profile instead of starting from scratch."
   },
   "Manage": {
     "editorTitle": "Edit company",
@@ -118,7 +120,10 @@
     "create": {
       "title": "Create your company profile",
       "subtitle": "Start with the basics. You can add a description, logo and products next.",
-      "submit": "Create profile"
+      "submit": "Create profile",
+      "websiteHint": "Optional. Helps us check whether your company is already listed.",
+      "alreadyListed": "Your company is already listed on Pogo Trade. Claim the existing profile to keep its information and continue from there.",
+      "claimExisting": "Claim the existing profile"
     },
     "fields": {
       "name": "Company name",
@@ -184,6 +189,31 @@
     "about": "About",
     "products": "{count, plural, =0 {Products} one {1 product} other {# products}}",
     "noProducts": "This company hasn’t added products yet.",
-    "byCompany": "By <company>{name}</company>"
+    "byCompany": "By <company>{name}</company>",
+    "claimTitle": "Is this your company?",
+    "claimText": "This profile was created from public information. Claim it for free to update the details and add your products.",
+    "claimAction": "Claim this company"
+  },
+  "Claim": {
+    "pageTitle": "Claim your company",
+    "title": "Claim {name}",
+    "intro": "This profile was created from public information. Once it’s yours, you can correct the details, add a logo and list your products, for free.",
+    "instantText": "Your email {email} is on this company’s own domain, so you can take over the profile right away.",
+    "instantAction": "Claim this company",
+    "reviewText": "Tell us your role so we can confirm you represent this company. Tip: with a work email on the company’s own domain, you get access instantly.",
+    "messageLabel": "Your role at the company",
+    "messageHint": "For example your job title, and how we can check it (company phone number, registry entry…).",
+    "reviewAction": "Send request",
+    "pendingTitle": "Request sent",
+    "pendingText": "We’ll review it and email you at {email}.",
+    "takenTitle": "This company has already been claimed",
+    "takenText": "Someone from this company already manages the profile. If you work there, ask them to add you.",
+    "alreadyYours": "You already manage this company",
+    "toYourCompanies": "Go to your companies",
+    "notFound": "Company not found",
+    "searchLabel": "Company name or website",
+    "searchPlaceholder": "e.g. Hanbit Electronics or hanbit.co.kr",
+    "noResults": "No unclaimed company found. You can create a new profile below.",
+    "claimShort": "Claim"
   }
 }

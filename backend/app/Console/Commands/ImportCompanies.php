@@ -1,0 +1,100 @@
+<?php
+
+namespace App\Console\Commands;
+
+use App\Imports\CompanyImporter;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
+use SplFileObject;
+use Throwable;
+
+class ImportCompanies extends Command
+{
+    protected $signature = 'companies:import
+        {file : JSON Lines file, one company per line (see docs/imports.md)}
+        {--source= : Name of the data source, e.g. "kr-ftc" (records are matched per source on re-import)}
+        {--translate : Machine-translate descriptions into all languages (DeepL costs per character)}
+        {--dry-run : Validate and report without saving anything}';
+
+    protected $description = 'Import public company profiles from a JSON Lines file';
+
+    private const BATCH = 500;
+
+    public function handle(): int
+    {
+        $path = (string) $this->argument('file');
+        $source = (string) $this->option('source');
+        $dryRun = (bool) $this->option('dry-run');
+
+        if (! is_readable($path)) {
+            $this->error("Cannot read {$path}");
+
+            return self::FAILURE;
+        }
+        if (! preg_match('/^[a-z0-9][a-z0-9._-]{0,63}$/', $source)) {
+            $this->error('Give --source: lowercase letters, digits, ".", "_" or "-" (e.g. --source=kr-ftc).');
+
+            return self::FAILURE;
+        }
+
+        $importer = new CompanyImporter($source, translate: (bool) $this->option('translate') && ! $dryRun);
+        $counts = ['created' => 0, 'updated' => 0, 'unchanged' => 0, 'skipped_claimed' => 0, 'invalid' => 0];
+        $errorLog = $dryRun ? null : fopen("{$path}.errors.jsonl", 'w');
+        $shown = 0;
+
+        $file = new SplFileObject($path);
+        $inBatch = 0;
+        DB::beginTransaction();
+
+        try {
+            foreach ($file as $index => $line) {
+                $line = trim((string) $line);
+                if ($line === '') {
+                    continue;
+                }
+                $lineNumber = $index + 1;
+
+                $record = json_decode($line, true);
+                $outcome = is_array($record)
+                    ? $importer->import($record)
+                    : ['result' => 'invalid', 'errors' => ['line' => ['Not a JSON object.']]];
+
+                $counts[$outcome['result']]++;
+
+                if ($outcome['result'] === 'invalid') {
+                    $errors = $outcome['errors'] ?? [];
+                    if ($errorLog) {
+                        fwrite($errorLog, json_encode(['line' => $lineNumber, 'errors' => $errors], JSON_UNESCAPED_UNICODE)."\n");
+                    }
+                    if ($shown++ < 20) {
+                        $this->warn("Line {$lineNumber}: ".collect($errors)->flatten()->implode(' '));
+                    }
+                }
+
+                if (++$inBatch >= self::BATCH && ! $dryRun) {
+                    DB::commit();
+                    DB::beginTransaction();
+                    $inBatch = 0;
+                }
+            }
+
+            $dryRun ? DB::rollBack() : DB::commit();
+        } catch (Throwable $e) {
+            DB::rollBack();
+            throw $e;
+        } finally {
+            if ($errorLog) {
+                fclose($errorLog);
+            }
+        }
+
+        $this->table(['Created', 'Updated', 'Unchanged', 'Claimed (kept)', 'Invalid'], [array_values($counts)]);
+        if ($dryRun) {
+            $this->info('Dry run: nothing was saved.');
+        } elseif ($counts['invalid'] > 0) {
+            $this->warn("Invalid records are listed in {$path}.errors.jsonl");
+        }
+
+        return self::SUCCESS;
+    }
+}

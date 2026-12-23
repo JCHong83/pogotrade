@@ -11,6 +11,8 @@ use App\Jobs\TranslateFields;
 use App\Media\ImageStore;
 use App\Models\Company;
 use App\Models\User;
+use App\Support\Domain;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
@@ -30,15 +32,25 @@ class CompanyController extends Controller
         return EditableCompanyResource::collection($user->companies()->orderBy('name')->get());
     }
 
-    public function store(Request $request): EditableCompanyResource
+    public function store(Request $request): EditableCompanyResource|JsonResponse
     {
         $data = $request->validate([
             ...CompanyRules::details(creating: true),
             'source_locale' => ['required', Rule::in(config('app.supported_locales'))],
         ]);
 
+        // Already listed from public sources: take that profile over instead of duplicating it.
+        if ($existing = $this->unclaimedListing($data)) {
+            return response()->json([
+                'message' => __('api.company_already_listed'),
+                'claim_slug' => $existing->slug,
+            ], 409);
+        }
+
         $company = DB::transaction(function () use ($data, $request) {
-            $company = Company::create($data);
+            $company = new Company($data);
+            $company->claimed_at = now();
+            $company->save();
             $company->members()->attach($request->user(), ['role' => CompanyRole::Owner->value]);
 
             return $company;
@@ -110,6 +122,17 @@ class CompanyController extends Controller
         $company->delete();
 
         return response()->noContent();
+    }
+
+    /** @param  array<string, mixed>  $data */
+    private function unclaimedListing(array $data): ?Company
+    {
+        $domain = Domain::fromUrl($data['website'] ?? null);
+        if (! $domain || Domain::isShared($domain)) {
+            return null;
+        }
+
+        return Company::published()->whereNull('claimed_at')->where('website_domain', $domain)->first();
     }
 
     private function changeStatus(Company $company, CompanyStatus $status): void

@@ -88,7 +88,9 @@
     "joinText": "Staat je bedrijf al op Pogo Trade? Sluit je aan met een uitnodiging van een collega.",
     "soon": "Binnenkort",
     "yourCompanies": "Je bedrijven",
-    "createAction": "Bedrijfsprofiel maken"
+    "createAction": "Bedrijfsprofiel maken",
+    "findTitle": "Vind je bedrijf",
+    "findText": "Je bedrijf staat misschien al op het platform. Zoek het op en claim het profiel in plaats van opnieuw te beginnen."
   },
   "Manage": {
     "editorTitle": "Bedrijf bewerken",
@@ -118,7 +120,10 @@
     "create": {
       "title": "Maak je bedrijfsprofiel",
       "subtitle": "Begin met de basis. Daarna kun je een beschrijving, logo en producten toevoegen.",
-      "submit": "Profiel maken"
+      "submit": "Profiel maken",
+      "websiteHint": "Optioneel. Helpt ons te controleren of je bedrijf al op het platform staat.",
+      "alreadyListed": "Je bedrijf staat al op Pogo Trade. Claim het bestaande profiel om de informatie te behouden en daar verder te gaan.",
+      "claimExisting": "Bestaand profiel claimen"
     },
     "fields": {
       "name": "Bedrijfsnaam",
@@ -184,6 +189,31 @@
     "about": "Over ons",
     "products": "{count, plural, =0 {Producten} one {1 product} other {# producten}}",
     "noProducts": "Dit bedrijf heeft nog geen producten toegevoegd.",
-    "byCompany": "Van <company>{name}</company>"
+    "byCompany": "Van <company>{name}</company>",
+    "claimTitle": "Is dit jouw bedrijf?",
+    "claimText": "Dit profiel is gemaakt op basis van openbare informatie. Claim het gratis om de gegevens bij te werken en je producten toe te voegen.",
+    "claimAction": "Dit bedrijf claimen"
+  },
+  "Claim": {
+    "pageTitle": "Claim je bedrijf",
+    "title": "{name} claimen",
+    "intro": "Dit profiel is gemaakt op basis van openbare informatie. Zodra het van jou is, kun je de gegevens corrigeren, een logo toevoegen en je producten tonen, gratis.",
+    "instantText": "Je e-mailadres {email} hoort bij het domein van het bedrijf, dus je kunt het profiel meteen overnemen.",
+    "instantAction": "Dit bedrijf claimen",
+    "reviewText": "Vertel ons je functie, zodat we kunnen bevestigen dat je dit bedrijf vertegenwoordigt. Tip: met een zakelijk e-mailadres op het domein van het bedrijf krijg je direct toegang.",
+    "messageLabel": "Je functie binnen het bedrijf",
+    "messageHint": "Bijvoorbeeld je functietitel en hoe we die kunnen controleren (telefoonnummer van het bedrijf, KvK-inschrijving…).",
+    "reviewAction": "Aanvraag versturen",
+    "pendingTitle": "Aanvraag verstuurd",
+    "pendingText": "We beoordelen hem en mailen je op {email}.",
+    "takenTitle": "Dit bedrijf is al geclaimd",
+    "takenText": "Iemand van dit bedrijf beheert het profiel al. Werk je daar? Vraag die persoon dan om je toe te voegen.",
+    "alreadyYours": "Je beheert dit bedrijf al",
+    "toYourCompanies": "Naar je bedrijven",
+    "notFound": "Bedrijf niet gevonden",
+    "searchLabel": "Bedrijfsnaam of website",
+    "searchPlaceholder": "bijv. Hanbit Electronics of hanbit.co.kr",
+    "noResults": "Geen ongeclaimd bedrijf gevonden. Je kunt hieronder een nieuw profiel aanmaken.",
+    "claimShort": "Claimen"
   }
 }

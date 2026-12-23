@@ -142,7 +142,8 @@ trait HasMachineTranslations
         $this->setTranslationStatus($locale, $field, $status);
     }
 
-    private function forgetMachineTranslations(string $field): void
+    /** Drop machine translations of a field (e.g. its original changed and won't be re-translated now). */
+    public function forgetMachineTranslations(string $field): void
     {
         foreach (config('app.supported_locales') as $locale) {
             if ($this->translationStatus($locale, $field) === TranslationStatus::Machine) {

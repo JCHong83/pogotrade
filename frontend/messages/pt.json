@@ -88,7 +88,9 @@
     "joinText": "A sua empresa já está no Pogo Trade? Junte-se com o convite de um colega.",
     "soon": "Em breve",
     "yourCompanies": "As suas empresas",
-    "createAction": "Criar perfil de empresa"
+    "createAction": "Criar perfil de empresa",
+    "findTitle": "Encontre a sua empresa",
+    "findText": "A sua empresa pode já estar na plataforma. Encontre-a e reivindique o perfil em vez de começar do zero."
   },
   "Manage": {
     "editorTitle": "Editar empresa",
@@ -118,7 +120,10 @@
     "create": {
       "title": "Crie o perfil da sua empresa",
       "subtitle": "Comece pelo essencial. Depois pode adicionar uma descrição, um logótipo e produtos.",
-      "submit": "Criar perfil"
+      "submit": "Criar perfil",
+      "websiteHint": "Opcional. Ajuda-nos a verificar se a sua empresa já está na plataforma.",
+      "alreadyListed": "A sua empresa já está na Pogo Trade. Reivindique o perfil existente para manter a informação e continuar a partir daí.",
+      "claimExisting": "Reivindicar o perfil existente"
     },
     "fields": {
       "name": "Nome da empresa",
@@ -184,6 +189,31 @@
     "about": "Sobre",
     "products": "{count, plural, =0 {Produtos} one {1 produto} other {# produtos}}",
     "noProducts": "Esta empresa ainda não adicionou produtos.",
-    "byCompany": "De <company>{name}</company>"
+    "byCompany": "De <company>{name}</company>",
+    "claimTitle": "Esta é a sua empresa?",
+    "claimText": "Este perfil foi criado a partir de informação pública. Reivindique-o gratuitamente para atualizar os dados e adicionar os seus produtos.",
+    "claimAction": "Reivindicar esta empresa"
+  },
+  "Claim": {
+    "pageTitle": "Reivindique a sua empresa",
+    "title": "Reivindicar {name}",
+    "intro": "Este perfil foi criado a partir de informação pública. Quando for seu, pode corrigir os dados, adicionar um logótipo e mostrar os seus produtos, gratuitamente.",
+    "instantText": "O seu e-mail {email} pertence ao domínio da empresa, por isso pode assumir o perfil de imediato.",
+    "instantAction": "Reivindicar esta empresa",
+    "reviewText": "Indique-nos a sua função para confirmarmos que representa esta empresa. Dica: com um e-mail profissional no domínio da empresa, obtém acesso imediato.",
+    "messageLabel": "A sua função na empresa",
+    "messageHint": "Por exemplo, o seu cargo e como o podemos verificar (telefone da empresa, registo comercial…).",
+    "reviewAction": "Enviar pedido",
+    "pendingTitle": "Pedido enviado",
+    "pendingText": "Vamos analisá-lo e enviar-lhe um e-mail para {email}.",
+    "takenTitle": "Esta empresa já foi reivindicada",
+    "takenText": "Alguém desta empresa já gere o perfil. Se trabalha lá, peça-lhe que o adicione.",
+    "alreadyYours": "Já gere esta empresa",
+    "toYourCompanies": "Ir para as suas empresas",
+    "notFound": "Empresa não encontrada",
+    "searchLabel": "Nome da empresa ou website",
+    "searchPlaceholder": "ex. Hanbit Electronics ou hanbit.co.kr",
+    "noResults": "Não foi encontrada nenhuma empresa por reivindicar. Pode criar um novo perfil abaixo.",
+    "claimShort": "Reivindicar"
   }
 }

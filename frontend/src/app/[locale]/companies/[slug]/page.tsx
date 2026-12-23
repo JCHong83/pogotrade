@@ -146,6 +146,18 @@ async function CompanyProfile({ params }: PageProps<"/[locale]/companies/[slug]"
           </ul>
         )}
       </section>
+
+      {!company.claimed && (
+        <aside className="flex flex-col gap-3 rounded-2xl border border-black/10 bg-black/[.03] p-5 sm:flex-row sm:items-center sm:gap-6 dark:border-white/15 dark:bg-white/5">
+          <div className="flex flex-1 flex-col gap-1">
+            <h2 className="font-semibold">{t("claimTitle")}</h2>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">{t("claimText")}</p>
+          </div>
+          <Link href={`/claim/${company.slug}`} className={buttonClass("secondary", "shrink-0")}>
+            {t("claimAction")}
+          </Link>
+        </aside>
+      )}
     </article>
   );
 }

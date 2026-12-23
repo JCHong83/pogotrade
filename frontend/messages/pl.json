@@ -88,7 +88,9 @@
     "joinText": "Twoja firma jest już w Pogo Trade? Dołącz dzięki zaproszeniu od współpracownika.",
     "soon": "Wkrótce",
     "yourCompanies": "Twoje firmy",
-    "createAction": "Utwórz profil firmy"
+    "createAction": "Utwórz profil firmy",
+    "findTitle": "Znajdź swoją firmę",
+    "findText": "Twoja firma może już być w serwisie. Znajdź ją i przejmij profil, zamiast zaczynać od zera."
   },
   "Manage": {
     "editorTitle": "Edytuj firmę",
@@ -118,7 +120,10 @@
     "create": {
       "title": "Utwórz profil swojej firmy",
       "subtitle": "Zacznij od podstaw. Opis, logo i produkty dodasz później.",
-      "submit": "Utwórz profil"
+      "submit": "Utwórz profil",
+      "websiteHint": "Opcjonalnie. Pomaga nam sprawdzić, czy Twoja firma jest już w serwisie.",
+      "alreadyListed": "Twoja firma jest już w Pogo Trade. Przejmij istniejący profil, aby zachować jego dane i kontynuować od tego miejsca.",
+      "claimExisting": "Przejmij istniejący profil"
     },
     "fields": {
       "name": "Nazwa firmy",
@@ -184,6 +189,31 @@
     "about": "O firmie",
     "products": "{count, plural, =0 {Produkty} one {1 produkt} few {# produkty} many {# produktów} other {# produktu}}",
     "noProducts": "Ta firma nie dodała jeszcze produktów.",
-    "byCompany": "Od <company>{name}</company>"
+    "byCompany": "Od <company>{name}</company>",
+    "claimTitle": "To Twoja firma?",
+    "claimText": "Ten profil utworzono na podstawie publicznie dostępnych informacji. Przejmij go bezpłatnie, aby zaktualizować dane i dodać swoje produkty.",
+    "claimAction": "Przejmij profil tej firmy"
+  },
+  "Claim": {
+    "pageTitle": "Przejmij profil firmy",
+    "title": "Przejmij profil: {name}",
+    "intro": "Ten profil utworzono na podstawie publicznie dostępnych informacji. Gdy stanie się Twój, możesz poprawić dane, dodać logo i zaprezentować swoje produkty – bezpłatnie.",
+    "instantText": "Twój adres {email} należy do domeny firmy, więc możesz od razu przejąć profil.",
+    "instantAction": "Przejmij profil tej firmy",
+    "reviewText": "Podaj swoje stanowisko, abyśmy mogli potwierdzić, że reprezentujesz tę firmę. Wskazówka: ze służbowym adresem e-mail w domenie firmy dostęp otrzymasz od razu.",
+    "messageLabel": "Twoje stanowisko w firmie",
+    "messageHint": "Na przykład nazwa stanowiska i sposób jej weryfikacji (numer telefonu firmy, wpis w KRS…).",
+    "reviewAction": "Wyślij prośbę",
+    "pendingTitle": "Prośba wysłana",
+    "pendingText": "Rozpatrzymy ją i napiszemy na adres {email}.",
+    "takenTitle": "Profil tej firmy został już przejęty",
+    "takenText": "Ktoś z tej firmy zarządza już profilem. Jeśli tam pracujesz, poproś tę osobę o dodanie Cię.",
+    "alreadyYours": "Już zarządzasz tą firmą",
+    "toYourCompanies": "Przejdź do swoich firm",
+    "notFound": "Nie znaleziono firmy",
+    "searchLabel": "Nazwa firmy lub strona internetowa",
+    "searchPlaceholder": "np. Hanbit Electronics lub hanbit.co.kr",
+    "noResults": "Nie znaleziono firmy do przejęcia. Poniżej możesz utworzyć nowy profil.",
+    "claimShort": "Przejmij"
   }
 }

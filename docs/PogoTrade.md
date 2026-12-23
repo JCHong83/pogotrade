@@ -2,6 +2,13 @@
 
 Pogo Trade is a web app for companies in Korea and Europe that need to gain visibility and contact potential customer and partners. The mission is to offer visibility to all companies, small and big, ease of lead search through a clean database, lower cold outreach barries through ease of communication.
 
+### Concept (updated December 2026)
+
+- **A large directory from day one.** Publicly available company data is collected and imported, so every country and sector has a deep list of companies before any company signs up.
+- **The directory is public and free:** browsing company profiles, search and filters need no account and no subscription.
+- **Companies claim their profile.** When a company signs up, it finds the profile already built from public data, takes it over and continues from there (corrects the details, adds its products). Claiming and maintaining a profile is free.
+- **Subscriptions are for advanced features**, chosen when a company needs them: AI search, AI real-time translated chat, and others to be defined.
+
 ### Structure
 
 The platform is structured like this:
@@ -11,6 +18,8 @@ The platform is structured like this:
 - Companies list page with search and filtering functionality
 
 - Company page > Products page > Contact page
+
+- Claim page (take over an imported company profile)
 
 - Company editing page
 
@@ -59,7 +68,9 @@ The tech stack is:
 
 - **User** — name, email, password, locale, role (`member`, `company_admin`, `platform_admin`)
 - **Company** — name, slug, country (KR / EU country), industry, size, description, logo, website, verified flag, visibility status, source locale
-  - Translatable fields (name, description, product texts) stored per locale as JSON columns (`spatie/laravel-translatable`), each marked as *original*, *machine-translated* or *edited by company*
+  - Translatable fields (tagline, description, product texts) stored per locale as JSON columns (`spatie/laravel-translatable`), each marked as *original*, *machine-translated* or *edited by company*. Company names are not translated.
+  - Origin: *registered* (created by its team) or *imported* (public sources: import source + external id, source URL, import date); `claimed_at` once a team owns it; normalized website domain and registration number for matching duplicates
+- **CompanyClaim** — a user's request to take over an imported profile: instant (verified email on the company's domain) or reviewed by the team
 - **CompanyMember** — user ↔ company, role within company
 - **Product** — company, name, description, category, images, tags
 - **Category / Industry / Tag** — taxonomy used for filtering
@@ -72,6 +83,9 @@ The tech stack is:
 
 ### Phase 0 — Foundations (Week 1)
 
+- [ ] Legal check of collecting and publishing public company data in Korea (PIPA) and the EU (GDPR): business data is fine, but contact details of named people or sole traders are personal data (lawful basis, Art. 14 notice, removal requests). Respect sites' terms and robots.txt.
+- [ ] List of data sources per country (business registries, chambers of commerce, trade-fair exhibitor lists, association directories) and their licences
+- [ ] Decide which features are paid (directory, profiles and claiming stay free)
 - [ ] Finalize scope of MVP vs. later features
 - [ ] Confirm Stripe account setup (EU entity, card payments from KR and EU customers)
 - [ ] Lock launch languages: English (default/fallback), Korean, Italian, German, French, Spanish, Portuguese, Dutch, Polish
@@ -118,15 +132,29 @@ The tech stack is:
 - [x] **Company page** (public, server-rendered and cached, hreflang alternates, "automatically translated" notes; contact details stay private)
 - [x] **Products page** (list on the company page + product detail with swipeable gallery)
 
-### Phase 4 — Directory, Search & Filtering (Week 5–6)
+### Phase 3b — Company Data Import & Claiming
 
-- [ ] Index companies and products in Meilisearch via Laravel Scout
+- [x] Data model: company origin (registered / imported), import source + external id, source URL, claimed date, website domain, registration number; claim requests
+- [x] Import command `companies:import` (JSON Lines, see [imports.md](imports.md)): validates every record, matches re-imports by source id then by website domain, never changes claimed companies, dry-run mode, error report; machine translation optional (`--translate`) because of DeepL cost at scale
+- [x] Imported profiles are public at once; the public page shows "Is this your company?" with a link to claim it
+- [x] **Claim page**: instant claim with a verified email on the company's own domain (free-mail and social/hosting domains excluded), otherwise a request reviewed by the team (`claims:review` until the admin dashboard); claimant emailed in their language; other open requests declined once claimed
+- [x] Onboarding: "Find your company" search before "Create company"; creating a company with the website of an unclaimed listing points to claiming it instead
+- [ ] Scraping / collection pipeline per source (separate from this app; outputs the JSON Lines format)
+- [ ] Logos for imported companies (download from the source or the website favicon / Open Graph image)
+- [ ] Removal requests: a public "remove this listing" form for companies that don't want to be listed (GDPR / PIPA)
+- [ ] Invite unclaimed companies to claim their profile (email outreach, with opt-out)
+
+### Phase 4 — Directory, Search & Filtering (Week 5–6) — public and free, no account needed
+
+- [ ] Index companies and products in Meilisearch via Laravel Scout, sized for a large imported directory (hundreds of thousands of profiles; bulk re-indexing after imports)
+- [ ] Ranking: claimed and more complete profiles first (they have products, logos, translations)
+- [ ] Browsable, indexable directory pages per country and per sector (SEO entry points for the imported profiles)
 - [ ] **Companies list page**
   - [ ] Full-text search in all 9 languages (one index per locale, or localized fields per document)
   - [ ] Taxonomy (industries, categories) translated, so filters display in the user's language
   - [ ] Filters: country, industry, company size, product category, verified
   - [ ] Sorting, pagination, URL-synced filter state
-- [ ] Featured / promoted companies slot (tied to subscription)
+- [ ] Featured / promoted companies slot (tied to subscription, later)
 
 ### Phase 5 — Contact & Communication (Week 6–8)
 
@@ -136,7 +164,8 @@ The tech stack is:
 - [ ] Real-time messages via Laravel Reverb (WebSockets)
 - [ ] Email notifications for new requests/messages (queued)
 - [ ] Spam & abuse protection: rate limits, report button, contact limits per plan
-- [ ] Message translation: "Translate" button on each message (DeepL), original always kept visible
+- [ ] Decide how contact works with unclaimed (imported) companies: no account to receive messages; e.g. an emailed invitation to claim the profile and reply
+- [ ] Message translation: "Translate" button on each message (DeepL), original always kept visible (real-time AI translated chat is a paid feature, see below)
 
 ### Phase 6 — Company Dashboard (Week 8–9)
 
@@ -149,7 +178,7 @@ The tech stack is:
 
 ### Phase 7 — Pricing & Subscriptions (Week 9–10)
 
-- [ ] **Pricing and Subscription page** (public, plan comparison)
+- [ ] **Pricing and Subscription page** (public, plan comparison): the directory, a claimed profile and products stay free; plans unlock advanced features
 - [ ] Checkout + billing portal (Laravel Cashier for Stripe; Stripe Checkout and invoices localized to the customer's language)
 - [ ] Webhooks: activation, renewal, cancellation, failed payment
 - [ ] Feature gating middleware based on plan limits
@@ -160,6 +189,7 @@ The tech stack is:
 - [ ] **Admin dashboard** built with Filament
   - [ ] Manage users, companies, products, taxonomy
   - [ ] Company verification workflow
+  - [ ] Claim review queue (replaces `claims:review`) and import runs overview (counts, errors, sources)
   - [ ] Moderation queue for reported content / messages
   - [ ] Subscription overview and revenue metrics
   - [ ] Platform analytics (signups, active companies, contacts sent)
@@ -177,7 +207,13 @@ The tech stack is:
 - [ ] Tests: feature tests (Pest) on backend, Playwright end-to-end on key flows
 - [ ] Error monitoring (Sentry) and uptime checks
 - [ ] Deployment: Laravel on Forge / Cloud, Next.js on Vercel; backups for DB and storage
-- [ ] Seed directory with initial companies before public launch
+- [ ] Import the initial directory (all target countries and sectors) before public launch
+
+### Paid Features (after launch, to be detailed)
+
+- AI search: natural-language lead search across the directory ("cosmetics OEMs in Korea that export to the EU")
+- AI real-time translated chat between companies
+- Further advanced features to define with the first paying companies
 
 ### Post-MVP Ideas
 

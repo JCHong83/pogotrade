@@ -88,7 +88,9 @@
     "joinText": "La tua azienda è già su Pogo Trade? Unisciti con l’invito di un collega.",
     "soon": "In arrivo",
     "yourCompanies": "Le tue aziende",
-    "createAction": "Crea profilo aziendale"
+    "createAction": "Crea profilo aziendale",
+    "findTitle": "Trova la tua azienda",
+    "findText": "La tua azienda potrebbe essere già presente. Trovala e rivendica il profilo invece di partire da zero."
   },
   "Manage": {
     "editorTitle": "Modifica azienda",
@@ -118,7 +120,10 @@
     "create": {
       "title": "Crea il profilo della tua azienda",
       "subtitle": "Inizia dalle informazioni di base. Poi potrai aggiungere descrizione, logo e prodotti.",
-      "submit": "Crea profilo"
+      "submit": "Crea profilo",
+      "websiteHint": "Facoltativo. Ci aiuta a verificare se la tua azienda è già presente.",
+      "alreadyListed": "La tua azienda è già presente su Pogo Trade. Rivendica il profilo esistente per mantenerne le informazioni e continuare da lì.",
+      "claimExisting": "Rivendica il profilo esistente"
     },
     "fields": {
       "name": "Nome dell’azienda",
@@ -184,6 +189,31 @@
     "about": "Chi siamo",
     "products": "{count, plural, =0 {Prodotti} one {1 prodotto} other {# prodotti}}",
     "noProducts": "Questa azienda non ha ancora aggiunto prodotti.",
-    "byCompany": "Di <company>{name}</company>"
+    "byCompany": "Di <company>{name}</company>",
+    "claimTitle": "È la tua azienda?",
+    "claimText": "Questo profilo è stato creato da informazioni pubbliche. Rivendicalo gratuitamente per aggiornare i dati e aggiungere i tuoi prodotti.",
+    "claimAction": "Rivendica questa azienda"
+  },
+  "Claim": {
+    "pageTitle": "Rivendica la tua azienda",
+    "title": "Rivendica {name}",
+    "intro": "Questo profilo è stato creato da informazioni pubbliche. Una volta tuo, potrai correggere i dati, aggiungere un logo e pubblicare i tuoi prodotti, gratuitamente.",
+    "instantText": "La tua email {email} appartiene al dominio dell’azienda, quindi puoi prendere subito in gestione il profilo.",
+    "instantAction": "Rivendica questa azienda",
+    "reviewText": "Indicaci il tuo ruolo per confermare che rappresenti questa azienda. Suggerimento: con un’email di lavoro sul dominio dell’azienda ottieni l’accesso immediatamente.",
+    "messageLabel": "Il tuo ruolo in azienda",
+    "messageHint": "Ad esempio la tua posizione e come possiamo verificarla (numero di telefono aziendale, registro delle imprese…).",
+    "reviewAction": "Invia richiesta",
+    "pendingTitle": "Richiesta inviata",
+    "pendingText": "La esamineremo e ti scriveremo a {email}.",
+    "takenTitle": "Questa azienda è già stata rivendicata",
+    "takenText": "Qualcuno di questa azienda gestisce già il profilo. Se lavori lì, chiedigli di aggiungerti.",
+    "alreadyYours": "Gestisci già questa azienda",
+    "toYourCompanies": "Vai alle tue aziende",
+    "notFound": "Azienda non trovata",
+    "searchLabel": "Nome dell’azienda o sito web",
+    "searchPlaceholder": "es. Hanbit Electronics o hanbit.co.kr",
+    "noResults": "Nessuna azienda da rivendicare trovata. Puoi creare un nuovo profilo qui sotto.",
+    "claimShort": "Rivendica"
   }
 }

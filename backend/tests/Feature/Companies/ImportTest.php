@@ -1,0 +1,111 @@
+<?php
+
+use App\Enums\CompanyOrigin;
+use App\Imports\CompanyImporter;
+use App\Models\Company;
+use App\Models\User;
+
+function importRecord(array $overrides = []): array
+{
+    return [
+        'external_id' => 'KR-1001',
+        'name' => '(주)한빛전자',
+        'country' => 'kr',
+        'sector' => 'electronics',
+        'website' => 'www.hanbit-elec.co.kr',
+        'email' => 'info@hanbit-elec.co.kr',
+        'city' => 'Seoul',
+        'description' => '반도체 부품을 생산합니다.',
+        'source_url' => 'https://example.org/registry/1001',
+        ...$overrides,
+    ];
+}
+
+it('creates a public, unclaimed profile in the country language', function () {
+    $outcome = (new CompanyImporter('kr-registry'))->import(importRecord());
+
+    expect($outcome['result'])->toBe('created');
+    $company = Company::sole();
+    expect($company->origin)->toBe(CompanyOrigin::Imported)
+        ->and($company->isPublished())->toBeTrue()
+        ->and($company->isClaimed())->toBeFalse()
+        ->and($company->slug)->toBe('hanbitjeonja')
+        ->and($company->source_locale)->toBe('ko')
+        ->and($company->website)->toBe('https://www.hanbit-elec.co.kr')
+        ->and($company->website_domain)->toBe('hanbit-elec.co.kr')
+        ->and($company->getTranslation('description', 'ko'))->toBe('반도체 부품을 생산합니다.');
+
+    $this->getJson("/api/v1/companies/{$company->slug}")->assertOk()->assertJsonPath('data.claimed', false);
+});
+
+it('updates on re-import, matching by source and id, then by website', function () {
+    $importer = new CompanyImporter('kr-registry');
+    $importer->import(importRecord());
+
+    expect($importer->import(importRecord())['result'])->toBe('unchanged')
+        ->and($importer->import(importRecord(['city' => 'Busan']))['result'])->toBe('updated');
+
+    // Another source describing the same website updates the same profile.
+    $other = (new CompanyImporter('kr-chamber'))->import(importRecord(['external_id' => 'X9', 'phone' => '+82 2 1234']));
+    expect($other['result'])->toBe('updated')
+        ->and(Company::count())->toBe(1)
+        ->and(Company::sole()->phone)->toBe('+82 2 1234');
+});
+
+it('does not match companies by shared hosting domains', function () {
+    $importer = new CompanyImporter('kr-registry');
+    $importer->import(importRecord(['external_id' => 'A', 'website' => 'https://blog.naver.com/a']));
+    $importer->import(importRecord(['external_id' => 'B', 'name' => 'Other', 'website' => 'https://blog.naver.com/b']));
+
+    expect(Company::count())->toBe(2);
+});
+
+it('never changes a claimed company', function () {
+    $importer = new CompanyImporter('kr-registry');
+    $company = $importer->import(importRecord())['company'];
+    $company->forceFill(['claimed_at' => now()])->save();
+
+    expect($importer->import(importRecord(['city' => 'Busan']))['result'])->toBe('skipped_claimed')
+        ->and($company->refresh()->city)->toBe('Seoul');
+});
+
+it('reports invalid records', function () {
+    $outcome = (new CompanyImporter('kr-registry'))->import(importRecord(['sector' => 'nope', 'name' => '']));
+
+    expect($outcome['result'])->toBe('invalid')
+        ->and($outcome['errors'])->toHaveKeys(['sector', 'name']);
+});
+
+it('imports a JSON Lines file from the command line', function () {
+    $path = tempnam(sys_get_temp_dir(), 'import');
+    file_put_contents($path, implode("\n", [
+        json_encode(importRecord(), JSON_UNESCAPED_UNICODE),
+        json_encode(importRecord(['external_id' => 'DE-1', 'name' => 'Müller GmbH', 'country' => 'DE', 'website' => 'mueller.de', 'description' => 'Maschinenbau.']), JSON_UNESCAPED_UNICODE),
+        '{"broken"',
+        '',
+    ]));
+
+    $this->artisan('companies:import', ['file' => $path, '--source' => 'test', '--dry-run' => true])->assertSuccessful();
+    expect(Company::count())->toBe(0);
+
+    $this->artisan('companies:import', ['file' => $path, '--source' => 'test'])->assertSuccessful();
+    expect(Company::count())->toBe(2)
+        ->and(Company::where('slug', 'muller-gmbh')->value('source_locale'))->toBe('de')
+        ->and(file_get_contents("{$path}.errors.jsonl"))->toContain('"line":3');
+
+    @unlink($path);
+    @unlink("{$path}.errors.jsonl");
+});
+
+it('points to the existing listing instead of creating a duplicate', function () {
+    (new CompanyImporter('kr-registry'))->import(importRecord());
+    $user = User::factory()->create();
+
+    $this->withHeader('Referer', 'http://localhost:3000')->actingAs($user)
+        ->postJson('/api/v1/manage/companies', [
+            'name' => 'Hanbit Electronics', 'country' => 'KR', 'sector' => 'electronics',
+            'source_locale' => 'en', 'website' => 'https://hanbit-elec.co.kr',
+        ])
+        ->assertStatus(409)
+        ->assertJsonPath('claim_slug', 'hanbitjeonja');
+});

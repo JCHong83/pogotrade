@@ -7,6 +7,8 @@ export class ApiError extends Error {
     public status: number,
     message: string,
     public errors: FieldErrors = {},
+    /** The full response body, for endpoints that send more than a message. */
+    public body: Record<string, unknown> = {},
   ) {
     super(message);
   }
@@ -73,7 +75,7 @@ export async function api<T = unknown>(path: string, { method = "GET", body }: O
   const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    throw new ApiError(response.status, data.message ?? response.statusText, data.errors);
+    throw new ApiError(response.status, data.message ?? response.statusText, data.errors, data);
   }
 
   return data as T;

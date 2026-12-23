@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\SessionController;
+use App\Http\Controllers\Companies\ClaimController;
 use App\Http\Controllers\Companies\CompanyController;
 use App\Http\Controllers\Companies\CompanyLogoController;
 use App\Http\Controllers\Companies\ProductController;
@@ -38,6 +39,13 @@ Route::prefix('v1')->group(function () {
     Route::get('/taxonomy', TaxonomyController::class);
     Route::get('/companies/{slug}', [PublicCompanyController::class, 'show']);
     Route::get('/companies/{slug}/products/{productSlug}', [PublicCompanyController::class, 'product']);
+
+    // Taking over an imported company profile (verified email required)
+    Route::middleware(['auth:sanctum', 'verified'])->prefix('claims')->group(function () {
+        Route::get('/search', [ClaimController::class, 'search'])->middleware('throttle:60,1');
+        Route::get('/{slug}', [ClaimController::class, 'show']);
+        Route::post('/{slug}', [ClaimController::class, 'store'])->middleware('throttle:5,1');
+    });
 
     // Managing your own company (verified email required)
     Route::middleware(['auth:sanctum', 'verified'])->prefix('manage')->group(function () {

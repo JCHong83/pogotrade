@@ -3,6 +3,9 @@
 B2B directory and contact platform connecting companies in Korea and Europe.
 Concept and build plan: [docs/PogoTrade.md](docs/PogoTrade.md).
 
+The directory is filled from public company data and is free to browse; companies claim
+their imported profile to manage it. Importing and claiming: [docs/imports.md](docs/imports.md).
+
 ## Structure
 
 - `frontend/` — Next.js 16 (TypeScript, Tailwind, next-intl)
