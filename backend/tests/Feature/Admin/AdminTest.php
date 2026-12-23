@@ -1,0 +1,193 @@
+<?php
+
+use App\Billing\Revenue;
+use App\Enums\ClaimMethod;
+use App\Enums\ClaimStatus;
+use App\Enums\CompanyRole;
+use App\Enums\ConversationStatus;
+use App\Enums\ReportStatus;
+use App\Filament\Pages\Taxonomy;
+use App\Filament\Resources\Companies\Pages\ListCompanies;
+use App\Filament\Resources\Companies\Pages\ViewCompany;
+use App\Filament\Resources\CompanyClaims\Pages\ListCompanyClaims;
+use App\Filament\Resources\ImportRuns\Pages\ListImportRuns;
+use App\Filament\Resources\Reports\Pages\ListReports;
+use App\Filament\Resources\Subscriptions\Pages\ListSubscriptions;
+use App\Filament\Resources\Subscriptions\SubscriptionStats;
+use App\Filament\Resources\Users\Pages\ListUsers;
+use App\Filament\Resources\Users\UserResource;
+use App\Filament\Widgets\PlatformStats;
+use App\Filament\Widgets\SignupsChart;
+use App\Models\Company;
+use App\Models\CompanyClaim;
+use App\Models\Conversation;
+use App\Models\ImportRun;
+use App\Models\Report;
+use App\Models\User;
+use App\Notifications\ClaimDecided;
+use App\Notifications\CompanyModerated;
+use Illuminate\Support\Facades\Notification;
+use Livewire\Livewire;
+
+beforeEach(function () {
+    Notification::fake();
+    $this->admin = User::factory()->admin()->create();
+    $this->actingAs($this->admin);
+
+    $this->owner = User::factory()->create();
+    $this->acme = Company::factory()->published()->ownedBy($this->owner)->create(['name' => 'Acme', 'claimed_at' => now()]);
+});
+
+function conversationWith(Company $from, Company $to, ConversationStatus $status = ConversationStatus::Open): Conversation
+{
+    $conversation = new Conversation;
+    $conversation->forceFill([
+        'initiator_company_id' => $from->id,
+        'recipient_company_id' => $to->id,
+        'initiator_user_id' => $from->members()->value('users.id'),
+        'purpose' => 'buying',
+        'subject' => 'Parts',
+        'status' => $status,
+    ])->save();
+    $conversation->messages()->forceCreate(['company_id' => $from->id, 'body' => 'Buy cheap watches now']);
+
+    return $conversation;
+}
+
+it('lets only platform admins with a verified email in', function () {
+    $this->get('/admin')->assertOk();
+
+    $this->actingAs($this->owner)->get('/admin')->assertForbidden();
+    $this->actingAs(User::factory()->admin()->unverified()->create())->get('/admin')->assertForbidden();
+    auth()->logout();
+    $this->get('/admin')->assertRedirect('/admin/login');
+});
+
+it('renders every page of the dashboard', function () {
+    foreach (['/admin', '/admin/users', '/admin/companies', "/admin/companies/{$this->acme->id}", "/admin/companies/{$this->acme->id}/edit",
+        '/admin/company-claims', '/admin/reports', '/admin/import-runs', '/admin/subscriptions', '/admin/taxonomy'] as $url) {
+        $this->get($url)->assertOk();
+    }
+    Livewire::test(PlatformStats::class)->assertSee('Contact requests (30 days)');
+    Livewire::test(SignupsChart::class)->assertOk();
+    Livewire::test(Taxonomy::class)->assertSee('electronics');
+});
+
+it('lists and filters users and companies', function () {
+    $suspended = Company::factory()->published()->create(['name' => 'Shady Ltd', 'suspended_at' => now()]);
+
+    Livewire::test(ListUsers::class)->assertCanSeeTableRecords([$this->admin, $this->owner]);
+    Livewire::test(ListCompanies::class)
+        ->assertCanSeeTableRecords([$this->acme, $suspended])
+        ->filterTable('suspended_at', true)
+        ->assertCanSeeTableRecords([$suspended])
+        ->assertCanNotSeeTableRecords([$this->acme]);
+});
+
+it('protects admins and only owners from deletion', function () {
+    $member = User::factory()->create();
+    $this->acme->members()->attach($member, ['role' => CompanyRole::Member->value]);
+
+    expect(UserResource::canDelete($this->admin))->toBeFalse()
+        ->and(UserResource::canDelete($this->owner))->toBeFalse()
+        ->and(UserResource::canDelete($member))->toBeTrue();
+});
+
+it('verifies a company and emails the owners', function () {
+    Livewire::test(ViewCompany::class, ['record' => $this->acme->getRouteKey()])->callAction('verify');
+
+    expect($this->acme->fresh()->verified_at)->not->toBeNull()
+        ->and($this->acme->fresh()->verified_by)->toBe($this->admin->id);
+    Notification::assertSentTo($this->owner, CompanyModerated::class, fn ($n) => $n->kind === CompanyModerated::VERIFIED);
+});
+
+it('suspends a company: hidden, its requests withdrawn, unable to write', function () {
+    $other = Company::factory()->published()->ownedBy(User::factory()->create())->create(['claimed_at' => now()]);
+    $pending = conversationWith($this->acme, $other, ConversationStatus::Pending);
+    $open = conversationWith($other, $this->acme);
+
+    Livewire::test(ViewCompany::class, ['record' => $this->acme->getRouteKey()])
+        ->callAction('suspend', ['reason' => 'Fake listings'])
+        ->assertHasNoActionErrors();
+
+    $acme = $this->acme->fresh();
+    expect($acme->isSuspended())->toBeTrue()
+        ->and($acme->isPublished())->toBeFalse()
+        ->and(Company::published()->whereKey($acme->id)->exists())->toBeFalse()
+        ->and($acme->shouldBeSearchable())->toBeFalse()
+        ->and($pending->fresh()->status)->toBe(ConversationStatus::Declined);
+    Notification::assertSentTo($this->owner, CompanyModerated::class, fn ($n) => $n->kind === CompanyModerated::SUSPENDED && $n->reason === 'Fake listings');
+
+    $this->withHeader('Referer', 'http://localhost:3000')->actingAs($this->owner);
+    $this->getJson("/api/v1/companies/{$acme->slug}")->assertNotFound();
+    $this->postJson("/api/v1/conversations/{$open->id}/messages", ['body' => 'Hi', 'company_id' => $acme->id])->assertForbidden();
+    $this->postJson("/api/v1/companies/{$other->slug}/contact", [
+        'from_company_id' => $acme->id, 'purpose' => 'buying', 'subject' => 'Hello there', 'message' => str_repeat('Long enough message. ', 3),
+    ])->assertUnprocessable();
+    $this->patchJson("/api/v1/manage/companies/{$acme->id}", ['status' => 'published'])->assertUnprocessable();
+
+    $this->actingAs($this->admin);
+    Livewire::test(ViewCompany::class, ['record' => $acme->getRouteKey()])->callAction('reinstate');
+    expect($acme->fresh()->isPublished())->toBeTrue();
+});
+
+it('approves and rejects claims from the queue', function () {
+    $imported = Company::factory()->published()->create(['origin' => 'imported']);
+    $first = CompanyClaim::forceCreate(['company_id' => $imported->id, 'user_id' => User::factory()->create()->id, 'method' => ClaimMethod::Review, 'status' => ClaimStatus::Pending, 'message' => 'I run it']);
+    $second = CompanyClaim::forceCreate(['company_id' => $imported->id, 'user_id' => User::factory()->create()->id, 'method' => ClaimMethod::Review, 'status' => ClaimStatus::Pending, 'message' => 'Me too']);
+
+    Livewire::test(ListCompanyClaims::class)
+        ->assertCanSeeTableRecords([$first, $second])
+        ->callTableAction('approve', $first);
+
+    expect($first->fresh()->status)->toBe(ClaimStatus::Approved)
+        ->and($second->fresh()->status)->toBe(ClaimStatus::Rejected)
+        ->and($imported->fresh()->isClaimed())->toBeTrue()
+        ->and($first->fresh()->reviewed_by)->toBe($this->admin->id);
+    Notification::assertSentTo($second->user, ClaimDecided::class);
+});
+
+it('moderates reports: dismiss, or suspend the reported company', function () {
+    $reporter = Company::factory()->published()->ownedBy(User::factory()->create())->create(['claimed_at' => now()]);
+    $conversation = conversationWith($this->acme, $reporter);
+    $report = fn () => tap(new Report(['reason' => 'spam', 'details' => 'Spam']), function (Report $r) use ($conversation, $reporter) {
+        $r->forceFill(['conversation_id' => $conversation->id, 'reporter_user_id' => $reporter->members()->value('users.id'), 'reporter_company_id' => $reporter->id, 'reported_company_id' => $this->acme->id])->save();
+    });
+    $first = $report();
+    $second = $report();
+
+    Livewire::test(ListReports::class)
+        ->assertCanSeeTableRecords([$first, $second])
+        ->mountTableAction('view', $first)
+        ->assertMountedActionModalSee(['Buy cheap watches now', 'Spam']);
+
+    Livewire::test(ListReports::class)->callTableAction('dismiss', $first, ['note' => 'Fine']);
+    expect($first->fresh()->status)->toBe(ReportStatus::Dismissed)
+        ->and($first->fresh()->resolution)->toBe('Fine');
+
+    $third = $report();
+    Livewire::test(ListReports::class)->callTableAction('suspendCompany', $second, ['reason' => 'Spam']);
+    expect($this->acme->fresh()->isSuspended())->toBeTrue()
+        ->and($second->fresh()->status)->toBe(ReportStatus::Resolved)
+        ->and($third->fresh()->status)->toBe(ReportStatus::Resolved)
+        ->and($first->fresh()->status)->toBe(ReportStatus::Dismissed);
+});
+
+it('shows subscriptions with the estimated recurring revenue', function () {
+    Company::factory()->pro()->create();
+    $yearly = Company::factory()->pro()->create();
+    $yearly->subscriptions()->update(['stripe_price' => 'price_pro_year']);
+    $cancelling = Company::factory()->pro()->create();
+    $cancelling->subscriptions()->update(['ends_at' => now()->addDays(10)]);
+
+    // €29 + €290/12 = €53.17; the cancelling one doesn't recur.
+    expect(Revenue::monthlyRecurring())->toBe(5317);
+    Livewire::test(ListSubscriptions::class)->assertCountTableRecords(3);
+    Livewire::test(SubscriptionStats::class)->assertSee('€53')->assertSee('2 monthly · 1 yearly');
+});
+
+it('lists import runs', function () {
+    $run = ImportRun::create(['source' => 'kr-registry', 'file' => 'kr.jsonl', 'status' => 'completed', 'counts' => ['created' => 5, 'invalid' => 1], 'started_at' => now()]);
+
+    Livewire::test(ListImportRuns::class)->assertCanSeeTableRecords([$run])->assertSee('kr-registry');
+});

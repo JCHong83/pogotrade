@@ -166,7 +166,7 @@ The tech stack is:
 - [x] Conversations between the two companies after acceptance; one active thread per pair of companies
 - [x] Real-time inbox via Laravel Reverb (private channel per company, header badge with unread and requests); falls back to refreshing every 30 seconds
 - [x] Email notifications (queued, in each recipient's language): new request, answer, new message (one email per unread streak, not per message)
-- [x] Spam & abuse protection: rate limits, 20 new requests per company per day (per plan in `config/plans.php`), report button (reporting a request also declines it; reports wait for the Phase 8 moderation queue)
+- [x] Spam & abuse protection: rate limits, 20 new requests per company per day (per plan in `config/plans.php`), report button (reporting a request also declines it; reports go to the admin moderation queue)
 - [x] Inbox for team members other than the owner: everyone on the team reads and replies; owners and admins answer requests (Phase 6)
 - Communication support for unclaimed companies and message translation are paid features (see below)
 
@@ -194,13 +194,15 @@ Plans (decided December 2026): **Free** and **Pro**, €29 a month or €290 a y
 
 ### Phase 8 — Admin Dashboard (Week 10–11)
 
-- [ ] **Admin dashboard** built with Filament
-  - [ ] Manage users, companies, products, taxonomy
-  - [ ] Company verification workflow
-  - [ ] Claim review queue (replaces `claims:review`) and import runs overview (counts, errors, sources)
-  - [ ] Moderation queue for reported content / messages
-  - [ ] Subscription overview and revenue metrics
-  - [ ] Platform analytics (signups, active companies, contacts sent)
+- [x] **Admin dashboard** built with Filament (API at `/admin`, platform admins with a verified email only, English only)
+  - [x] Manage users (name, email, platform role, language; admins and a company's only owner can't be deleted), companies (basic details; texts stay the company's own), their products (removal) and team (read-only); taxonomy is a read-only overview with company counts and missing labels, since it lives in config and language files
+  - [x] Company verification workflow: verify or remove verification; the owners are emailed in their language
+  - [x] Suspension: a suspended company is hidden from the directory and search, can't publish, send requests or write in threads, and its waiting requests are withdrawn; owners are emailed the reason, and see it on their dashboard. Reinstating reverses it
+  - [x] Claim review queue (same decisions as `claims:review`, which stays for the terminal) and import runs overview: every `companies:import` run is recorded with its counts, the first 50 invalid records and the error file
+  - [x] Moderation queue for reports: the thread as both sides see it; dismiss, resolve with a note, or suspend the reported company (which resolves every open report against it)
+  - [x] Subscription overview and revenue metrics: paying companies by interval, past due, cancelling, and estimated MRR from the list prices (before VAT and discounts; Stripe's dashboard has the exact figures)
+  - [x] Platform analytics: users, companies (claimed / public), contact requests vs. the previous 30 days, signups and contact requests per day
+- [ ] Remove the ignored Composer advisory `PKSA-fzw3-cjhk-3239` once Filament allows openspout 5.16.1 or later
 
 ### Phase 9 — Landing Page & Marketing (Week 11–12)
 

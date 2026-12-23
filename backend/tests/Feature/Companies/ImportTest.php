@@ -1,8 +1,10 @@
 <?php
 
 use App\Enums\CompanyOrigin;
+use App\Enums\ImportRunStatus;
 use App\Imports\CompanyImporter;
 use App\Models\Company;
+use App\Models\ImportRun;
 use App\Models\User;
 
 function importRecord(array $overrides = []): array
@@ -92,6 +94,14 @@ it('imports a JSON Lines file from the command line', function () {
     expect(Company::count())->toBe(2)
         ->and(Company::where('slug', 'muller-gmbh')->value('source_locale'))->toBe('de')
         ->and(file_get_contents("{$path}.errors.jsonl"))->toContain('"line":3');
+
+    // Both runs are recorded for the admin dashboard.
+    [$dry, $real] = ImportRun::orderBy('id')->get();
+    expect($dry->dry_run)->toBeTrue()
+        ->and($real->status)->toBe(ImportRunStatus::Completed)
+        ->and($real->counts)->toMatchArray(['created' => 2, 'invalid' => 1])
+        ->and($real->errors[0]['line'])->toBe(3)
+        ->and($real->error_file)->toBe("{$path}.errors.jsonl");
 
     @unlink($path);
     @unlink("{$path}.errors.jsonl");

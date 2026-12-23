@@ -132,6 +132,9 @@ class CompanyController extends Controller
 
     private function changeStatus(Company $company, CompanyStatus $status): void
     {
+        if ($status === CompanyStatus::Published && $company->isSuspended()) {
+            throw ValidationException::withMessages(['status' => __('api.company_suspended')]);
+        }
         // A public profile needs at least a description in the company's own language.
         if ($status === CompanyStatus::Published && ! $company->getTranslation('description', $company->source_locale, false)) {
             throw ValidationException::withMessages(['status' => __('api.publish_requires_description')]);

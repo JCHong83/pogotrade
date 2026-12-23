@@ -419,7 +419,9 @@
     "upgrade": "Passa a Pro",
     "manageBilling": "Gestisci fatturazione",
     "seePlans": "Vedi i piani",
-    "proPitch": "Pro traduce il profilo e i prodotti in tutte le 9 lingue e aumenta il limite giornaliero di richieste di contatto."
+    "proPitch": "Pro traduce il profilo e i prodotti in tutte le 9 lingue e aumenta il limite giornaliero di richieste di contatto.",
+    "suspended": "Sospesa",
+    "suspendedNote": "Questa azienda è stata sospesa dal team di Pogo Trade. Il profilo è nascosto nella directory e non può inviare richieste di contatto né messaggi. L'email inviata ai titolari spiega il motivo: rispondi se pensi che sia un errore."
   },
   "Team": {
     "title": "Team",

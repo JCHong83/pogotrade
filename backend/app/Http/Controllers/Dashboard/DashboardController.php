@@ -51,6 +51,7 @@ class DashboardController extends Controller
                 'status' => $company->status,
                 'logo' => app(ImageStore::class)->urls($company->logo_path, 'logo'),
                 'role' => $role,
+                'suspended' => $company->isSuspended(),
             ],
             'stats' => ['period_days' => self::DAYS, ...$summary],
             'inbox' => [

@@ -419,7 +419,9 @@
     "upgrade": "Upgraden naar Pro",
     "manageBilling": "Facturering beheren",
     "seePlans": "Abonnementen bekijken",
-    "proPitch": "Pro vertaalt uw profiel en producten in alle 9 talen en verhoogt de dagelijkse limiet voor contactverzoeken."
+    "proPitch": "Pro vertaalt uw profiel en producten in alle 9 talen en verhoogt de dagelijkse limiet voor contactverzoeken.",
+    "suspended": "Geschorst",
+    "suspendedNote": "Dit bedrijf is geschorst door het Pogo Trade-team. Het profiel is verborgen in de bedrijvengids en het bedrijf kan geen contactverzoeken of berichten versturen. De e-mail aan de eigenaren noemt de reden; beantwoord die als u denkt dat dit een vergissing is."
   },
   "Team": {
     "title": "Team",

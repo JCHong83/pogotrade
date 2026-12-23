@@ -59,6 +59,7 @@ class Company extends Model
             'translation_status' => 'array',
             'published_at' => 'datetime',
             'verified_at' => 'datetime',
+            'suspended_at' => 'datetime',
         ];
     }
 
@@ -277,9 +278,15 @@ class Company extends Model
         return $query->with('products');
     }
 
+    /** Public: published by the company and not suspended by the platform team. */
     public function isPublished(): bool
     {
-        return $this->status === CompanyStatus::Published;
+        return $this->status === CompanyStatus::Published && ! $this->isSuspended();
+    }
+
+    public function isSuspended(): bool
+    {
+        return $this->suspended_at !== null;
     }
 
     /**
@@ -288,6 +295,6 @@ class Company extends Model
      */
     public function scopePublished(Builder $query): Builder
     {
-        return $query->where('status', CompanyStatus::Published);
+        return $query->where('status', CompanyStatus::Published)->whereNull('suspended_at');
     }
 }

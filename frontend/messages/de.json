@@ -419,7 +419,9 @@
     "upgrade": "Auf Pro upgraden",
     "manageBilling": "Abrechnung verwalten",
     "seePlans": "Tarife ansehen",
-    "proPitch": "Pro übersetzt Ihr Profil und Ihre Produkte in alle 9 Sprachen und erhöht das tägliche Limit für Kontaktanfragen."
+    "proPitch": "Pro übersetzt Ihr Profil und Ihre Produkte in alle 9 Sprachen und erhöht das tägliche Limit für Kontaktanfragen.",
+    "suspended": "Gesperrt",
+    "suspendedNote": "Dieses Unternehmen wurde vom Pogo-Trade-Team gesperrt. Das Profil ist im Verzeichnis ausgeblendet, und es können keine Kontaktanfragen oder Nachrichten gesendet werden. Den Grund nennt die E-Mail an die Inhaber; antworten Sie darauf, wenn Sie das für einen Fehler halten."
   },
   "Team": {
     "title": "Team",

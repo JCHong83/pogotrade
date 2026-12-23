@@ -419,7 +419,9 @@
     "upgrade": "Mudar para Pro",
     "manageBilling": "Gerir faturação",
     "seePlans": "Ver planos",
-    "proPitch": "O Pro traduz o seu perfil e produtos para os 9 idiomas e aumenta o limite diário de pedidos de contacto."
+    "proPitch": "O Pro traduz o seu perfil e produtos para os 9 idiomas e aumenta o limite diário de pedidos de contacto.",
+    "suspended": "Suspensa",
+    "suspendedNote": "Esta empresa foi suspensa pela equipa Pogo Trade. O perfil está oculto no diretório e não pode enviar pedidos de contacto nem mensagens. O email enviado aos proprietários explica o motivo; responda-lhe se achar que se trata de um erro."
   },
   "Team": {
     "title": "Equipa",

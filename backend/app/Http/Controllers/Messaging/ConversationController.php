@@ -84,6 +84,7 @@ class ConversationController extends Controller
     {
         [$user, $side] = $this->side($request, $conversation);
         abort_unless($conversation->status === ConversationStatus::Open, 422, __('api.contact_not_open'));
+        abort_if($side->isSuspended(), 403, __('api.company_suspended'));
 
         $data = $request->validate([
             'body' => ['required_without:attachments', 'nullable', 'string', 'max:5000'],

@@ -42,6 +42,19 @@ test keys and forward webhooks with the Stripe CLI:
 `stripe listen --forward-to localhost:8000/stripe/webhook` (put the printed secret in
 `STRIPE_WEBHOOK_SECRET`). Plans and prices: `backend/config/plans.php`.
 
+## Admin dashboard
+
+The platform team's dashboard (Filament) is served by the API at
+<http://localhost:8000/admin>; only platform admins with a verified email can sign in. It has
+the claim and report review queues, companies (verify, suspend, reinstate), users, import runs
+(`companies:import` records each run), subscriptions with estimated recurring revenue, platform
+analytics and a read-only taxonomy overview. Staff-facing, so English only.
+To make someone a platform admin, set their role in Users (or `role = 'platform_admin'` in the database).
+
+Composer is told to ignore one advisory, `PKSA-fzw3-cjhk-3239` (openspout's spreadsheet readers),
+because Filament 5 still requires openspout 4. The panel never reads uploaded spreadsheets; remove
+the ignore in `backend/composer.json` once Filament allows openspout 5.16.1 or later.
+
 ## Development accounts
 
 After `make artisan c="db:seed"` (password `password` for both):

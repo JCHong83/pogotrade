@@ -7,7 +7,7 @@ use App\Enums\ClaimStatus;
 use App\Models\CompanyClaim;
 use Illuminate\Console\Command;
 
-/** Until the admin dashboard (Phase 8): list and decide company claims from the terminal. */
+/** List and decide company claims from the terminal (the admin dashboard has the same queue at /admin). */
 class ReviewClaims extends Command
 {
     protected $signature = 'claims:review

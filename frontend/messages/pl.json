@@ -419,7 +419,9 @@
     "upgrade": "Przejdź na Pro",
     "manageBilling": "Zarządzaj rozliczeniami",
     "seePlans": "Zobacz plany",
-    "proPitch": "Pro tłumaczy profil i produkty na wszystkie 9 języków i podnosi dzienny limit próśb o kontakt."
+    "proPitch": "Pro tłumaczy profil i produkty na wszystkie 9 języków i podnosi dzienny limit próśb o kontakt.",
+    "suspended": "Zawieszona",
+    "suspendedNote": "Ta firma została zawieszona przez zespół Pogo Trade. Profil jest ukryty w katalogu, a firma nie może wysyłać próśb o kontakt ani wiadomości. Powód podano w e-mailu do właścicieli; odpowiedz na niego, jeśli uważasz, że to pomyłka."
   },
   "Team": {
     "title": "Zespół",

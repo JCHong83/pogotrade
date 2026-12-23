@@ -49,6 +49,7 @@ class ContactController extends Controller
                 'id' => $c->id,
                 'name' => $c->name,
                 'published' => $c->isPublished(),
+                'suspended' => $c->isSuspended(),
                 'existing' => Conversation::activeBetween($c->id, $to->id)?->id,
             ])->all(),
         ]]);
@@ -81,6 +82,9 @@ class ContactController extends Controller
         // Unclaimed profiles have no one to answer: their public email and phone are shown instead.
         if (! $to->isClaimed()) {
             $fail('contact_unclaimed');
+        }
+        if ($from->isSuspended()) {
+            $fail('company_suspended');
         }
         // The recipient should be able to see who is writing.
         if (! $from->isPublished()) {

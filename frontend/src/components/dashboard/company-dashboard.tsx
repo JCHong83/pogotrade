@@ -90,6 +90,7 @@ function DashboardContent() {
               <Badge tone={company.status === "published" ? "success" : "warning"}>
                 {tManage(`status.${company.status}`)}
               </Badge>
+              {company.suspended && <Badge tone="danger">{t("suspended")}</Badge>}
               <Badge>{t(`roles.${company.role}`)}</Badge>
             </div>
           </div>
@@ -98,7 +99,7 @@ function DashboardContent() {
           <Link href={`${base}/edit`} className={buttonClass("primary")}>
             {canEdit ? t("editProfile") : t("viewProfile")}
           </Link>
-          {company.status === "published" && (
+          {company.status === "published" && !company.suspended && (
             <Link
               href={`/companies/${company.slug}`}
               target="_blank"
@@ -108,7 +109,8 @@ function DashboardContent() {
             </Link>
           )}
         </div>
-        {company.status === "draft" && (
+        {company.suspended && <Alert tone="error">{t("suspendedNote")}</Alert>}
+        {company.status === "draft" && !company.suspended && (
           <Alert>{canEdit ? t("draftNote") : t("draftNoteMember")}</Alert>
         )}
       </header>

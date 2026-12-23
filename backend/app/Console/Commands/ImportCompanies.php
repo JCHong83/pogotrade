@@ -2,8 +2,10 @@
 
 namespace App\Console\Commands;
 
+use App\Enums\ImportRunStatus;
 use App\Imports\CompanyImporter;
 use App\Models\Company;
+use App\Models\ImportRun;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use SplFileObject;
@@ -20,6 +22,9 @@ class ImportCompanies extends Command
     protected $description = 'Import public company profiles from a JSON Lines file';
 
     private const BATCH = 500;
+
+    /** Invalid records kept on the run for the admin dashboard (all of them go to the error file). */
+    private const ERRORS_KEPT = 50;
 
     public function handle(): int
     {
@@ -42,6 +47,17 @@ class ImportCompanies extends Command
         $counts = ['created' => 0, 'updated' => 0, 'unchanged' => 0, 'skipped_claimed' => 0, 'invalid' => 0];
         $errorLog = $dryRun ? null : fopen("{$path}.errors.jsonl", 'w');
         $shown = 0;
+
+        // Recorded for the admin dashboard, outside the import's transaction.
+        $run = ImportRun::create([
+            'source' => $source,
+            'file' => basename($path),
+            'dry_run' => $dryRun,
+            'translate' => (bool) $this->option('translate'),
+            'status' => ImportRunStatus::Running,
+            'started_at' => now(),
+        ]);
+        $keptErrors = [];
 
         $file = new SplFileObject($path);
         $inBatch = 0;
@@ -71,6 +87,9 @@ class ImportCompanies extends Command
 
                 if ($outcome['result'] === 'invalid') {
                     $errors = $outcome['errors'] ?? [];
+                    if (count($keptErrors) < self::ERRORS_KEPT) {
+                        $keptErrors[] = ['line' => $lineNumber, 'errors' => $errors];
+                    }
                     if ($errorLog) {
                         fwrite($errorLog, json_encode(['line' => $lineNumber, 'errors' => $errors], JSON_UNESCAPED_UNICODE)."\n");
                     }
@@ -96,6 +115,13 @@ class ImportCompanies extends Command
             }
         } catch (Throwable $e) {
             DB::rollBack();
+            $run->update([
+                'status' => ImportRunStatus::Failed,
+                'counts' => $counts,
+                'errors' => $keptErrors,
+                'failure' => mb_substr($e->getMessage(), 0, 2000),
+                'finished_at' => now(),
+            ]);
             throw $e;
         } finally {
             Company::enableSearchSyncing();
@@ -103,6 +129,14 @@ class ImportCompanies extends Command
                 fclose($errorLog);
             }
         }
+
+        $run->update([
+            'status' => ImportRunStatus::Completed,
+            'counts' => $counts,
+            'errors' => $keptErrors,
+            'error_file' => $errorLog && $counts['invalid'] > 0 ? "{$path}.errors.jsonl" : null,
+            'finished_at' => now(),
+        ]);
 
         $this->table(['Created', 'Updated', 'Unchanged', 'Claimed (kept)', 'Invalid'], [array_values($counts)]);
         if ($dryRun) {

@@ -42,6 +42,7 @@ class EditableCompanyResource extends JsonResource
             'status' => $this->status,
             'published_at' => $this->published_at,
             'verified' => $this->verified_at !== null,
+            'suspended' => $this->isSuspended(),
             'role' => $request->user() ? $this->roleOf($request->user()) : null,
             // What the plan allows, e.g. automatic translation.
             'plan' => ($plan = Plan::for($this->resource))->key,

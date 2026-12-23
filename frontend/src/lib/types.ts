@@ -51,6 +51,8 @@ export type EditableCompany = {
   status: CompanyStatus;
   published_at: string | null;
   verified: boolean;
+  /** Suspended by the platform team: hidden and unable to write. */
+  suspended: boolean;
   role: CompanyRole | null;
   /** The company's plan and what it allows. */
   plan: string;
@@ -215,6 +217,8 @@ export type Dashboard = {
     status: CompanyStatus;
     logo: LogoUrls;
     role: CompanyRole;
+    /** Suspended by the platform team: hidden and unable to write. */
+    suspended: boolean;
   };
   stats: {
     period_days: number;
