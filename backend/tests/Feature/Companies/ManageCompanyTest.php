@@ -53,7 +53,7 @@ it('avoids reserved and duplicate slugs', function () {
 
 it('machine-translates source texts into the other languages', function () {
     $user = User::factory()->create();
-    $company = Company::factory()->ownedBy($user)->create(['source_locale' => 'ko']);
+    $company = Company::factory()->pro()->ownedBy($user)->create(['source_locale' => 'ko']);
 
     $this->actingAs($user)->patchJson("/api/v1/manage/companies/{$company->id}", [
         'locale' => 'ko',
@@ -69,7 +69,7 @@ it('machine-translates source texts into the other languages', function () {
 
 it('keeps corrected translations when the source changes', function () {
     $user = User::factory()->create();
-    $company = Company::factory()->ownedBy($user)->create(['source_locale' => 'en']);
+    $company = Company::factory()->pro()->ownedBy($user)->create(['source_locale' => 'en']);
     $url = "/api/v1/manage/companies/{$company->id}";
 
     $this->actingAs($user)->patchJson($url, ['locale' => 'en', 'tagline' => 'Best parts']);
@@ -84,7 +84,7 @@ it('keeps corrected translations when the source changes', function () {
 
 it('only marks the fields that actually changed as edited', function () {
     $user = User::factory()->create();
-    $company = Company::factory()->ownedBy($user)->create(['source_locale' => 'en']);
+    $company = Company::factory()->pro()->ownedBy($user)->create(['source_locale' => 'en']);
     $url = "/api/v1/manage/companies/{$company->id}";
 
     $this->actingAs($user)->patchJson($url, ['locale' => 'en', 'tagline' => 'Best parts', 'description' => 'We make parts.']);
@@ -96,7 +96,7 @@ it('only marks the fields that actually changed as edited', function () {
 
 it('hands a cleared translation back to machine translation', function () {
     $user = User::factory()->create();
-    $company = Company::factory()->ownedBy($user)->create(['source_locale' => 'en']);
+    $company = Company::factory()->pro()->ownedBy($user)->create(['source_locale' => 'en']);
     $url = "/api/v1/manage/companies/{$company->id}";
 
     $this->actingAs($user)->patchJson($url, ['locale' => 'en', 'tagline' => 'Best parts']);

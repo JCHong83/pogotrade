@@ -7,11 +7,11 @@ use App\Enums\CompanyStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Companies\CompanyRules;
 use App\Http\Resources\Companies\EditableCompanyResource;
-use App\Jobs\TranslateFields;
 use App\Media\ImageStore;
 use App\Models\Company;
 use App\Models\User;
 use App\Support\Domain;
+use App\Translation\AutoTranslate;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -88,22 +88,17 @@ class CompanyController extends Controller
 
         $company->save();
 
-        if ($toTranslate) {
-            TranslateFields::dispatch($company, $toTranslate);
-        }
+        AutoTranslate::after($company, $toTranslate);
 
         return new EditableCompanyResource($company->fresh()?->load('products.images'));
     }
 
-    /** Re-run machine translation for the profile and all products (e.g. after enabling DeepL). */
+    /** Re-run machine translation for the profile and all products (Pro; see the plan.feature middleware). */
     public function translate(Company $company): Response
     {
         Gate::authorize('update', $company);
 
-        TranslateFields::dispatch($company, $company->translatable);
-        foreach ($company->products as $product) {
-            TranslateFields::dispatch($product, $product->translatable);
-        }
+        AutoTranslate::everything($company);
 
         return response()->noContent(202);
     }

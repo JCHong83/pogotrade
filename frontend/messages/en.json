@@ -169,7 +169,12 @@
         "missing": "Not translated yet. Write a translation yourself, or it will appear here once automatic translation from {language} runs."
       },
       "original": "Original ({language})",
-      "useAutomatic": "Use automatic translation instead"
+      "useAutomatic": "Use automatic translation instead",
+      "noteFree": {
+        "source": "This is your original text. Visitors in other languages see it as written, unless you add your own translation.",
+        "missing": "Not translated. Visitors see your {language} original. Write a translation yourself, or let Pro translate everything automatically."
+      },
+      "seePro": "See Pro"
     },
     "products": {
       "empty": "No products yet. Add your first product below.",
@@ -401,7 +406,8 @@
     "teamHint": "Everyone on the team sees the inbox and can reply to conversations. Owners and admins edit the profile and answer contact requests.",
     "plan": "Plan",
     "plans": {
-      "free": "Free"
+      "free": "Free",
+      "pro": "Pro"
     },
     "usage": {
       "daily_requests": "Contact requests sent today",
@@ -410,7 +416,10 @@
     },
     "unlimited": "unlimited",
     "usedOf": "{used} of {limit}",
-    "plansSoon": "Paid plans with automatic translation, AI search and more are coming soon. Your profile and the directory stay free."
+    "upgrade": "Upgrade to Pro",
+    "manageBilling": "Manage billing",
+    "seePlans": "See plans",
+    "proPitch": "Pro translates your profile and products into all 9 languages and raises the daily contact-request limit."
   },
   "Team": {
     "title": "Team",
@@ -439,5 +448,94 @@
     "expired": "Expired",
     "expires": "Expires {date}",
     "cancelInvitation": "Cancel"
+  },
+  "Pricing": {
+    "title": "Pricing",
+    "subtitle": "The directory, your company profile and messaging are free. Pro makes your company readable in every language.",
+    "interval": "Billing period",
+    "intervals": {
+      "month": "Monthly",
+      "year": "Yearly"
+    },
+    "twoMonthsFree": "2 months free",
+    "recommended": "Recommended",
+    "forever": "forever",
+    "per": {
+      "month": "/ month",
+      "year": "/ year"
+    },
+    "yearSaving": "You save {amount} a year compared with monthly billing.",
+    "soon": "coming soon",
+    "notIncluded": "not included",
+    "compareHint": "Both plans are listed with what they include.",
+    "plans": {
+      "free": {
+        "name": "Free",
+        "description": "Everything you need to be found and to get in touch."
+      },
+      "pro": {
+        "name": "Pro",
+        "description": "Reach buyers and partners in every language."
+      }
+    },
+    "rows": {
+      "directory": "Listed in the public directory",
+      "profile": "Company profile and products",
+      "messaging": "Contact requests and messaging",
+      "team": "Unlimited team members",
+      "requests": "{count} new contact requests a day",
+      "translation": "Automatic translation into all 9 languages",
+      "ai": "AI search and translated chat"
+    },
+    "cta": {
+      "free": "Get started free",
+      "yourCompanies": "Your companies",
+      "signup": "Sign up to upgrade",
+      "upgrade": "Upgrade to Pro",
+      "manage": "Manage your plan",
+      "choose": "Choose a company",
+      "soon": "Coming soon"
+    },
+    "notes": {
+      "vat": "Prices exclude VAT, which is added at checkout where it applies.",
+      "cancel": "Cancel anytime: Pro stays until the end of the period you paid for.",
+      "free": "Profiles, products and messages stay when you go back to the free plan."
+    }
+  },
+  "Billing": {
+    "title": "Plan and billing",
+    "backToDashboard": "Dashboard",
+    "ownersOnly": "Only owners of the company can manage its plan and billing.",
+    "currentPlan": "Current plan",
+    "plans": {
+      "free": "Free",
+      "pro": "Pro"
+    },
+    "cancelled": "Cancelled",
+    "endsOn": "Pro until {date}, then the free plan.",
+    "billed": {
+      "month": "Billed monthly",
+      "year": "Billed yearly"
+    },
+    "paymentMethod": "{type} ending in {last4}",
+    "freeText": "Your profile, products and messaging are free.",
+    "pastDue": "The last payment failed. Update your payment method so Pro isn't cancelled.",
+    "checkout": {
+      "processing": "Thank you! We're waiting for the payment confirmation; Pro activates in a moment.",
+      "success": "Thank you! Pro is active. Your profile and products are being translated into all languages.",
+      "cancelled": "Checkout was cancelled. Nothing was charged."
+    },
+    "upgradeTitle": "Upgrade to Pro",
+    "upgrade": "Continue to payment",
+    "unavailable": "Subscriptions open soon.",
+    "checkoutNote": "Payment is handled securely by Stripe. VAT is added where it applies; you can enter a VAT ID.",
+    "manage": "Manage billing",
+    "manageHint": "Change payment method or billing details, download invoices or cancel, on Stripe.",
+    "invoices": "Invoices",
+    "invoiceStatus": {
+      "open": "Unpaid",
+      "other": "Not paid"
+    },
+    "viewInvoice": "View"
   }
 }

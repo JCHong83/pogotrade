@@ -373,10 +373,25 @@ function PlanCard({ data }: { data: Dashboard }) {
   const number = new Intl.NumberFormat(locale);
   const rows = Object.entries(data.plan.usage) as [keyof Dashboard["plan"]["usage"], Usage][];
 
+  const isOwner = data.company.role === "owner";
+  const isFree = data.plan.key === "free";
+
   return (
-    <Card title={t("plan")}>
+    <Card
+      title={t("plan")}
+      action={
+        <Link
+          href={isOwner ? `/manage/companies/${data.company.id}/billing` : "/pricing"}
+          className={buttonClass(isOwner && isFree ? "primary" : "secondary")}
+        >
+          {!isOwner ? t("seePlans") : isFree ? t("upgrade") : t("manageBilling")}
+        </Link>
+      }
+    >
       <div className="flex items-center gap-2">
-        <span className="text-xl font-semibold">{t(`plans.${data.plan.key as "free"}`)}</span>
+        <span className="text-xl font-semibold">
+          {t(`plans.${data.plan.key as "free" | "pro"}`)}
+        </span>
       </div>
       <ul className="flex flex-col gap-4">
         {rows.map(([key, usage]) => (
@@ -398,7 +413,7 @@ function PlanCard({ data }: { data: Dashboard }) {
           </li>
         ))}
       </ul>
-      <p className="text-sm text-zinc-600 dark:text-zinc-400">{t("plansSoon")}</p>
+      {isFree && <p className="text-sm text-zinc-600 dark:text-zinc-400">{t("proPitch")}</p>}
     </Card>
   );
 }

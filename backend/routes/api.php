@@ -5,6 +5,8 @@ use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\SessionController;
+use App\Http\Controllers\Billing\BillingController;
+use App\Http\Controllers\Billing\PlansController;
 use App\Http\Controllers\Companies\ClaimController;
 use App\Http\Controllers\Companies\CompanyController;
 use App\Http\Controllers\Companies\CompanyLogoController;
@@ -44,6 +46,7 @@ Route::prefix('v1')->group(function () {
 
     // Public directory data
     Route::get('/taxonomy', TaxonomyController::class);
+    Route::get('/plans', PlansController::class);
     Route::get('/companies', DirectoryController::class)->middleware('throttle:120,1');
     Route::get('/companies/{slug}', [PublicCompanyController::class, 'show']);
     Route::get('/companies/{slug}/products/{productSlug}', [PublicCompanyController::class, 'product']);
@@ -89,10 +92,14 @@ Route::prefix('v1')->group(function () {
         Route::get('/companies/{company}', [CompanyController::class, 'show']);
         Route::patch('/companies/{company}', [CompanyController::class, 'update']);
         Route::delete('/companies/{company}', [CompanyController::class, 'destroy']);
-        Route::post('/companies/{company}/translate', [CompanyController::class, 'translate'])->middleware('throttle:3,1');
+        Route::post('/companies/{company}/translate', [CompanyController::class, 'translate'])->middleware(['plan.feature:translation', 'throttle:3,1']);
         Route::post('/companies/{company}/logo', [CompanyLogoController::class, 'store']);
         Route::delete('/companies/{company}/logo', [CompanyLogoController::class, 'destroy']);
         Route::get('/companies/{company}/dashboard', DashboardController::class);
+
+        Route::get('/companies/{company}/billing', [BillingController::class, 'show']);
+        Route::post('/companies/{company}/checkout', [BillingController::class, 'checkout'])->middleware('throttle:10,1');
+        Route::post('/companies/{company}/billing-portal', [BillingController::class, 'portal'])->middleware('throttle:10,1');
 
         Route::get('/companies/{company}/team', [TeamController::class, 'show']);
         Route::post('/companies/{company}/invitations', [TeamController::class, 'invite'])->middleware('throttle:20,1');

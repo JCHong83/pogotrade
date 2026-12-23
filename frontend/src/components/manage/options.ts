@@ -29,3 +29,8 @@ export function useOptions(taxonomy: Taxonomy | null) {
     languages: locales.map((l) => ({ value: l, label: names.of(l) ?? l })),
   };
 }
+
+/** Owners go to their billing page to get Pro; others to the public plans. */
+export function upgradeHref(company: { id: number; role: string | null }) {
+  return company.role === "owner" ? `/manage/companies/${company.id}/billing` : "/pricing";
+}

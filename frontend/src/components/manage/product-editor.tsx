@@ -12,7 +12,7 @@ import { SelectField } from "@/components/ui/field";
 import { RemoteImage } from "@/components/ui/remote-image";
 import { Spinner } from "@/components/ui/spinner";
 import { RequireAuth } from "@/components/auth/guards";
-import { useOptions } from "./options";
+import { useOptions, upgradeHref } from "./options";
 import { TranslatedForm } from "./sections/translated-form";
 import { useSaver } from "./use-saver";
 import { useTaxonomy } from "./use-taxonomy";
@@ -73,7 +73,7 @@ function Editor() {
 
   async function saveTexts(locale: string, values: Record<string, string>) {
     const ok = await texts.save(`/manage/products/${product!.id}`, "PATCH", { locale, ...values });
-    if (ok && locale === company!.source_locale) {
+    if (ok && locale === company!.source_locale && company!.features.translation) {
       setTimeout(async () => {
         const { data } = await api<{ data: EditableProduct }>(`/manage/products/${product!.id}`);
         setProduct(data);
@@ -172,6 +172,8 @@ function Editor() {
             status={product.translation_status}
             saver={texts}
             onSave={saveTexts}
+            autoTranslate={company.features.translation}
+            upgradeHref={upgradeHref(company)}
           />
         </section>
 

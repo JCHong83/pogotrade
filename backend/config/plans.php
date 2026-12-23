@@ -1,18 +1,46 @@
 <?php
 
-// Subscription plans and what they allow. Only the free plan exists until
-// subscriptions arrive (Phase 7); a limit of null means unlimited.
+// Subscription plans: what each allows and what it costs. The directory, a
+// claimed profile, products and messaging are free; Pro unlocks advanced
+// features. A limit of null means unlimited.
+//
+// Prices are charged by Stripe (one Stripe price per billing interval, prices
+// excluding VAT, VAT calculated by Stripe Tax). The amounts here are only for
+// display on the pricing page: keep them equal to the Stripe prices.
 
 return [
 
     'default' => 'free',
 
+    'currency' => 'eur',
+
     'plans' => [
         'free' => [
-            // New contact requests a company may send per 24 hours.
-            'daily_requests' => 20,
-            'team_members' => null,
-            'products' => null,
+            'features' => [
+                // Profile and products machine-translated into every language.
+                'translation' => false,
+            ],
+            'limits' => [
+                // New contact requests a company may send per 24 hours.
+                'daily_requests' => 20,
+                'team_members' => null,
+                'products' => null,
+            ],
+            'prices' => [],
+        ],
+        'pro' => [
+            'features' => [
+                'translation' => true,
+            ],
+            'limits' => [
+                'daily_requests' => 100,
+                'team_members' => null,
+                'products' => null,
+            ],
+            'prices' => [
+                'month' => ['amount' => 2900, 'stripe_price' => env('STRIPE_PRICE_PRO_MONTHLY')],
+                'year' => ['amount' => 29000, 'stripe_price' => env('STRIPE_PRICE_PRO_YEARLY')],
+            ],
         ],
     ],
 

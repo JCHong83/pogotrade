@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use App\Billing\StripeEvents;
 use App\Media\ImageStore;
+use App\Models\Company;
 use App\Models\User;
 use App\Translation\DeepLTranslator;
 use App\Translation\FakeTranslator;
@@ -10,10 +12,14 @@ use App\Translation\NullTranslator;
 use App\Translation\Translator;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Laravel\Cashier\Cashier;
+use Laravel\Cashier\Events\WebhookHandled;
+use Laravel\Cashier\Events\WebhookReceived;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -35,6 +41,19 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('access-admin', fn (User $user) => $user->isPlatformAdmin());
 
         $this->pointAuthEmailsToFrontend();
+        $this->configureBilling();
+    }
+
+    /** Stripe subscriptions belong to companies; see App\Plans\Plan. */
+    private function configureBilling(): void
+    {
+        Cashier::useCustomerModel(Company::class);
+        // VAT is calculated by Stripe Tax (enable it in the Stripe dashboard).
+        Cashier::calculateTaxes();
+        // Keep Pro while Stripe retries a failed payment; Stripe cancels the subscription if all retries fail.
+        Cashier::keepPastDueSubscriptionsActive();
+
+        Event::listen([WebhookHandled::class, WebhookReceived::class], [StripeEvents::class, 'handle']);
     }
 
     /**

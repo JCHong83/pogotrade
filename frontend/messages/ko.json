@@ -169,7 +169,12 @@
         "missing": "아직 번역되지 않았습니다. 직접 번역을 작성하거나, {language}에서 자동 번역이 실행되면 여기에 표시됩니다."
       },
       "original": "원문 ({language})",
-      "useAutomatic": "자동 번역으로 되돌리기"
+      "useAutomatic": "자동 번역으로 되돌리기",
+      "noteFree": {
+        "source": "원문입니다. 직접 번역을 추가하지 않으면 다른 언어 방문자에게도 이 텍스트가 그대로 표시됩니다.",
+        "missing": "번역되지 않았습니다. 방문자에게는 {language} 원문이 표시됩니다. 직접 번역을 작성하거나 Pro로 모두 자동 번역하세요."
+      },
+      "seePro": "Pro 보기"
     },
     "products": {
       "empty": "아직 제품이 없습니다. 아래에서 첫 제품을 추가하세요.",
@@ -401,7 +406,8 @@
     "teamHint": "팀원 모두 받은편지함을 보고 대화에 답장할 수 있습니다. 소유자와 관리자는 프로필을 편집하고 연락 요청에 답합니다.",
     "plan": "요금제",
     "plans": {
-      "free": "무료"
+      "free": "무료",
+      "pro": "Pro"
     },
     "usage": {
       "daily_requests": "오늘 보낸 연락 요청",
@@ -410,7 +416,10 @@
     },
     "unlimited": "무제한",
     "usedOf": "{limit} 중 {used}",
-    "plansSoon": "자동 번역, AI 검색 등을 제공하는 유료 요금제가 곧 출시됩니다. 프로필과 디렉터리는 계속 무료입니다."
+    "upgrade": "Pro로 업그레이드",
+    "manageBilling": "결제 관리",
+    "seePlans": "요금제 보기",
+    "proPitch": "Pro는 프로필과 제품을 9개 언어로 모두 번역하고 하루 연락 요청 한도를 늘려 줍니다."
   },
   "Team": {
     "title": "팀",
@@ -439,5 +448,94 @@
     "expired": "만료됨",
     "expires": "{date} 만료",
     "cancelInvitation": "취소"
+  },
+  "Pricing": {
+    "title": "요금제",
+    "subtitle": "디렉터리, 회사 프로필, 메시지는 무료입니다. Pro는 모든 언어로 회사를 소개합니다.",
+    "interval": "결제 주기",
+    "intervals": {
+      "month": "월간",
+      "year": "연간"
+    },
+    "twoMonthsFree": "2개월 무료",
+    "recommended": "추천",
+    "forever": "영구 무료",
+    "per": {
+      "month": "/ 월",
+      "year": "/ 년"
+    },
+    "yearSaving": "월간 결제보다 연 {amount} 절약됩니다.",
+    "soon": "출시 예정",
+    "notIncluded": "포함되지 않음",
+    "compareHint": "두 요금제와 포함 내용이 나열되어 있습니다.",
+    "plans": {
+      "free": {
+        "name": "무료",
+        "description": "검색되고 연락하는 데 필요한 모든 것."
+      },
+      "pro": {
+        "name": "Pro",
+        "description": "모든 언어로 바이어와 파트너를 만나세요."
+      }
+    },
+    "rows": {
+      "directory": "공개 디렉터리 등재",
+      "profile": "회사 프로필과 제품",
+      "messaging": "연락 요청과 메시지",
+      "team": "팀원 무제한",
+      "requests": "하루 새 연락 요청 {count}건",
+      "translation": "9개 언어 자동 번역",
+      "ai": "AI 검색과 번역 채팅"
+    },
+    "cta": {
+      "free": "무료로 시작",
+      "yourCompanies": "내 회사",
+      "signup": "가입하고 업그레이드",
+      "upgrade": "Pro로 업그레이드",
+      "manage": "요금제 관리",
+      "choose": "회사 선택",
+      "soon": "출시 예정"
+    },
+    "notes": {
+      "vat": "가격은 부가세 별도이며, 해당되는 경우 결제 시 추가됩니다.",
+      "cancel": "언제든지 해지할 수 있으며, Pro는 결제한 기간이 끝날 때까지 유지됩니다.",
+      "free": "무료 요금제로 돌아가도 프로필, 제품, 메시지는 그대로 유지됩니다."
+    }
+  },
+  "Billing": {
+    "title": "요금제 및 결제",
+    "backToDashboard": "대시보드",
+    "ownersOnly": "회사 소유자만 요금제와 결제를 관리할 수 있습니다.",
+    "currentPlan": "현재 요금제",
+    "plans": {
+      "free": "무료",
+      "pro": "Pro"
+    },
+    "cancelled": "해지됨",
+    "endsOn": "{date}까지 Pro, 이후 무료 요금제로 전환됩니다.",
+    "billed": {
+      "month": "월간 결제",
+      "year": "연간 결제"
+    },
+    "paymentMethod": "{type} 끝자리 {last4}",
+    "freeText": "프로필, 제품, 메시지는 무료입니다.",
+    "pastDue": "마지막 결제가 실패했습니다. Pro가 해지되지 않도록 결제 수단을 업데이트하세요.",
+    "checkout": {
+      "processing": "감사합니다! 결제 확인을 기다리는 중입니다. 곧 Pro가 활성화됩니다.",
+      "success": "감사합니다! Pro가 활성화되었습니다. 프로필과 제품을 모든 언어로 번역하고 있습니다.",
+      "cancelled": "결제가 취소되었습니다. 청구된 금액은 없습니다."
+    },
+    "upgradeTitle": "Pro로 업그레이드",
+    "upgrade": "결제 진행",
+    "unavailable": "구독은 곧 시작됩니다.",
+    "checkoutNote": "결제는 Stripe가 안전하게 처리합니다. 해당되는 경우 부가세가 추가되며 사업자 세금 번호를 입력할 수 있습니다.",
+    "manage": "결제 관리",
+    "manageHint": "Stripe에서 결제 수단이나 청구 정보를 변경하고, 인보이스를 내려받거나 해지할 수 있습니다.",
+    "invoices": "인보이스",
+    "invoiceStatus": {
+      "open": "미결제",
+      "other": "결제되지 않음"
+    },
+    "viewInvoice": "보기"
   }
 }

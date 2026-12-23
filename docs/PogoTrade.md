@@ -85,13 +85,13 @@ The tech stack is:
 
 - [ ] Legal check of collecting and publishing public company data in Korea (PIPA) and the EU (GDPR): business data is fine, but contact details of named people or sole traders are personal data (lawful basis, Art. 14 notice, removal requests). Respect sites' terms and robots.txt.
 - [ ] List of data sources per country (business registries, chambers of commerce, trade-fair exhibitor lists, association directories) and their licences
-- [ ] Decide which features are paid (directory, profiles and claiming stay free)
+- [x] Decide which features are paid (directory, profiles and claiming stay free; see Phase 7)
 - [ ] Finalize scope of MVP vs. later features
 - [ ] Confirm Stripe account setup (EU entity, card payments from KR and EU customers)
 - [ ] Lock launch languages: English (default/fallback), Korean, Italian, German, French, Spanish, Portuguese, Dutch, Polish
 - [ ] Glossary of key terms (industries, categories, UI wording) to keep translations consistent
 - [ ] Wireframes for all pages listed in *Structure*
-- [ ] Define subscription tiers and what each unlocks
+- [x] Define subscription tiers and what each unlocks (Free and Pro, see Phase 7)
 
 ### Phase 1 — Project Setup (Week 1–2)
 
@@ -182,11 +182,15 @@ The tech stack is:
 
 ### Phase 7 — Pricing & Subscriptions (Week 9–10)
 
-- [ ] **Pricing and Subscription page** (public, plan comparison): the directory, a claimed profile and products stay free; plans unlock advanced features
-- [ ] Checkout + billing portal (Laravel Cashier for Stripe; Stripe Checkout and invoices localized to the customer's language)
-- [ ] Webhooks: activation, renewal, cancellation, failed payment
-- [ ] Feature gating middleware based on plan limits (first: automatic profile translation, see Paid Features)
-- [ ] Invoices / receipts (VAT handling for EU, Korean tax invoice if required)
+Plans (decided December 2026): **Free** and **Pro**, €29 a month or €290 a year, in EUR, prices excluding VAT. Limits, features and display prices live in `backend/config/plans.php`; the Stripe price ids in env.
+
+- [x] **Pricing and Subscription page** (`/pricing`, public, 9 languages, monthly/yearly switch): the directory, a claimed profile, products and messaging stay free; Pro adds automatic translation into all 9 languages, 100 instead of 20 contact requests a day, and the coming AI features
+- [x] Checkout + billing portal (Laravel Cashier with the company as the Stripe customer; Stripe Checkout and the portal in the owner's language; owners only, on `/manage/companies/{id}/billing`)
+- [x] Webhooks (`/stripe/webhook`): activation (owners emailed, profile and products translated at once), renewal (Stripe emails the receipt), cancellation (Pro until the end of the paid period, then free; owners emailed), failed payment (owners emailed; Pro kept while Stripe retries)
+- [x] Feature gating by plan: `plan.feature:<feature>` middleware (402 with `upgrade: true`) and `Plan::for($company)`. First gated feature: automatic translation. On the free plan, edits are no longer translated and the outdated machine translations of an edited text are dropped (that language shows the original); existing translations and company-written corrections stay. Platform translation of imported profiles (`--translate`) is not gated
+- [x] Invoices / receipts: Stripe invoices with VAT by Stripe Tax (EU reverse charge with a VAT ID collected at checkout), listed on the billing page
+- [ ] Stripe account setup: Pro product with monthly and yearly EUR prices (tax behaviour "exclusive"), Stripe Tax and its registrations, customer portal, webhook endpoint, receipt emails (see `backend/.env.example`)
+- [ ] Korean tax invoice (세금계산서) if Korean customers need one: Stripe doesn't issue it
 
 ### Phase 8 — Admin Dashboard (Week 10–11)
 
@@ -215,7 +219,7 @@ The tech stack is:
 
 ### Paid Features (later in development, to be detailed)
 
-- Automatic multilingual profile: the profile and products machine-translated into all 9 languages, so the company is found and read in every language. The translation pipeline already exists (Phase 3: DeepL job, corrections never overwritten, `--translate` on import); it runs for every company today and will be gated by plan when subscriptions arrive (Phase 7)
+- Automatic multilingual profile: the profile and products machine-translated into all 9 languages, so the company is found and read in every language. The translation pipeline already exists (Phase 3: DeepL job, corrections never overwritten, `--translate` on import); part of Pro since Phase 7
 - AI search: natural-language, multilingual lead search across the directory ("cosmetics OEMs in Korea that export to the EU"), also matching profiles written in other languages
 - AI real-time translated chat between companies (also replaces a plain "translate message" button)
 - Communication support for unclaimed companies: reaching small companies that aren't on the platform (e.g. relaying messages or inviting them on the sender's behalf)

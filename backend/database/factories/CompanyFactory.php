@@ -7,7 +7,9 @@ use App\Enums\CompanySize;
 use App\Enums\CompanyStatus;
 use App\Models\Company;
 use App\Models\User;
+use App\Plans\Plan;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 
 /** @extends Factory<Company> */
 class CompanyFactory extends Factory
@@ -36,6 +38,21 @@ class CompanyFactory extends Factory
             'description' => ['en' => fake()->paragraph()],
             'translation_status' => ['en' => ['tagline' => 'original', 'description' => 'original']],
         ]);
+    }
+
+    /** Subscribed to Pro (monthly) through Stripe. */
+    public function pro(string $status = 'active'): static
+    {
+        return $this->afterCreating(function (Company $company) use ($status) {
+            $company->forceFill(['stripe_id' => 'cus_'.Str::random(14)])->save();
+            $company->subscriptions()->create([
+                'type' => Plan::SUBSCRIPTION,
+                'stripe_id' => 'sub_'.Str::random(14),
+                'stripe_status' => $status,
+                'stripe_price' => config('plans.plans.pro.prices.month.stripe_price'),
+                'quantity' => 1,
+            ]);
+        });
     }
 
     public function ownedBy(User $user, CompanyRole $role = CompanyRole::Owner): static

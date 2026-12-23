@@ -1,7 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import type { DirectoryParams } from "./directory";
-import type { DirectoryResults, PublicCompany, PublicProduct, Taxonomy } from "./types";
+import type { DirectoryResults, Plans, PublicCompany, PublicProduct, Taxonomy } from "./types";
 
 const BACKEND = process.env.BACKEND_URL ?? "http://localhost:8000";
 
@@ -43,6 +43,13 @@ export async function getTaxonomy(locale: string) {
   "use cache";
   cacheLife("hours");
   return (await request<Taxonomy>("/taxonomy", locale))!;
+}
+
+/** Plans and prices for the pricing page. */
+export async function getPlans(locale: string) {
+  "use cache";
+  cacheLife("hours");
+  return (await request<Plans>("/plans", locale))!;
 }
 
 /** One page of directory results. Cached briefly: imports and edits show up within minutes. */

@@ -4,6 +4,7 @@ namespace App\Http\Resources\Companies;
 
 use App\Media\ImageStore;
 use App\Models\Company;
+use App\Plans\Plan;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -42,6 +43,9 @@ class EditableCompanyResource extends JsonResource
             'published_at' => $this->published_at,
             'verified' => $this->verified_at !== null,
             'role' => $request->user() ? $this->roleOf($request->user()) : null,
+            // What the plan allows, e.g. automatic translation.
+            'plan' => ($plan = Plan::for($this->resource))->key,
+            'features' => $plan->features(),
             'products' => EditableProductResource::collection($this->whenLoaded('products')),
         ];
     }

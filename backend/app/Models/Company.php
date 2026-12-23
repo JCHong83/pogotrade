@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
+use Laravel\Cashier\Billable;
 use Laravel\Scout\Searchable;
 
 /**
@@ -30,7 +31,7 @@ use Laravel\Scout\Searchable;
 class Company extends Model
 {
     /** @use HasFactory<CompanyFactory> */
-    use HasFactory, HasMachineTranslations, Searchable;
+    use Billable, HasFactory, HasMachineTranslations, Searchable;
 
     /** Slugs that would collide with app routes. */
     public const RESERVED_SLUGS = ['new', 'edit', 'search', 'manage'];
@@ -132,6 +133,40 @@ class Company extends Model
     public function managers(): Collection
     {
         return $this->members()->wherePivotIn('role', [CompanyRole::Owner->value, CompanyRole::Admin->value])->get();
+    }
+
+    /** The first owner: the contact for billing. */
+    public function billingContact(): ?User
+    {
+        return $this->members()->wherePivot('role', CompanyRole::Owner->value)->orderBy('company_user.created_at')->first();
+    }
+
+    /** Stripe customer: the company, invoiced under its name. */
+    public function stripeName(): ?string
+    {
+        return $this->name;
+    }
+
+    /** Invoices and receipts go to the owner, not to the public contact address. */
+    public function stripeEmail(): ?string
+    {
+        return $this->billingContact()?->email;
+    }
+
+    /**
+     * Invoices, receipts and the billing portal in the owner's language.
+     *
+     * @return list<string>
+     */
+    public function stripePreferredLocales(): array
+    {
+        return [$this->billingContact()->locale ?? $this->source_locale];
+    }
+
+    /** @return array<string, string> */
+    public function stripeMetadata(): array
+    {
+        return ['company_id' => (string) $this->id, 'slug' => $this->slug];
     }
 
     public function isClaimed(): bool

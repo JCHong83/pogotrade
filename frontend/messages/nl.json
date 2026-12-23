@@ -169,7 +169,12 @@
         "missing": "Nog niet vertaald. Schrijf zelf een vertaling, of die verschijnt hier zodra de automatische vertaling uit het {language} is uitgevoerd."
       },
       "original": "Origineel ({language})",
-      "useAutomatic": "Automatische vertaling gebruiken"
+      "useAutomatic": "Automatische vertaling gebruiken",
+      "noteFree": {
+        "source": "Dit is uw originele tekst. Bezoekers in andere talen zien hem zoals hij is, tenzij u zelf een vertaling toevoegt.",
+        "missing": "Niet vertaald. Bezoekers zien uw origineel in het {language}. Schrijf zelf een vertaling of laat Pro alles automatisch vertalen."
+      },
+      "seePro": "Pro bekijken"
     },
     "products": {
       "empty": "Nog geen producten. Voeg hieronder je eerste product toe.",
@@ -401,7 +406,8 @@
     "teamHint": "Iedereen in het team ziet de inbox en kan in gesprekken antwoorden. Eigenaren en beheerders bewerken het profiel en beantwoorden contactverzoeken.",
     "plan": "Abonnement",
     "plans": {
-      "free": "Gratis"
+      "free": "Gratis",
+      "pro": "Pro"
     },
     "usage": {
       "daily_requests": "Vandaag verstuurde contactverzoeken",
@@ -410,7 +416,10 @@
     },
     "unlimited": "onbeperkt",
     "usedOf": "{used} van {limit}",
-    "plansSoon": "Betaalde abonnementen met automatische vertaling, AI-zoeken en meer komen binnenkort. Uw profiel en de bedrijvengids blijven gratis."
+    "upgrade": "Upgraden naar Pro",
+    "manageBilling": "Facturering beheren",
+    "seePlans": "Abonnementen bekijken",
+    "proPitch": "Pro vertaalt uw profiel en producten in alle 9 talen en verhoogt de dagelijkse limiet voor contactverzoeken."
   },
   "Team": {
     "title": "Team",
@@ -439,5 +448,94 @@
     "expired": "Verlopen",
     "expires": "Verloopt op {date}",
     "cancelInvitation": "Intrekken"
+  },
+  "Pricing": {
+    "title": "Prijzen",
+    "subtitle": "De bedrijvengids, uw bedrijfsprofiel en berichten zijn gratis. Met Pro is uw bedrijf in elke taal leesbaar.",
+    "interval": "Factureringsperiode",
+    "intervals": {
+      "month": "Maandelijks",
+      "year": "Jaarlijks"
+    },
+    "twoMonthsFree": "2 maanden gratis",
+    "recommended": "Aanbevolen",
+    "forever": "voor altijd",
+    "per": {
+      "month": "/ maand",
+      "year": "/ jaar"
+    },
+    "yearSaving": "U bespaart {amount} per jaar ten opzichte van maandelijkse facturering.",
+    "soon": "binnenkort",
+    "notIncluded": "niet inbegrepen",
+    "compareHint": "Beide abonnementen staan vermeld met wat ze bevatten.",
+    "plans": {
+      "free": {
+        "name": "Gratis",
+        "description": "Alles om gevonden te worden en contact te leggen."
+      },
+      "pro": {
+        "name": "Pro",
+        "description": "Bereik kopers en partners in elke taal."
+      }
+    },
+    "rows": {
+      "directory": "Vermelding in de openbare bedrijvengids",
+      "profile": "Bedrijfsprofiel en producten",
+      "messaging": "Contactverzoeken en berichten",
+      "team": "Onbeperkt teamleden",
+      "requests": "{count} nieuwe contactverzoeken per dag",
+      "translation": "Automatische vertaling in alle 9 talen",
+      "ai": "AI-zoeken en vertaalde chat"
+    },
+    "cta": {
+      "free": "Gratis beginnen",
+      "yourCompanies": "Uw bedrijven",
+      "signup": "Meld u aan om te upgraden",
+      "upgrade": "Upgraden naar Pro",
+      "manage": "Abonnement beheren",
+      "choose": "Kies een bedrijf",
+      "soon": "Binnenkort"
+    },
+    "notes": {
+      "vat": "Prijzen exclusief btw; btw wordt bij het afrekenen toegevoegd waar die van toepassing is.",
+      "cancel": "Altijd opzegbaar: Pro blijft tot het einde van de betaalde periode.",
+      "free": "Profielen, producten en berichten blijven als u teruggaat naar het gratis abonnement."
+    }
+  },
+  "Billing": {
+    "title": "Abonnement en facturering",
+    "backToDashboard": "Dashboard",
+    "ownersOnly": "Alleen eigenaren van het bedrijf kunnen het abonnement en de facturering beheren.",
+    "currentPlan": "Huidig abonnement",
+    "plans": {
+      "free": "Gratis",
+      "pro": "Pro"
+    },
+    "cancelled": "Opgezegd",
+    "endsOn": "Pro tot {date}, daarna het gratis abonnement.",
+    "billed": {
+      "month": "Maandelijks gefactureerd",
+      "year": "Jaarlijks gefactureerd"
+    },
+    "paymentMethod": "{type} eindigend op {last4}",
+    "freeText": "Uw profiel, producten en berichten zijn gratis.",
+    "pastDue": "De laatste betaling is mislukt. Werk uw betaalmethode bij zodat Pro niet wordt opgezegd.",
+    "checkout": {
+      "processing": "Bedankt! We wachten op de betalingsbevestiging; Pro wordt zo geactiveerd.",
+      "success": "Bedankt! Pro is actief. Uw profiel en producten worden in alle talen vertaald.",
+      "cancelled": "Het afrekenen is geannuleerd. Er is niets in rekening gebracht."
+    },
+    "upgradeTitle": "Upgraden naar Pro",
+    "upgrade": "Verder naar betalen",
+    "unavailable": "Abonnementen zijn binnenkort beschikbaar.",
+    "checkoutNote": "De betaling wordt veilig afgehandeld door Stripe. Btw wordt toegevoegd waar van toepassing; u kunt een btw-nummer opgeven.",
+    "manage": "Facturering beheren",
+    "manageHint": "Wijzig betaalmethode of factuurgegevens, download facturen of zeg op, bij Stripe.",
+    "invoices": "Facturen",
+    "invoiceStatus": {
+      "open": "Onbetaald",
+      "other": "Niet betaald"
+    },
+    "viewInvoice": "Bekijken"
   }
 }

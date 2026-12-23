@@ -7,7 +7,7 @@ use App\Models\User;
 beforeEach(function () {
     $this->withHeader('Referer', 'http://localhost:3000');
     $this->user = User::factory()->create();
-    $this->company = Company::factory()->ownedBy($this->user)->create(['source_locale' => 'it', 'sector' => 'furniture_home']);
+    $this->company = Company::factory()->pro()->ownedBy($this->user)->create(['source_locale' => 'it', 'sector' => 'furniture_home']);
     $this->actingAs($this->user);
 });
 

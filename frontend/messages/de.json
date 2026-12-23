@@ -169,7 +169,12 @@
         "missing": "Noch nicht übersetzt. Schreiben Sie selbst eine Übersetzung, oder sie erscheint hier, sobald die automatische Übersetzung (Original: {language}) gelaufen ist."
       },
       "original": "Original ({language})",
-      "useAutomatic": "Stattdessen automatische Übersetzung verwenden"
+      "useAutomatic": "Stattdessen automatische Übersetzung verwenden",
+      "noteFree": {
+        "source": "Dies ist Ihr Originaltext. Besucher in anderen Sprachen sehen ihn so, wie er ist, sofern Sie keine eigene Übersetzung hinzufügen.",
+        "missing": "Nicht übersetzt. Besucher sehen Ihr Original ({language}). Schreiben Sie selbst eine Übersetzung oder lassen Sie mit Pro alles automatisch übersetzen."
+      },
+      "seePro": "Pro ansehen"
     },
     "products": {
       "empty": "Noch keine Produkte. Fügen Sie unten Ihr erstes Produkt hinzu.",
@@ -401,7 +406,8 @@
     "teamHint": "Alle im Team sehen den Posteingang und können in Unterhaltungen antworten. Inhaber und Administratoren bearbeiten das Profil und beantworten Kontaktanfragen.",
     "plan": "Tarif",
     "plans": {
-      "free": "Kostenlos"
+      "free": "Kostenlos",
+      "pro": "Pro"
     },
     "usage": {
       "daily_requests": "Heute gesendete Kontaktanfragen",
@@ -410,7 +416,10 @@
     },
     "unlimited": "unbegrenzt",
     "usedOf": "{used} von {limit}",
-    "plansSoon": "Bezahlte Tarife mit automatischer Übersetzung, KI-Suche und mehr folgen bald. Ihr Profil und das Verzeichnis bleiben kostenlos."
+    "upgrade": "Auf Pro upgraden",
+    "manageBilling": "Abrechnung verwalten",
+    "seePlans": "Tarife ansehen",
+    "proPitch": "Pro übersetzt Ihr Profil und Ihre Produkte in alle 9 Sprachen und erhöht das tägliche Limit für Kontaktanfragen."
   },
   "Team": {
     "title": "Team",
@@ -439,5 +448,94 @@
     "expired": "Abgelaufen",
     "expires": "Läuft am {date} ab",
     "cancelInvitation": "Zurückziehen"
+  },
+  "Pricing": {
+    "title": "Preise",
+    "subtitle": "Das Verzeichnis, Ihr Unternehmensprofil und Nachrichten sind kostenlos. Mit Pro ist Ihr Unternehmen in jeder Sprache lesbar.",
+    "interval": "Abrechnungszeitraum",
+    "intervals": {
+      "month": "Monatlich",
+      "year": "Jährlich"
+    },
+    "twoMonthsFree": "2 Monate gratis",
+    "recommended": "Empfohlen",
+    "forever": "dauerhaft",
+    "per": {
+      "month": "/ Monat",
+      "year": "/ Jahr"
+    },
+    "yearSaving": "Sie sparen {amount} pro Jahr gegenüber monatlicher Zahlung.",
+    "soon": "demnächst",
+    "notIncluded": "nicht enthalten",
+    "compareHint": "Beide Tarife sind mit ihren Leistungen aufgeführt.",
+    "plans": {
+      "free": {
+        "name": "Kostenlos",
+        "description": "Alles, um gefunden zu werden und Kontakt aufzunehmen."
+      },
+      "pro": {
+        "name": "Pro",
+        "description": "Erreichen Sie Käufer und Partner in jeder Sprache."
+      }
+    },
+    "rows": {
+      "directory": "Eintrag im öffentlichen Verzeichnis",
+      "profile": "Unternehmensprofil und Produkte",
+      "messaging": "Kontaktanfragen und Nachrichten",
+      "team": "Unbegrenzt viele Teammitglieder",
+      "requests": "{count} neue Kontaktanfragen pro Tag",
+      "translation": "Automatische Übersetzung in alle 9 Sprachen",
+      "ai": "KI-Suche und übersetzter Chat"
+    },
+    "cta": {
+      "free": "Kostenlos starten",
+      "yourCompanies": "Ihre Unternehmen",
+      "signup": "Registrieren und upgraden",
+      "upgrade": "Auf Pro upgraden",
+      "manage": "Tarif verwalten",
+      "choose": "Unternehmen wählen",
+      "soon": "Demnächst"
+    },
+    "notes": {
+      "vat": "Preise zzgl. MwSt., die beim Bezahlen hinzugefügt wird, wo sie anfällt.",
+      "cancel": "Jederzeit kündbar: Pro bleibt bis zum Ende des bezahlten Zeitraums aktiv.",
+      "free": "Profile, Produkte und Nachrichten bleiben erhalten, wenn Sie zum kostenlosen Tarif zurückkehren."
+    }
+  },
+  "Billing": {
+    "title": "Tarif und Abrechnung",
+    "backToDashboard": "Dashboard",
+    "ownersOnly": "Nur Inhaber des Unternehmens können Tarif und Abrechnung verwalten.",
+    "currentPlan": "Aktueller Tarif",
+    "plans": {
+      "free": "Kostenlos",
+      "pro": "Pro"
+    },
+    "cancelled": "Gekündigt",
+    "endsOn": "Pro bis {date}, danach der kostenlose Tarif.",
+    "billed": {
+      "month": "Monatliche Abrechnung",
+      "year": "Jährliche Abrechnung"
+    },
+    "paymentMethod": "{type} mit Endziffern {last4}",
+    "freeText": "Ihr Profil, Ihre Produkte und Nachrichten sind kostenlos.",
+    "pastDue": "Die letzte Zahlung ist fehlgeschlagen. Aktualisieren Sie Ihre Zahlungsmethode, damit Pro nicht gekündigt wird.",
+    "checkout": {
+      "processing": "Vielen Dank! Wir warten auf die Zahlungsbestätigung; Pro wird gleich aktiviert.",
+      "success": "Vielen Dank! Pro ist aktiv. Ihr Profil und Ihre Produkte werden in alle Sprachen übersetzt.",
+      "cancelled": "Der Bezahlvorgang wurde abgebrochen. Es wurde nichts berechnet."
+    },
+    "upgradeTitle": "Auf Pro upgraden",
+    "upgrade": "Weiter zur Zahlung",
+    "unavailable": "Abonnements sind bald verfügbar.",
+    "checkoutNote": "Die Zahlung wird sicher von Stripe abgewickelt. Die MwSt. wird hinzugefügt, wo sie anfällt; Sie können eine USt-IdNr. angeben.",
+    "manage": "Abrechnung verwalten",
+    "manageHint": "Zahlungsmethode oder Rechnungsdaten ändern, Rechnungen herunterladen oder kündigen – bei Stripe.",
+    "invoices": "Rechnungen",
+    "invoiceStatus": {
+      "open": "Unbezahlt",
+      "other": "Nicht bezahlt"
+    },
+    "viewInvoice": "Ansehen"
   }
 }

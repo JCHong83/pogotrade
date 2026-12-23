@@ -26,6 +26,12 @@ class CompanyPolicy
         return (bool) $company->roleOf($user)?->canEdit();
     }
 
+    /** Subscribe, change payment details, see invoices: owners. */
+    public function billing(User $user, Company $company): bool
+    {
+        return $company->roleOf($user) === CompanyRole::Owner;
+    }
+
     public function delete(User $user, Company $company): bool
     {
         return $company->roleOf($user) === CompanyRole::Owner;

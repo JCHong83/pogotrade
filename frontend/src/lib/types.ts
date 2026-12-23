@@ -52,6 +52,9 @@ export type EditableCompany = {
   published_at: string | null;
   verified: boolean;
   role: CompanyRole | null;
+  /** The company's plan and what it allows. */
+  plan: string;
+  features: { translation: boolean };
   products?: EditableProduct[];
 };
 
@@ -278,4 +281,49 @@ export type ReceivedInvitation = {
   role: CompanyRole;
   invited_by: string | null;
   expires_at: string;
+};
+
+export type BillingInterval = "month" | "year";
+
+/** A plan as shown on the pricing page (amounts in cents). */
+export type PlanInfo = {
+  key: string;
+  features: { translation: boolean };
+  limits: Record<"daily_requests" | "team_members" | "products", number | null>;
+  prices: Partial<Record<BillingInterval, { amount: number }>>;
+};
+
+export type Plans = {
+  data: PlanInfo[];
+  currency: string;
+  /** Subscriptions can be bought (Stripe is set up). */
+  available: boolean;
+};
+
+export type Invoice = {
+  id: string;
+  number: string | null;
+  date: string;
+  total: number;
+  currency: string;
+  status: string;
+  url: string | null;
+  pdf: string | null;
+};
+
+/** A company's subscription, for its owners. */
+export type Billing = {
+  company: { id: number; name: string };
+  plan: string;
+  available: boolean;
+  subscription: {
+    status: string;
+    interval: BillingInterval | null;
+    /** A payment failed; Stripe is retrying. */
+    past_due: boolean;
+    /** Cancelled: paid plan until this date. */
+    ends_at: string | null;
+  } | null;
+  payment_method: { type: string; last4: string } | null;
+  invoices: Invoice[];
 };

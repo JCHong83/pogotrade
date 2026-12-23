@@ -80,7 +80,7 @@ it('renews an open invitation instead of duplicating it and refuses current memb
 });
 
 it('applies the plan\'s team size', function () {
-    config(['plans.plans.free.team_members' => 2]);
+    config(['plans.plans.free.limits.team_members' => 2]);
     $this->actingAs($this->owner);
 
     $this->postJson(teamUrl('/invitations'), ['email' => 'a@example.com', 'role' => 'member'])->assertCreated();

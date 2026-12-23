@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { locales } from "@/i18n/routing";
 import { languageName } from "@/lib/regions";
 import type { StatusMap } from "@/lib/types";
@@ -33,6 +34,10 @@ type Props = {
   };
   /** Save the given values for one language. */
   onSave: (locale: string, values: Record<string, string>) => Promise<boolean>;
+  /** The plan translates saved originals into the other languages (Pro). */
+  autoTranslate: boolean;
+  /** Where to learn about / get Pro. */
+  upgradeHref: string;
 };
 
 /**
@@ -47,6 +52,8 @@ export function TranslatedForm({
   status,
   saver,
   onSave,
+  autoTranslate,
+  upgradeHref,
 }: Props) {
   const t = useTranslations("Manage.languages");
   const uiLocale = useLocale();
@@ -72,12 +79,21 @@ export function TranslatedForm({
 
       <Alert>
         {isSource
-          ? t("note.source")
+          ? t(autoTranslate ? "note.source" : "noteFree.source")
           : state === "machine"
             ? t("note.machine", { language: sourceName })
             : state === "edited"
               ? t("note.edited")
-              : t("note.missing", { language: sourceName })}
+              : t(autoTranslate ? "note.missing" : "noteFree.missing", { language: sourceName })}
+        {/* Without Pro, point to it where automatic translation would apply. */}
+        {!autoTranslate && (isSource || state === "missing") && (
+          <>
+            {" "}
+            <Link href={upgradeHref} className="font-medium underline underline-offset-4">
+              {t("seePro")}
+            </Link>
+          </>
+        )}
       </Alert>
 
       {/* key: reset the inputs when switching language */}
@@ -104,7 +120,7 @@ export function TranslatedForm({
           );
         })}
         <SaveRow pending={saver.pending} saved={saver.saved} formError={saver.formError} />
-        {!isSource && state === "edited" && (
+        {!isSource && state === "edited" && autoTranslate && (
           <Button
             type="button"
             variant="ghost"

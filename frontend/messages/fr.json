@@ -169,7 +169,12 @@
         "missing": "Pas encore traduit. Rédigez vous-même une traduction, ou elle apparaîtra ici après la traduction automatique depuis le {language}."
       },
       "original": "Original ({language})",
-      "useAutomatic": "Utiliser plutôt la traduction automatique"
+      "useAutomatic": "Utiliser plutôt la traduction automatique",
+      "noteFree": {
+        "source": "Ceci est votre texte original. Les visiteurs des autres langues le voient tel quel, sauf si vous ajoutez votre propre traduction.",
+        "missing": "Non traduit. Les visiteurs voient votre original en {language}. Rédigez vous-même une traduction, ou laissez Pro tout traduire automatiquement."
+      },
+      "seePro": "Découvrir Pro"
     },
     "products": {
       "empty": "Aucun produit pour l’instant. Ajoutez votre premier produit ci-dessous.",
@@ -401,7 +406,8 @@
     "teamHint": "Toute l'équipe voit la messagerie et peut répondre aux conversations. Les propriétaires et administrateurs modifient le profil et répondent aux demandes de contact.",
     "plan": "Formule",
     "plans": {
-      "free": "Gratuite"
+      "free": "Gratuite",
+      "pro": "Pro"
     },
     "usage": {
       "daily_requests": "Demandes de contact envoyées aujourd'hui",
@@ -410,7 +416,10 @@
     },
     "unlimited": "illimité",
     "usedOf": "{used} sur {limit}",
-    "plansSoon": "Des formules payantes avec traduction automatique, recherche par IA et plus encore arrivent bientôt. Votre profil et l'annuaire restent gratuits."
+    "upgrade": "Passer à Pro",
+    "manageBilling": "Gérer la facturation",
+    "seePlans": "Voir les formules",
+    "proPitch": "Pro traduit votre profil et vos produits dans les 9 langues et relève la limite quotidienne de demandes de contact."
   },
   "Team": {
     "title": "Équipe",
@@ -439,5 +448,94 @@
     "expired": "Expirée",
     "expires": "Expire le {date}",
     "cancelInvitation": "Annuler"
+  },
+  "Pricing": {
+    "title": "Tarifs",
+    "subtitle": "L'annuaire, votre profil d'entreprise et la messagerie sont gratuits. Pro rend votre entreprise lisible dans toutes les langues.",
+    "interval": "Période de facturation",
+    "intervals": {
+      "month": "Mensuel",
+      "year": "Annuel"
+    },
+    "twoMonthsFree": "2 mois offerts",
+    "recommended": "Recommandé",
+    "forever": "pour toujours",
+    "per": {
+      "month": "/ mois",
+      "year": "/ an"
+    },
+    "yearSaving": "Vous économisez {amount} par an par rapport à la facturation mensuelle.",
+    "soon": "bientôt",
+    "notIncluded": "non inclus",
+    "compareHint": "Les deux formules sont listées avec leur contenu.",
+    "plans": {
+      "free": {
+        "name": "Gratuite",
+        "description": "Tout ce qu'il faut pour être trouvé et prendre contact."
+      },
+      "pro": {
+        "name": "Pro",
+        "description": "Touchez acheteurs et partenaires dans toutes les langues."
+      }
+    },
+    "rows": {
+      "directory": "Présence dans l'annuaire public",
+      "profile": "Profil d'entreprise et produits",
+      "messaging": "Demandes de contact et messagerie",
+      "team": "Membres d'équipe illimités",
+      "requests": "{count} nouvelles demandes de contact par jour",
+      "translation": "Traduction automatique dans les 9 langues",
+      "ai": "Recherche IA et chat traduit"
+    },
+    "cta": {
+      "free": "Commencer gratuitement",
+      "yourCompanies": "Vos entreprises",
+      "signup": "S'inscrire pour passer à Pro",
+      "upgrade": "Passer à Pro",
+      "manage": "Gérer votre formule",
+      "choose": "Choisissez une entreprise",
+      "soon": "Bientôt disponible"
+    },
+    "notes": {
+      "vat": "Prix hors TVA ; la TVA est ajoutée au paiement lorsqu'elle s'applique.",
+      "cancel": "Résiliable à tout moment : Pro reste actif jusqu'à la fin de la période payée.",
+      "free": "Profils, produits et messages sont conservés si vous revenez à la formule gratuite."
+    }
+  },
+  "Billing": {
+    "title": "Formule et facturation",
+    "backToDashboard": "Tableau de bord",
+    "ownersOnly": "Seuls les propriétaires de l'entreprise peuvent gérer la formule et la facturation.",
+    "currentPlan": "Formule actuelle",
+    "plans": {
+      "free": "Gratuite",
+      "pro": "Pro"
+    },
+    "cancelled": "Résiliée",
+    "endsOn": "Pro jusqu'au {date}, puis la formule gratuite.",
+    "billed": {
+      "month": "Facturation mensuelle",
+      "year": "Facturation annuelle"
+    },
+    "paymentMethod": "{type} se terminant par {last4}",
+    "freeText": "Votre profil, vos produits et la messagerie sont gratuits.",
+    "pastDue": "Le dernier paiement a échoué. Mettez à jour votre moyen de paiement pour que Pro ne soit pas résilié.",
+    "checkout": {
+      "processing": "Merci ! Nous attendons la confirmation du paiement ; Pro s'active dans un instant.",
+      "success": "Merci ! Pro est actif. Votre profil et vos produits sont en cours de traduction dans toutes les langues.",
+      "cancelled": "Le paiement a été annulé. Rien n'a été débité."
+    },
+    "upgradeTitle": "Passer à Pro",
+    "upgrade": "Continuer vers le paiement",
+    "unavailable": "Les abonnements ouvrent bientôt.",
+    "checkoutNote": "Le paiement est traité en toute sécurité par Stripe. La TVA est ajoutée lorsqu'elle s'applique ; vous pouvez saisir un numéro de TVA.",
+    "manage": "Gérer la facturation",
+    "manageHint": "Modifier le moyen de paiement ou les coordonnées de facturation, télécharger les factures ou résilier, sur Stripe.",
+    "invoices": "Factures",
+    "invoiceStatus": {
+      "open": "Impayée",
+      "other": "Non payée"
+    },
+    "viewInvoice": "Voir"
   }
 }

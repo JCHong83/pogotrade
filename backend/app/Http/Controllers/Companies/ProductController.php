@@ -4,10 +4,10 @@ namespace App\Http\Controllers\Companies;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Companies\EditableProductResource;
-use App\Jobs\TranslateFields;
 use App\Media\ImageStore;
 use App\Models\Company;
 use App\Models\Product;
+use App\Translation\AutoTranslate;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Gate;
@@ -36,7 +36,7 @@ class ProductController extends Controller
         $product->assignSlug();
         $product->save();
 
-        TranslateFields::dispatch($product, $toTranslate);
+        AutoTranslate::after($product, $toTranslate);
 
         return new EditableProductResource($product->refresh()->load('images'));
     }
@@ -77,9 +77,7 @@ class ProductController extends Controller
 
         $product->save();
 
-        if ($toTranslate) {
-            TranslateFields::dispatch($product, $toTranslate);
-        }
+        AutoTranslate::after($product, $toTranslate);
 
         return new EditableProductResource($product->refresh()->load('images'));
     }

@@ -169,7 +169,12 @@
         "missing": "Non ancora tradotto. Scrivi tu una traduzione, oppure comparirà qui dopo la traduzione automatica (originale: {language})."
       },
       "original": "Originale ({language})",
-      "useAutomatic": "Usa la traduzione automatica"
+      "useAutomatic": "Usa la traduzione automatica",
+      "noteFree": {
+        "source": "Questo è il tuo testo originale. I visitatori nelle altre lingue lo vedono così com'è, a meno che tu non aggiunga una tua traduzione.",
+        "missing": "Non tradotto. I visitatori vedono l'originale in {language}. Scrivi tu una traduzione, oppure lascia che Pro traduca tutto automaticamente."
+      },
+      "seePro": "Scopri Pro"
     },
     "products": {
       "empty": "Ancora nessun prodotto. Aggiungi il primo qui sotto.",
@@ -401,7 +406,8 @@
     "teamHint": "Tutto il team vede i messaggi e può rispondere nelle conversazioni. Proprietari e amministratori modificano il profilo e rispondono alle richieste di contatto.",
     "plan": "Piano",
     "plans": {
-      "free": "Gratuito"
+      "free": "Gratuito",
+      "pro": "Pro"
     },
     "usage": {
       "daily_requests": "Richieste di contatto inviate oggi",
@@ -410,7 +416,10 @@
     },
     "unlimited": "illimitati",
     "usedOf": "{used} su {limit}",
-    "plansSoon": "Presto arriveranno piani a pagamento con traduzione automatica, ricerca con IA e altro. Il tuo profilo e la directory restano gratuiti."
+    "upgrade": "Passa a Pro",
+    "manageBilling": "Gestisci fatturazione",
+    "seePlans": "Vedi i piani",
+    "proPitch": "Pro traduce il profilo e i prodotti in tutte le 9 lingue e aumenta il limite giornaliero di richieste di contatto."
   },
   "Team": {
     "title": "Team",
@@ -439,5 +448,94 @@
     "expired": "Scaduto",
     "expires": "Scade il {date}",
     "cancelInvitation": "Annulla"
+  },
+  "Pricing": {
+    "title": "Prezzi",
+    "subtitle": "La directory, il profilo aziendale e i messaggi sono gratuiti. Pro rende la tua azienda leggibile in ogni lingua.",
+    "interval": "Periodo di fatturazione",
+    "intervals": {
+      "month": "Mensile",
+      "year": "Annuale"
+    },
+    "twoMonthsFree": "2 mesi gratis",
+    "recommended": "Consigliato",
+    "forever": "per sempre",
+    "per": {
+      "month": "/ mese",
+      "year": "/ anno"
+    },
+    "yearSaving": "Risparmi {amount} all'anno rispetto alla fatturazione mensile.",
+    "soon": "in arrivo",
+    "notIncluded": "non incluso",
+    "compareHint": "Entrambi i piani sono elencati con ciò che includono.",
+    "plans": {
+      "free": {
+        "name": "Gratuito",
+        "description": "Tutto ciò che serve per farti trovare e metterti in contatto."
+      },
+      "pro": {
+        "name": "Pro",
+        "description": "Raggiungi acquirenti e partner in ogni lingua."
+      }
+    },
+    "rows": {
+      "directory": "Presenza nella directory pubblica",
+      "profile": "Profilo aziendale e prodotti",
+      "messaging": "Richieste di contatto e messaggi",
+      "team": "Membri del team illimitati",
+      "requests": "{count} nuove richieste di contatto al giorno",
+      "translation": "Traduzione automatica in tutte le 9 lingue",
+      "ai": "Ricerca con IA e chat tradotta"
+    },
+    "cta": {
+      "free": "Inizia gratis",
+      "yourCompanies": "Le tue aziende",
+      "signup": "Registrati per passare a Pro",
+      "upgrade": "Passa a Pro",
+      "manage": "Gestisci il piano",
+      "choose": "Scegli un'azienda",
+      "soon": "In arrivo"
+    },
+    "notes": {
+      "vat": "Prezzi IVA esclusa; l'IVA viene aggiunta al pagamento quando dovuta.",
+      "cancel": "Disdici quando vuoi: Pro resta attivo fino alla fine del periodo pagato.",
+      "free": "Profili, prodotti e messaggi restano se torni al piano gratuito."
+    }
+  },
+  "Billing": {
+    "title": "Piano e fatturazione",
+    "backToDashboard": "Dashboard",
+    "ownersOnly": "Solo i proprietari dell'azienda possono gestire piano e fatturazione.",
+    "currentPlan": "Piano attuale",
+    "plans": {
+      "free": "Gratuito",
+      "pro": "Pro"
+    },
+    "cancelled": "Disdetto",
+    "endsOn": "Pro fino al {date}, poi il piano gratuito.",
+    "billed": {
+      "month": "Fatturazione mensile",
+      "year": "Fatturazione annuale"
+    },
+    "paymentMethod": "{type} che termina con {last4}",
+    "freeText": "Il profilo, i prodotti e i messaggi sono gratuiti.",
+    "pastDue": "L'ultimo pagamento non è riuscito. Aggiorna il metodo di pagamento perché Pro non venga disdetto.",
+    "checkout": {
+      "processing": "Grazie! Stiamo aspettando la conferma del pagamento; Pro si attiva tra un attimo.",
+      "success": "Grazie! Pro è attivo. Il profilo e i prodotti vengono tradotti in tutte le lingue.",
+      "cancelled": "Il pagamento è stato annullato. Non è stato addebitato nulla."
+    },
+    "upgradeTitle": "Passa a Pro",
+    "upgrade": "Procedi al pagamento",
+    "unavailable": "Gli abbonamenti apriranno presto.",
+    "checkoutNote": "Il pagamento è gestito in modo sicuro da Stripe. L'IVA viene aggiunta quando dovuta; puoi inserire una partita IVA.",
+    "manage": "Gestisci fatturazione",
+    "manageHint": "Cambia metodo di pagamento o dati di fatturazione, scarica le fatture o disdici, su Stripe.",
+    "invoices": "Fatture",
+    "invoiceStatus": {
+      "open": "Da pagare",
+      "other": "Non pagata"
+    },
+    "viewInvoice": "Vedi"
   }
 }

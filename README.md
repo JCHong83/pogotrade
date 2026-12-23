@@ -34,6 +34,14 @@ cd frontend && pnpm dev
 After changing `backend/.env`, restart the long-running workers so they read it:
 `docker compose restart queue reverb`.
 
+## Billing (Stripe)
+
+Subscriptions use Laravel Cashier; until `STRIPE_SECRET` and the two Pro price ids are set in
+`backend/.env`, the pricing page shows Pro as "coming soon". To try checkout locally, use Stripe
+test keys and forward webhooks with the Stripe CLI:
+`stripe listen --forward-to localhost:8000/stripe/webhook` (put the printed secret in
+`STRIPE_WEBHOOK_SECRET`). Plans and prices: `backend/config/plans.php`.
+
 ## Development accounts
 
 After `make artisan c="db:seed"` (password `password` for both):
