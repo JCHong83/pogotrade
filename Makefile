@@ -13,6 +13,7 @@ setup:         ## First-time setup: env file, dependencies, key, migrations
 	docker compose run --rm backend php artisan key:generate
 	docker compose up -d
 	$(BACKEND) php artisan migrate
+	$(MAKE) reindex
 	cd frontend && pnpm install
 artisan:
 	$(BACKEND) php artisan $(c)
@@ -20,6 +21,9 @@ composer:
 	$(BACKEND) composer $(c)
 shell:
 	$(BACKEND) bash
+reindex:       ## Apply search index settings and re-index all companies
+	$(BACKEND) php artisan scout:sync-index-settings
+	$(BACKEND) php artisan scout:import "App\\Models\\Company"
 check:         ## Check database, Redis, Meilisearch, queue and email
 	$(BACKEND) php artisan app:check-services
 test:          ## Backend tests + frontend checks
@@ -30,4 +34,4 @@ lint:          ## All linters and static analysis
 	$(BACKEND) composer analyse
 	cd frontend && pnpm lint && pnpm format:check
 
-.PHONY: up down setup artisan composer shell check test lint
+.PHONY: up down setup artisan composer shell reindex check test lint

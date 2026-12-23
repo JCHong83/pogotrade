@@ -43,8 +43,17 @@ jobs:
         ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U pogo" --health-interval 5s --health-retries 10
+      # The directory tests search a real index, as in production.
+      meilisearch:
+        image: getmeili/meilisearch:v1.15
+        env:
+          MEILI_MASTER_KEY: masterKey
+          MEILI_NO_ANALYTICS: "true"
+        ports: ["7700:7700"]
     env:
       DB_HOST: 127.0.0.1
+      MEILISEARCH_HOST: http://127.0.0.1:7700
+      MEILISEARCH_KEY: masterKey
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2

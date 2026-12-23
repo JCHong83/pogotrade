@@ -52,7 +52,7 @@ class TranslateFields implements ShouldQueue
 
         // 2. Apply the results to the current row, locked, so edits saved while
         //    the service was working (new original text, corrections) are kept.
-        DB::transaction(function () use ($targets, $results) {
+        $updated = DB::transaction(function () use ($targets, $results) {
             $current = $this->model->newQuery()->lockForUpdate()->find($this->model->getKey());
             if (! $current) {
                 return;
@@ -69,6 +69,12 @@ class TranslateFields implements ShouldQueue
             }
 
             $current->saveQuietly();
+
+            return $current;
         });
+
+        // Saved quietly (no events): update the directory search with the new languages.
+        $company = $updated instanceof Product ? $updated->company : $updated;
+        $company?->searchable();
     }
 }

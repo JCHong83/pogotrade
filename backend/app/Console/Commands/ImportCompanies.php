@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Imports\CompanyImporter;
+use App\Models\Company;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use SplFileObject;
@@ -44,7 +45,11 @@ class ImportCompanies extends Command
 
         $file = new SplFileObject($path);
         $inBatch = 0;
+        $changed = [];
         DB::beginTransaction();
+
+        // Search is updated in bulk per batch rather than once per saved company.
+        Company::disableSearchSyncing();
 
         try {
             foreach ($file as $index => $line) {
@@ -60,6 +65,9 @@ class ImportCompanies extends Command
                     : ['result' => 'invalid', 'errors' => ['line' => ['Not a JSON object.']]];
 
                 $counts[$outcome['result']]++;
+                if (in_array($outcome['result'], ['created', 'updated'], true) && isset($outcome['company'])) {
+                    $changed[] = $outcome['company']->id;
+                }
 
                 if ($outcome['result'] === 'invalid') {
                     $errors = $outcome['errors'] ?? [];
@@ -73,16 +81,24 @@ class ImportCompanies extends Command
 
                 if (++$inBatch >= self::BATCH && ! $dryRun) {
                     DB::commit();
+                    $this->index($changed);
+                    $changed = [];
                     DB::beginTransaction();
                     $inBatch = 0;
                 }
             }
 
-            $dryRun ? DB::rollBack() : DB::commit();
+            if ($dryRun) {
+                DB::rollBack();
+            } else {
+                DB::commit();
+                $this->index($changed);
+            }
         } catch (Throwable $e) {
             DB::rollBack();
             throw $e;
         } finally {
+            Company::enableSearchSyncing();
             if ($errorLog) {
                 fclose($errorLog);
             }
@@ -96,5 +112,18 @@ class ImportCompanies extends Command
         }
 
         return self::SUCCESS;
+    }
+
+    /** @param  list<int>  $ids */
+    private function index(array $ids): void
+    {
+        if ($ids === []) {
+            return;
+        }
+
+        Company::enableSearchSyncing();
+        $companies = Company::with('products')->whereIn('id', $ids)->get()->filter->shouldBeSearchable()->values();
+        (new Company)->queueMakeSearchable($companies); // one request per batch
+        Company::disableSearchSyncing();
     }
 }

@@ -32,6 +32,10 @@
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="TRANSLATION_DRIVER" value="fake"/>
+        <!-- Search is off in tests, except where a test turns it on (tests/Feature/Directory). -->
+        <env name="SCOUT_DRIVER" value="null"/>
+        <env name="SCOUT_PREFIX" value="testing_"/>
+        <env name="SCOUT_QUEUE" value="false"/>
         <env name="MEDIA_DISK" value="public"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
     </php>

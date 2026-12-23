@@ -7,7 +7,7 @@ Pogo Trade is a web app for companies in Korea and Europe that need to gain visi
 - **A large directory from day one.** Publicly available company data is collected and imported, so every country and sector has a deep list of companies before any company signs up.
 - **The directory is public and free:** browsing company profiles, search and filters need no account and no subscription.
 - **Companies claim their profile.** When a company signs up, it finds the profile already built from public data, takes it over and continues from there (corrects the details, adds its products). Claiming and maintaining a profile is free.
-- **Subscriptions are for advanced features**, chosen when a company needs them: AI search, AI real-time translated chat, and others to be defined.
+- **Subscriptions are for advanced features**, chosen when a company needs them: automatic translation of the profile into all languages, AI search, AI real-time translated chat, and others to be defined.
 
 ### Structure
 
@@ -146,14 +146,15 @@ The tech stack is:
 
 ### Phase 4 — Directory, Search & Filtering (Week 5–6) — public and free, no account needed
 
-- [ ] Index companies and products in Meilisearch via Laravel Scout, sized for a large imported directory (hundreds of thousands of profiles; bulk re-indexing after imports)
-- [ ] Ranking: claimed and more complete profiles first (they have products, logos, translations)
-- [ ] Browsable, indexable directory pages per country and per sector (SEO entry points for the imported profiles)
-- [ ] **Companies list page**
-  - [ ] Full-text search in all 9 languages (one index per locale, or localized fields per document)
-  - [ ] Taxonomy (industries, categories) translated, so filters display in the user's language
-  - [ ] Filters: country, industry, company size, product category, verified
-  - [ ] Sorting, pagination, URL-synced filter state
+- [x] Index companies in Meilisearch via Laravel Scout: one document per published company, with its texts in every language and its products' names and categories; re-indexed on edits, product changes, translations and claims; bulk-indexed per batch on import (`make reindex` rebuilds everything)
+- [x] Ranking: relevance first, then profile completeness (claimed, description, logo, products…), so claimed and fuller profiles come first
+- [x] **Companies list page** (`/companies`, server-rendered, mobile-first: collapsible filters on phones, sidebar on desktop)
+  - [x] Full-text search in all 9 languages (localized fields per document, language-aware tokenizing incl. Korean), typo-tolerant
+  - [x] Taxonomy translated, so filters display in the user's language
+  - [x] Filters: country, sector (matches a company's own sector or its products' categories), company size, verified; counts per option
+  - [x] Sorting (best match / recommended, name, newest), pagination, URL-synced filter state
+- [~] Indexable directory views per country and sector (`/companies?country=DE&sector=electronics` gets its own title, canonical URL and hreflang; other searches are `noindex`). Per-locale sitemaps listing them come with Phase 9
+- [ ] Cross-language matching (an Italian-only profile isn't found by a German search): comes with the paid features below, automatic profile translation and AI search
 - [ ] Featured / promoted companies slot (tied to subscription, later)
 
 ### Phase 5 — Contact & Communication (Week 6–8)
@@ -181,7 +182,7 @@ The tech stack is:
 - [ ] **Pricing and Subscription page** (public, plan comparison): the directory, a claimed profile and products stay free; plans unlock advanced features
 - [ ] Checkout + billing portal (Laravel Cashier for Stripe; Stripe Checkout and invoices localized to the customer's language)
 - [ ] Webhooks: activation, renewal, cancellation, failed payment
-- [ ] Feature gating middleware based on plan limits
+- [ ] Feature gating middleware based on plan limits (first: automatic profile translation, see Paid Features)
 - [ ] Invoices / receipts (VAT handling for EU, Korean tax invoice if required)
 
 ### Phase 8 — Admin Dashboard (Week 10–11)
@@ -209,9 +210,10 @@ The tech stack is:
 - [ ] Deployment: Laravel on Forge / Cloud, Next.js on Vercel; backups for DB and storage
 - [ ] Import the initial directory (all target countries and sectors) before public launch
 
-### Paid Features (after launch, to be detailed)
+### Paid Features (later in development, to be detailed)
 
-- AI search: natural-language lead search across the directory ("cosmetics OEMs in Korea that export to the EU")
+- Automatic multilingual profile: the profile and products machine-translated into all 9 languages, so the company is found and read in every language. The translation pipeline already exists (Phase 3: DeepL job, corrections never overwritten, `--translate` on import); it runs for every company today and will be gated by plan when subscriptions arrive (Phase 7)
+- AI search: natural-language, multilingual lead search across the directory ("cosmetics OEMs in Korea that export to the EU"), also matching profiles written in other languages
 - AI real-time translated chat between companies
 - Further advanced features to define with the first paying companies
 

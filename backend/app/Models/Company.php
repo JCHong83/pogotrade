@@ -15,18 +15,21 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
+use Laravel\Scout\Searchable;
 
 /**
  * @property CompanyStatus $status
  * @property CompanyOrigin $origin
+ * @property ?Carbon $published_at
  * @property ?CompanySize $size
  * @property array<string, array<string, string>>|null $translation_status
  */
 class Company extends Model
 {
     /** @use HasFactory<CompanyFactory> */
-    use HasFactory, HasMachineTranslations;
+    use HasFactory, HasMachineTranslations, Searchable;
 
     /** Slugs that would collide with app routes. */
     public const RESERVED_SLUGS = ['new', 'edit', 'search', 'manage'];
@@ -130,6 +133,70 @@ class Company extends Model
         $role = $this->members()->whereKey($user->getKey())->first()?->getRelationValue('pivot')?->getAttribute('role');
 
         return $role ? CompanyRole::from($role) : null;
+    }
+
+    /**
+     * How complete the profile is, 0–100: ranks the directory (claimed, filled-in
+     * profiles first) and will feed the dashboard's completeness score.
+     */
+    public function completeness(): int
+    {
+        $source = $this->source_locale;
+        $products = $this->relationLoaded('products') ? $this->products->count() : $this->products()->count();
+
+        return ($this->isClaimed() ? 40 : 0)
+            + ($this->getTranslation('description', $source, false) ? 15 : 0)
+            + ($this->getTranslation('tagline', $source, false) ? 5 : 0)
+            + ($this->logo_path ? 15 : 0)
+            + ($products > 0 ? 15 : 0)
+            + ($this->website ? 5 : 0)
+            + ($this->city ? 5 : 0);
+    }
+
+    public function shouldBeSearchable(): bool
+    {
+        return $this->isPublished();
+    }
+
+    /** @return array<string, mixed> */
+    public function toSearchableArray(): array
+    {
+        $this->loadMissing('products');
+
+        $document = [
+            'id' => $this->id,
+            'name' => $this->name,
+            'name_sort' => Str::lower(Str::ascii($this->name)) ?: Str::lower($this->name),
+            'city' => $this->city,
+            'country' => $this->country,
+            'sector' => $this->sector,
+            // Active in: its own sector and its products' categories.
+            'sectors' => $this->products->pluck('sector')->push($this->sector)->filter()->unique()->values()->all(),
+            'size' => $this->size?->value,
+            'verified' => $this->verified_at !== null,
+            'claimed' => $this->isClaimed(),
+            'rank' => $this->completeness(),
+            'published_at' => $this->published_at?->getTimestamp(),
+            // Product names in every language they exist in.
+            'products' => $this->products->flatMap(fn (Product $p) => array_values($p->getTranslations('name')))->unique()->values()->all(),
+        ];
+
+        foreach (['tagline', 'description'] as $field) {
+            foreach ($this->getTranslations($field) as $locale => $text) {
+                $document["{$field}_{$locale}"] = $text;
+            }
+        }
+
+        return $document;
+    }
+
+    /**
+     * @param  Builder<Company>  $query
+     * @return Builder<Company>
+     */
+    protected function makeAllSearchableUsing(Builder $query): Builder
+    {
+        return $query->with('products');
     }
 
     public function isPublished(): bool

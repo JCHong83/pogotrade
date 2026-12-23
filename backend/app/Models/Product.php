@@ -24,6 +24,13 @@ class Product extends Model
 
     protected $fillable = ['sector', 'position'];
 
+    /**
+     * The company's search document includes its products: re-index it on changes.
+     *
+     * @var list<string>
+     */
+    protected $touches = ['company'];
+
     protected function casts(): array
     {
         return ['translation_status' => 'array'];

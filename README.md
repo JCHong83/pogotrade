@@ -43,6 +43,7 @@ Emails (verification, password reset) land in Mailpit.
 ```sh
 make up / make down
 make check          # database, Redis, Meilisearch, queue → email (see Mailpit)
+make reindex        # apply search settings and re-index all companies
 make artisan c="migrate"
 make composer c="require vendor/package"
 make test           # Pest tests + frontend i18n/type checks

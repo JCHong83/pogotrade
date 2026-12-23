@@ -104,3 +104,28 @@ export type ClaimInfo = {
   /** They have a request waiting for review. */
   pending: boolean;
 };
+
+/** A company as a directory search result. */
+export type DirectoryCompany = {
+  slug: string;
+  name: string;
+  tagline: string | null;
+  country: string;
+  city: string | null;
+  sector: { key: string; label: string };
+  size: string | null;
+  logo: LogoUrls;
+  verified: boolean;
+  claimed: boolean;
+  products_count: number;
+};
+
+/** Counts per filter option: group -> value -> count. */
+export type DirectoryFacets = Record<"country" | "sector" | "size", Record<string, number>>;
+
+export type DirectoryResults = {
+  data: DirectoryCompany[];
+  meta: { total: number; page: number; per_page: number; last_page: number };
+  /** Null when the search engine can't count (filters then show without numbers). */
+  facets: DirectoryFacets | null;
+};

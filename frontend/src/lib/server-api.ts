@@ -1,19 +1,24 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import type { PublicCompany, PublicProduct } from "./types";
+import type { DirectoryParams } from "./directory";
+import type { DirectoryResults, PublicCompany, PublicProduct, Taxonomy } from "./types";
 
 const BACKEND = process.env.BACKEND_URL ?? "http://localhost:8000";
 
 /** Cache tag for everything shown on a company's public pages. */
 export const companyTag = (slug: string) => `company:${slug}`;
 
-async function get<T>(path: string, locale: string): Promise<T | null> {
+async function request<T>(path: string, locale: string): Promise<T | null> {
   const response = await fetch(`${BACKEND}/api/v1${path}`, {
     headers: { Accept: "application/json", "Accept-Language": locale },
   });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`API ${path} failed: ${response.status}`);
-  return ((await response.json()) as { data: T }).data;
+  return (await response.json()) as T;
+}
+
+async function get<T>(path: string, locale: string): Promise<T | null> {
+  return (await request<{ data: T }>(path, locale))?.data ?? null;
 }
 
 export async function getCompany(slug: string, locale: string) {
@@ -31,4 +36,29 @@ export async function getProduct(slug: string, productSlug: string, locale: stri
     `/companies/${encodeURIComponent(slug)}/products/${encodeURIComponent(productSlug)}`,
     locale,
   );
+}
+
+/** Sector labels, countries and sizes in one language. */
+export async function getTaxonomy(locale: string) {
+  "use cache";
+  cacheLife("hours");
+  return (await request<Taxonomy>("/taxonomy", locale))!;
+}
+
+/** One page of directory results. Cached briefly: imports and edits show up within minutes. */
+export async function searchDirectory(params: DirectoryParams, locale: string) {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("directory");
+
+  const query = new URLSearchParams();
+  if (params.q) query.set("q", params.q);
+  for (const key of ["country", "sector", "size"] as const) {
+    for (const value of params[key]) query.append(`${key}[]`, value);
+  }
+  if (params.verified) query.set("verified", "1");
+  if (params.sort) query.set("sort", params.sort);
+  query.set("page", String(params.page));
+
+  return (await request<DirectoryResults>(`/companies?${query}`, locale))!;
 }

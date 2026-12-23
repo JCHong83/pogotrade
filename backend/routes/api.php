@@ -8,6 +8,7 @@ use App\Http\Controllers\Auth\SessionController;
 use App\Http\Controllers\Companies\ClaimController;
 use App\Http\Controllers\Companies\CompanyController;
 use App\Http\Controllers\Companies\CompanyLogoController;
+use App\Http\Controllers\Companies\DirectoryController;
 use App\Http\Controllers\Companies\ProductController;
 use App\Http\Controllers\Companies\ProductImageController;
 use App\Http\Controllers\Companies\PublicCompanyController;
@@ -37,6 +38,7 @@ Route::prefix('v1')->group(function () {
 
     // Public directory data
     Route::get('/taxonomy', TaxonomyController::class);
+    Route::get('/companies', DirectoryController::class)->middleware('throttle:120,1');
     Route::get('/companies/{slug}', [PublicCompanyController::class, 'show']);
     Route::get('/companies/{slug}/products/{productSlug}', [PublicCompanyController::class, 'product']);
 
