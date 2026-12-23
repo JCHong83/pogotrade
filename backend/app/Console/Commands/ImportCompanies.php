@@ -98,9 +98,13 @@ class ImportCompanies extends Command
                     }
                 }
 
-                if (++$inBatch >= self::BATCH && ! $dryRun) {
-                    DB::commit();
-                    $this->index($changed);
+                if (++$inBatch >= self::BATCH) {
+                    // A dry run is undone batch by batch: one transaction for a whole large
+                    // file holds every pending after-commit callback in memory.
+                    $dryRun ? DB::rollBack() : DB::commit();
+                    if (! $dryRun) {
+                        $this->index($changed);
+                    }
                     $changed = [];
                     DB::beginTransaction();
                     $inBatch = 0;

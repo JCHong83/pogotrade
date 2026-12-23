@@ -9,6 +9,9 @@
 return [
 
     'sources' => [
+        // CC0 (public domain): any use allowed. Company items only, no people. Each
+        // profile links to its Wikidata item; descriptions are built from its facts.
+        'wikidata' => ['name' => 'Wikidata', 'url' => 'https://www.wikidata.org'],
         // 'kr-ftc' => ['name' => 'Korea Fair Trade Commission business register', 'url' => 'https://www.ftc.go.kr'],
     ],
 
