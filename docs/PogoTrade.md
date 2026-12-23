@@ -222,6 +222,47 @@ Plans (decided December 2026): **Free** and **Pro**, €29 a month or €290 a y
   - [ ] Accounts and infrastructure set up, first deploy, backups restored once
 - [ ] Import the initial directory (all target countries and sectors) before public launch
 
+### Phase 11 — Pre-launch Review (Week 13–14)
+
+A full pass over everything built so far, before real companies and their data arrive. Findings are fixed in this phase or written down with a decision; each part ends with a short report in `docs/reviews/`.
+
+**Development code check**
+
+- [ ] Code review of the whole codebase, backend and frontend, phase by phase: correctness, edge cases, error handling, dead code, duplication
+- [ ] Authorization on every API route and Filament resource: policies, company membership and roles (owner / admin / member), Pro gating, suspended companies, unverified emails
+- [ ] Input validation and limits on every endpoint (lengths, file types and sizes, pagination caps), and rate limits on public and costly endpoints (signup, login, contact, removal requests, translation, export)
+- [ ] Database: indexes for the directory, search and inbox queries, N+1 queries, migrations safe to run on production data
+- [ ] Queues and scheduled jobs: retries, failures, idempotency (Stripe webhooks, emails, translation, search indexing)
+- [ ] Test coverage gaps filled: Pest for every endpoint and policy, Playwright for contact and messaging, claiming, team invitations, checkout and billing portal (Stripe test mode)
+- [ ] Dependencies: `composer audit`, `pnpm audit`, outdated packages updated, the ignored Filament advisory re-checked
+- [ ] Performance: production build size, Lighthouse on landing, directory and company pages (mobile), API response times under realistic data volume after the initial import
+- [ ] `make test`, `make lint` and `make e2e` green on a production-like staging environment
+
+**Manual check of the UI and logic in the browser**
+
+- [ ] Walk every page on a phone (first) and a desktop, in light and dark mode: layout, overflow, long names and texts, empty, loading and error states
+- [ ] All 9 languages: untranslated or cut-off text, Korean line breaking, dates, numbers and prices per locale, emails in the recipient's language
+- [ ] Each role end to end with separate accounts: visitor, new user, company owner, admin, member, invited user, Pro and Free company, platform admin
+- [ ] Key flows by hand: signup and verification, password reset, create / claim / publish a company, products and images, directory search and filters, contact request and conversation (live updates, attachments), team invitations, upgrade, cancel and resume Pro, removal request, data download, account deletion
+- [ ] Admin dashboard: verify, suspend and reinstate, reports, claims, removal requests, imports, and what the affected users see afterwards
+- [ ] Emails in Mailpit: every notification, its links, language and look in common mail clients
+- [ ] Accessibility: keyboard only, screen reader labels, focus, contrast, zoom to 200%
+- [ ] SEO in practice: titles, descriptions, social previews, sitemaps, noindex on private pages
+- [ ] Every issue found is logged, fixed or deliberately deferred, and re-checked
+
+**Security check against GDPR (and PIPA) rules**
+
+- [ ] Record of processing: every kind of personal data (accounts, company contacts, messages, attachments, removal requests, logs, analytics), its purpose, legal basis, where it is stored and for how long; matched against the privacy policy
+- [ ] Data minimisation and retention: delete or anonymise what is no longer needed (expired invitations, closed removal requests, old sessions, logs, failed jobs, backups' age); schedule the cleanups
+- [ ] Data subject rights work in practice: access and portability (export complete?), erasure (account deletion removes everything it should, including files, search index, caches, sessions; what remains and why), correction, objection, and handling requests sent by email
+- [ ] Imported company data: lawful basis (legitimate interest assessment), only business data, source shown, removal honoured on re-import; PIPA notice for Korean data
+- [ ] Processors and transfers: list with DPAs (hosting, database, storage, email, Stripe, DeepL, Meilisearch, Sentry, Plausible), EU regions where possible, transfer safeguards for Korea and the US
+- [ ] Security of processing: HTTPS and HSTS, secure cookies, CSRF, security headers (CSP, frame, referrer), password hashing and policy, session expiry, encryption at rest, private files only through signed URLs, secrets out of the repository, least-privilege access to servers, database and admin panel
+- [ ] Common attacks tested: access to other companies' data (IDOR), XSS in profiles, messages and Markdown, file upload abuse, account enumeration, brute force, open redirects, SSRF via website URLs
+- [ ] No personal data in logs, Sentry, analytics or URLs
+- [ ] Breach response: who does what, the 72-hour notification to the authority, informing users; contact for the data protection officer or representative
+- [ ] Cookies: only strictly necessary ones, so no consent banner is needed; re-checked if analytics or embeds change
+
 ### Paid Features (later in development, to be detailed)
 
 - Automatic multilingual profile: the profile and products machine-translated into all 9 languages, so the company is found and read in every language. The translation pipeline already exists (Phase 3: DeepL job, corrections never overwritten, `--translate` on import); part of Pro since Phase 7
