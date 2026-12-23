@@ -10,7 +10,8 @@
     "signup": "Zarejestruj się",
     "openMenu": "Otwórz menu",
     "closeMenu": "Zamknij menu",
-    "logout": "Wyloguj się"
+    "logout": "Wyloguj się",
+    "inbox": "Wiadomości"
   },
   "Home": {
     "headline": "Znajdź partnerów i klientów między Koreą a Europą",
@@ -106,7 +107,6 @@
     "viewPage": "Zobacz stronę publiczną",
     "publish": "Opublikuj",
     "unpublish": "Cofnij publikację",
-    "contactPrivate": "Niewidoczne na stronie publicznej. Pogo Trade używa tych danych, aby się z Tobą skontaktować.",
     "status": {
       "draft": "Wersja robocza",
       "published": "Opublikowano"
@@ -179,7 +179,9 @@
       "texts": "Nazwa i opis",
       "delete": "Usuń produkt",
       "confirmDelete": "Usunąć ten produkt? Tej operacji nie można cofnąć."
-    }
+    },
+    "contactVisibility": "Twój adres jest widoczny w profilu publicznym. E-mail i telefon pojawiają się, gdy odwiedzający o nie poprosi – jeśli zezwolisz na to poniżej.",
+    "showContact": "Pokazuj e-mail i telefon w naszym profilu publicznym"
   },
   "Company": {
     "machineTranslated": "Przetłumaczono automatycznie z języka: {language}",
@@ -192,7 +194,14 @@
     "byCompany": "Od <company>{name}</company>",
     "claimTitle": "To Twoja firma?",
     "claimText": "Ten profil utworzono na podstawie publicznie dostępnych informacji. Przejmij go bezpłatnie, aby zaktualizować dane i dodać swoje produkty.",
-    "claimAction": "Przejmij profil tej firmy"
+    "claimAction": "Przejmij profil tej firmy",
+    "contactTitle": "Kontakt",
+    "sendMessage": "Wyślij wiadomość",
+    "sendMessageHint": "Twoja wiadomość trafi do zespołu firmy w Pogo Trade.",
+    "contactUnclaimed": "Tej firmy nie ma jeszcze w Pogo Trade. Skontaktuj się z nią bezpośrednio, korzystając z poniższych danych z jej publicznej strony internetowej.",
+    "showContact": "Pokaż e-mail i telefon",
+    "showContactError": "Nie udało się wczytać danych kontaktowych. Spróbuj ponownie.",
+    "contactUnclaimedNone": "Tej firmy nie ma jeszcze w Pogo Trade i nie znaleziono jej publicznych danych kontaktowych."
   },
   "Claim": {
     "pageTitle": "Przejmij profil firmy",
@@ -247,5 +256,86 @@
     "next": "Następna",
     "page": "Strona {page} z {pages}",
     "productCount": "{count, plural, one {1 produkt} few {# produkty} many {# produktów} other {# produktu}}"
+  },
+  "Contact": {
+    "pageTitle": "Kontakt z firmą",
+    "title": "Skontaktuj się z firmą {name}",
+    "intro": "Przedstaw swoją firmę i napisz, czego szukasz. Firma musi zaakceptować prośbę, zanim będziecie mogli kontynuować rozmowę.",
+    "notFound": "Nie znaleziono firmy",
+    "ownCompany": "To Twoja własna firma.",
+    "unclaimed": "Tej firmy nie ma jeszcze w Pogo Trade, więc nie może tu odbierać wiadomości. Skorzystaj z adresu e-mail lub telefonu z jej profilu.",
+    "needCompany": "Aby kontaktować się z firmami, najpierw dodaj swoją: znajdź ją w katalogu lub utwórz jej profil.",
+    "needCompanyAction": "Skonfiguruj swoją firmę",
+    "from": "Pisz jako",
+    "existing": "Masz już rozmowę lub prośbę o kontakt z tą firmą.",
+    "openExisting": "Otwórz rozmowę",
+    "publishFirst": "Najpierw opublikuj profil swojej firmy, aby było widać, kto pisze.",
+    "publishAction": "Edytuj i opublikuj profil",
+    "purpose": "Cel",
+    "choose": "Wybierz…",
+    "purposes": {
+      "buying": "Zakup / zaopatrzenie",
+      "supplying": "Oferta naszych produktów",
+      "distribution": "Dystrybucja",
+      "partnership": "Partnerstwo",
+      "investment": "Inwestycja",
+      "other": "Inne"
+    },
+    "subject": "Temat",
+    "message": "Wiadomość",
+    "messageHint": "Co najmniej 20 znaków. Jeśli możesz, podaj ilości, rynki lub terminy.",
+    "attach": "Dołącz pliki",
+    "attachHint": "Do 5 plików po 10 MB: PDF, obrazy, dokumenty Office.",
+    "removeFile": "Usuń {name}",
+    "fileTooBig": "Plik {name} jest większy niż 10 MB.",
+    "send": "Wyślij prośbę",
+    "privacy": "Twoją wiadomość widzi tylko zespół firmy. Twój adres e-mail nie jest udostępniany."
+  },
+  "Inbox": {
+    "title": "Wiadomości",
+    "company": "Firma",
+    "noCompany": "Wiadomości wysyłają i odbierają firmy. Dodaj swoją firmę, aby zacząć.",
+    "noCompanyAction": "Skonfiguruj swoją firmę",
+    "boxes": {
+      "messages": "Rozmowy",
+      "requests": "Prośby",
+      "sent": "Wysłane"
+    },
+    "empty": {
+      "messages": "Brak rozmów.",
+      "requests": "Brak oczekujących próśb o kontakt.",
+      "sent": "Brak wysłanych próśb oczekujących na odpowiedź."
+    },
+    "you": "Ty",
+    "unread": "Nieprzeczytane",
+    "status": {
+      "pending": "Czeka na odpowiedź",
+      "open": "Otwarta",
+      "declined": "Odrzucona"
+    },
+    "notFound": "Nie znaleziono rozmowy.",
+    "back": "Wiadomości",
+    "waiting": "Prośba została wysłana. Możesz pisać dalej, gdy firma ją zaakceptuje.",
+    "waitingForManager": "Właściciel lub administrator Twojej firmy może zaakceptować lub odrzucić tę prośbę.",
+    "declinedByYou": "Odrzuciłeś tę prośbę.",
+    "declinedByThem": "Firma odrzuciła tę prośbę.",
+    "answerText": "Zaakceptuj, aby odpowiedzieć i kontynuować rozmowę. W razie odrzucenia firma otrzyma uprzejmą informację.",
+    "accept": "Akceptuj",
+    "decline": "Odrzuć",
+    "writePlaceholder": "Napisz wiadomość…",
+    "send": "Wyślij",
+    "report": "Zgłoś spam lub nadużycie",
+    "reportTitle": "Zgłoś tę rozmowę",
+    "reportReason": "Powód",
+    "reasons": {
+      "spam": "Spam lub niechciana reklama",
+      "fraud": "Oszustwo",
+      "abuse": "Obraźliwe treści",
+      "other": "Coś innego"
+    },
+    "reportDetails": "Szczegóły (opcjonalnie)",
+    "reportSend": "Wyślij zgłoszenie",
+    "reportSent": "Dziękujemy. Nasz zespół je sprawdzi.",
+    "cancel": "Anuluj"
   }
 }

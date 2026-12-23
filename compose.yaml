@@ -32,6 +32,21 @@ services:
     depends_on:
       - backend
 
+  # WebSocket server for live messages (browsers connect on port 8080).
+  reverb:
+    build:
+      context: ./backend/docker
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    command: php artisan reverb:start --host=0.0.0.0 --port=8080
+    volumes:
+      - ./backend:/var/www/backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - backend
+
   postgres:
     image: postgres:17-alpine
     environment:

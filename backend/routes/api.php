@@ -13,6 +13,8 @@ use App\Http\Controllers\Companies\ProductController;
 use App\Http\Controllers\Companies\ProductImageController;
 use App\Http\Controllers\Companies\PublicCompanyController;
 use App\Http\Controllers\Companies\TaxonomyController;
+use App\Http\Controllers\Messaging\ContactController;
+use App\Http\Controllers\Messaging\ConversationController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -41,6 +43,22 @@ Route::prefix('v1')->group(function () {
     Route::get('/companies', DirectoryController::class)->middleware('throttle:120,1');
     Route::get('/companies/{slug}', [PublicCompanyController::class, 'show']);
     Route::get('/companies/{slug}/products/{productSlug}', [PublicCompanyController::class, 'product']);
+    Route::get('/companies/{slug}/contact-details', [ContactController::class, 'details'])->middleware('throttle:20,1');
+
+    // Contact between companies (verified email required)
+    Route::middleware(['auth:sanctum', 'verified'])->group(function () {
+        Route::get('/companies/{slug}/contact', [ContactController::class, 'show']);
+        Route::post('/companies/{slug}/contact', [ContactController::class, 'store'])->middleware('throttle:10,1');
+
+        Route::get('/conversations', [ConversationController::class, 'index']);
+        Route::get('/conversations/counts', [ConversationController::class, 'counts']);
+        Route::get('/conversations/{conversation}', [ConversationController::class, 'show']);
+        Route::post('/conversations/{conversation}/accept', [ConversationController::class, 'accept']);
+        Route::post('/conversations/{conversation}/decline', [ConversationController::class, 'decline']);
+        Route::post('/conversations/{conversation}/messages', [ConversationController::class, 'send'])->middleware('throttle:30,1');
+        Route::post('/conversations/{conversation}/report', [ConversationController::class, 'report'])->middleware('throttle:10,1');
+        Route::get('/conversations/{conversation}/attachments/{attachment}', [ConversationController::class, 'attachment']);
+    });
 
     // Taking over an imported company profile (verified email required)
     Route::middleware(['auth:sanctum', 'verified'])->prefix('claims')->group(function () {

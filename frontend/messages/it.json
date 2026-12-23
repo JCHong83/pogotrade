@@ -10,7 +10,8 @@
     "signup": "Registrati",
     "openMenu": "Apri menu",
     "closeMenu": "Chiudi menu",
-    "logout": "Esci"
+    "logout": "Esci",
+    "inbox": "Messaggi"
   },
   "Home": {
     "headline": "Trova partner e clienti tra Corea ed Europa",
@@ -106,7 +107,6 @@
     "viewPage": "Vedi pagina pubblica",
     "publish": "Pubblica",
     "unpublish": "Annulla pubblicazione",
-    "contactPrivate": "Non mostrato sulla pagina pubblica. Usato da Pogo Trade per contattarti.",
     "status": {
       "draft": "Bozza",
       "published": "Pubblicato"
@@ -179,7 +179,9 @@
       "texts": "Nome e descrizione",
       "delete": "Elimina prodotto",
       "confirmDelete": "Eliminare questo prodotto? L’operazione non può essere annullata."
-    }
+    },
+    "contactVisibility": "Il tuo indirizzo è visibile sul profilo pubblico. Email e telefono compaiono quando un visitatore li richiede, se lo consenti qui sotto.",
+    "showContact": "Mostra email e telefono sul profilo pubblico"
   },
   "Company": {
     "machineTranslated": "Tradotto automaticamente (originale: {language})",
@@ -192,7 +194,14 @@
     "byCompany": "Di <company>{name}</company>",
     "claimTitle": "È la tua azienda?",
     "claimText": "Questo profilo è stato creato da informazioni pubbliche. Rivendicalo gratuitamente per aggiornare i dati e aggiungere i tuoi prodotti.",
-    "claimAction": "Rivendica questa azienda"
+    "claimAction": "Rivendica questa azienda",
+    "contactTitle": "Contatti",
+    "sendMessage": "Invia un messaggio",
+    "sendMessageHint": "Il tuo messaggio arriva al team dell’azienda su Pogo Trade.",
+    "contactUnclaimed": "Questa azienda non è ancora su Pogo Trade. Contattala direttamente con i dati qui sotto, presi dal suo sito web pubblico.",
+    "showContact": "Mostra email e telefono",
+    "showContactError": "Impossibile caricare i contatti. Riprova.",
+    "contactUnclaimedNone": "Questa azienda non è ancora su Pogo Trade e non sono stati trovati contatti pubblici."
   },
   "Claim": {
     "pageTitle": "Rivendica la tua azienda",
@@ -247,5 +256,86 @@
     "next": "Successiva",
     "page": "Pagina {page} di {pages}",
     "productCount": "{count, plural, one {1 prodotto} other {# prodotti}}"
+  },
+  "Contact": {
+    "pageTitle": "Contatta un’azienda",
+    "title": "Contatta {name}",
+    "intro": "Presenta la tua azienda e ciò che cerchi. L’azienda accetta la richiesta prima che possiate proseguire la conversazione.",
+    "notFound": "Azienda non trovata",
+    "ownCompany": "Questa è la tua azienda.",
+    "unclaimed": "Questa azienda non è ancora su Pogo Trade, quindi non può ricevere messaggi qui. Usa l’email o il telefono indicati nel profilo.",
+    "needCompany": "Per contattare altre aziende, aggiungi prima la tua: trovala nell’elenco o crea il suo profilo.",
+    "needCompanyAction": "Configura la tua azienda",
+    "from": "Scrivi come",
+    "existing": "Hai già una conversazione o una richiesta con questa azienda.",
+    "openExisting": "Apri la conversazione",
+    "publishFirst": "Pubblica prima il profilo della tua azienda, così vedono chi scrive.",
+    "publishAction": "Modifica e pubblica il profilo",
+    "purpose": "Motivo",
+    "choose": "Scegli…",
+    "purposes": {
+      "buying": "Acquisto / approvvigionamento",
+      "supplying": "Proposta dei nostri prodotti",
+      "distribution": "Distribuzione",
+      "partnership": "Partnership",
+      "investment": "Investimento",
+      "other": "Altro"
+    },
+    "subject": "Oggetto",
+    "message": "Messaggio",
+    "messageHint": "Almeno 20 caratteri. Se puoi, indica quantità, mercati o tempi.",
+    "attach": "Allega file",
+    "attachHint": "Fino a 5 file da 10 MB: PDF, immagini, documenti Office.",
+    "removeFile": "Rimuovi {name}",
+    "fileTooBig": "{name} supera i 10 MB.",
+    "send": "Invia richiesta",
+    "privacy": "Solo il team dell’azienda vede il tuo messaggio. Il tuo indirizzo email non viene condiviso."
+  },
+  "Inbox": {
+    "title": "Messaggi",
+    "company": "Azienda",
+    "noCompany": "I messaggi vengono inviati e ricevuti dalle aziende. Aggiungi la tua per iniziare.",
+    "noCompanyAction": "Configura la tua azienda",
+    "boxes": {
+      "messages": "Conversazioni",
+      "requests": "Richieste",
+      "sent": "Inviate"
+    },
+    "empty": {
+      "messages": "Ancora nessuna conversazione.",
+      "requests": "Nessuna richiesta di contatto in attesa.",
+      "sent": "Non hai richieste inviate in attesa di risposta."
+    },
+    "you": "Tu",
+    "unread": "Non letto",
+    "status": {
+      "pending": "In attesa di risposta",
+      "open": "Aperta",
+      "declined": "Rifiutata"
+    },
+    "notFound": "Conversazione non trovata.",
+    "back": "Messaggi",
+    "waiting": "La tua richiesta è stata inviata. Potrai scrivere di nuovo quando l’azienda l’avrà accettata.",
+    "waitingForManager": "Un titolare o un amministratore della tua azienda può accettare o rifiutare questa richiesta.",
+    "declinedByYou": "Hai rifiutato questa richiesta.",
+    "declinedByThem": "L’azienda ha rifiutato questa richiesta.",
+    "answerText": "Accetta per rispondere e proseguire la conversazione. Se rifiuti, l’azienda ne viene informata con cortesia.",
+    "accept": "Accetta",
+    "decline": "Rifiuta",
+    "writePlaceholder": "Scrivi un messaggio…",
+    "send": "Invia",
+    "report": "Segnala spam o abusi",
+    "reportTitle": "Segnala questa conversazione",
+    "reportReason": "Motivo",
+    "reasons": {
+      "spam": "Spam o pubblicità non richiesta",
+      "fraud": "Frode o truffa",
+      "abuse": "Contenuti offensivi",
+      "other": "Altro"
+    },
+    "reportDetails": "Dettagli (facoltativo)",
+    "reportSend": "Invia segnalazione",
+    "reportSent": "Grazie. Il nostro team la esaminerà.",
+    "cancel": "Annulla"
   }
 }

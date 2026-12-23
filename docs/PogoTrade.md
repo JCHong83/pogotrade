@@ -159,14 +159,16 @@ The tech stack is:
 
 ### Phase 5 — Contact & Communication (Week 6–8)
 
-- [ ] **Contact page**: structured first-contact form (purpose, message, attachments)
-- [ ] Contact request inbox: accept / decline
-- [ ] Conversations between companies after acceptance
-- [ ] Real-time messages via Laravel Reverb (WebSockets)
-- [ ] Email notifications for new requests/messages (queued)
-- [ ] Spam & abuse protection: rate limits, report button, contact limits per plan
-- [ ] Decide how contact works with unclaimed (imported) companies: no account to receive messages; e.g. an emailed invitation to claim the profile and reply
-- [ ] Message translation: "Translate" button on each message (DeepL), original always kept visible (real-time AI translated chat is a paid feature, see below)
+- [x] **Unclaimed companies**: the public profile shows the address, email and phone found on their public website (email and phone revealed on click, so crawlers can't harvest them). That is the only way to reach them for now
+- [x] **Claimed companies** choose whether their email and phone appear on the public profile; everyone can message them on the platform
+- [x] **Contact page**: structured first-contact form (purpose, subject, message, up to 5 attachments of 10 MB, stored privately and downloadable only by the two companies). The sender writes as one of its companies, which must be published
+- [x] Contact request inbox: owners and admins accept or decline; the sender is emailed either way
+- [x] Conversations between the two companies after acceptance; one active thread per pair of companies
+- [x] Real-time inbox via Laravel Reverb (private channel per company, header badge with unread and requests); falls back to refreshing every 30 seconds
+- [x] Email notifications (queued, in each recipient's language): new request, answer, new message (one email per unread streak, not per message)
+- [x] Spam & abuse protection: rate limits, 20 new requests per company per day (`config/messaging.php`; per plan later), report button (reporting a request also declines it; reports wait for the Phase 8 moderation queue)
+- [ ] Inbox for team members other than the owner: comes with team invitations (Phase 6)
+- Communication support for unclaimed companies and message translation are paid features (see below)
 
 ### Phase 6 — Company Dashboard (Week 8–9)
 
@@ -214,7 +216,8 @@ The tech stack is:
 
 - Automatic multilingual profile: the profile and products machine-translated into all 9 languages, so the company is found and read in every language. The translation pipeline already exists (Phase 3: DeepL job, corrections never overwritten, `--translate` on import); it runs for every company today and will be gated by plan when subscriptions arrive (Phase 7)
 - AI search: natural-language, multilingual lead search across the directory ("cosmetics OEMs in Korea that export to the EU"), also matching profiles written in other languages
-- AI real-time translated chat between companies
+- AI real-time translated chat between companies (also replaces a plain "translate message" button)
+- Communication support for unclaimed companies: reaching small companies that aren't on the platform (e.g. relaying messages or inviting them on the sender's behalf)
 - Further advanced features to define with the first paying companies
 
 ### Post-MVP Ideas

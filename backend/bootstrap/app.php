@@ -14,6 +14,9 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
+    // Private channels are authorized at /api/broadcasting/auth with the Sanctum session,
+    // reached through the Next.js proxy like the rest of the API.
+    ->withBroadcasting(__DIR__.'/../routes/channels.php', ['prefix' => 'api', 'middleware' => ['api', 'auth:sanctum']])
     ->withMiddleware(function (Middleware $middleware): void {
         // Global, so the locale is set before auth and for every error response.
         $middleware->append(SetLocale::class);

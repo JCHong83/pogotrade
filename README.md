@@ -10,7 +10,7 @@ their imported profile to manage it. Importing and claiming: [docs/imports.md](d
 
 - `frontend/` — Next.js 16 (TypeScript, Tailwind, next-intl)
 - `backend/` — Laravel 13 JSON API (PHP 8.4, runs in Docker)
-- `compose.yaml` — local services: backend, queue worker, PostgreSQL, Redis, Meilisearch, Mailpit
+- `compose.yaml` — local services: backend, queue worker, Reverb (WebSockets), PostgreSQL, Redis, Meilisearch, Mailpit
 
 ## Requirements
 
@@ -28,6 +28,11 @@ cd frontend && pnpm dev
 - API: http://localhost:8000/api/v1
 - Mailpit (outgoing email): http://localhost:8025
 - Meilisearch: http://localhost:7700
+- Reverb (live messages): ws://localhost:8080. `frontend/.env.local` needs `NEXT_PUBLIC_REVERB_APP_KEY`
+  equal to `REVERB_APP_KEY` in `backend/.env` (see `frontend/.env.example`)
+
+After changing `backend/.env`, restart the long-running workers so they read it:
+`docker compose restart queue reverb`.
 
 ## Development accounts
 
@@ -36,7 +41,7 @@ After `make artisan c="db:seed"` (password `password` for both):
 - `admin@pogotrade.test`: platform admin
 - `test@example.com`: regular member
 
-Emails (verification, password reset) land in Mailpit.
+Emails (verification, password reset, messages) land in Mailpit.
 
 ## Everyday commands
 

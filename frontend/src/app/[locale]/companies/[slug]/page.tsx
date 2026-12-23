@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { CompanyLogo } from "@/components/company/company-logo";
 import { MachineNote } from "@/components/company/machine-note";
+import { RevealContact } from "@/components/company/reveal-contact";
 import { Badge } from "@/components/ui/badge";
 import { buttonClass } from "@/components/ui/button";
 import { RemoteImage } from "@/components/ui/remote-image";
@@ -108,6 +109,33 @@ async function CompanyProfile({ params }: PageProps<"/[locale]/companies/[slug]"
           )}
         </section>
       )}
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-xl font-semibold">{t("contactTitle")}</h2>
+        {company.claimed ? (
+          <div className="flex flex-col gap-2">
+            <Link
+              href={`/companies/${company.slug}/contact`}
+              className={buttonClass("primary", "sm:self-start")}
+            >
+              {t("sendMessage")}
+            </Link>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">{t("sendMessageHint")}</p>
+          </div>
+        ) : (
+          <p className="max-w-3xl text-sm text-zinc-600 dark:text-zinc-400">
+            {company.address || company.has_contact_details
+              ? t("contactUnclaimed")
+              : t("contactUnclaimedNone")}
+          </p>
+        )}
+        {company.address && (
+          <p className="max-w-3xl">
+            📍 {[company.address, company.city].filter(Boolean).join(", ")}
+          </p>
+        )}
+        {company.has_contact_details && <RevealContact slug={company.slug} />}
+      </section>
 
       <section className="flex flex-col gap-4">
         <h2 className="text-xl font-semibold">

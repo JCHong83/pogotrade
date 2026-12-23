@@ -11,6 +11,7 @@ use App\Support\Domain;
 use App\Support\Slug;
 use Database\Factories\CompanyFactory;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -39,7 +40,7 @@ class Company extends Model
 
     protected $fillable = [
         'name', 'source_locale', 'country', 'sector', 'size', 'founded_year',
-        'website', 'email', 'phone', 'city', 'address', 'registration_number',
+        'website', 'email', 'phone', 'city', 'address', 'registration_number', 'show_contact',
     ];
 
     /** @var array<string, mixed> */
@@ -52,6 +53,7 @@ class Company extends Model
             'origin' => CompanyOrigin::class,
             'imported_at' => 'datetime',
             'claimed_at' => 'datetime',
+            'show_contact' => 'boolean',
             'size' => CompanySize::class,
             'translation_status' => 'array',
             'published_at' => 'datetime',
@@ -108,6 +110,22 @@ class Company extends Model
     public function claims(): HasMany
     {
         return $this->hasMany(CompanyClaim::class);
+    }
+
+    /** Email and phone on the public profile: as found publicly until claimed, then the company's choice. */
+    public function showsContactDetails(): bool
+    {
+        return ! $this->isClaimed() || $this->show_contact;
+    }
+
+    /**
+     * Members who answer contact requests and get notified: owners and admins.
+     *
+     * @return Collection<int, User>
+     */
+    public function managers(): Collection
+    {
+        return $this->members()->wherePivotIn('role', [CompanyRole::Owner->value, CompanyRole::Admin->value])->get();
     }
 
     public function isClaimed(): bool

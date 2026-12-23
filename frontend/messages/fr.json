@@ -10,7 +10,8 @@
     "signup": "S’inscrire",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
-    "logout": "Se déconnecter"
+    "logout": "Se déconnecter",
+    "inbox": "Messagerie"
   },
   "Home": {
     "headline": "Trouvez des partenaires et des clients entre la Corée et l’Europe",
@@ -106,7 +107,6 @@
     "viewPage": "Voir la page publique",
     "publish": "Publier",
     "unpublish": "Dépublier",
-    "contactPrivate": "Non affiché sur votre page publique. Utilisé par Pogo Trade pour vous joindre.",
     "status": {
       "draft": "Brouillon",
       "published": "Publié"
@@ -179,7 +179,9 @@
       "texts": "Nom et description",
       "delete": "Supprimer le produit",
       "confirmDelete": "Supprimer ce produit ? Cette action est irréversible."
-    }
+    },
+    "contactVisibility": "Votre adresse apparaît sur votre profil public. L’e-mail et le téléphone s’affichent quand un visiteur les demande, si vous l’autorisez ci-dessous.",
+    "showContact": "Afficher l’e-mail et le téléphone sur notre profil public"
   },
   "Company": {
     "machineTranslated": "Traduit automatiquement depuis le {language}",
@@ -192,7 +194,14 @@
     "byCompany": "Par <company>{name}</company>",
     "claimTitle": "C’est votre entreprise ?",
     "claimText": "Ce profil a été créé à partir d’informations publiques. Revendiquez-le gratuitement pour mettre à jour les informations et ajouter vos produits.",
-    "claimAction": "Revendiquer cette entreprise"
+    "claimAction": "Revendiquer cette entreprise",
+    "contactTitle": "Contact",
+    "sendMessage": "Envoyer un message",
+    "sendMessageHint": "Votre message est transmis à l’équipe de l’entreprise sur Pogo Trade.",
+    "contactUnclaimed": "Cette entreprise n’est pas encore sur Pogo Trade. Contactez-la directement grâce aux coordonnées ci-dessous, issues de son site web public.",
+    "showContact": "Afficher l’e-mail et le téléphone",
+    "showContactError": "Impossible de charger les coordonnées. Veuillez réessayer.",
+    "contactUnclaimedNone": "Cette entreprise n’est pas encore sur Pogo Trade et aucune coordonnée publique n’a été trouvée."
   },
   "Claim": {
     "pageTitle": "Revendiquer votre entreprise",
@@ -247,5 +256,86 @@
     "next": "Suivante",
     "page": "Page {page} sur {pages}",
     "productCount": "{count, plural, one {1 produit} other {# produits}}"
+  },
+  "Contact": {
+    "pageTitle": "Contacter une entreprise",
+    "title": "Contacter {name}",
+    "intro": "Présentez votre entreprise et ce que vous recherchez. L’entreprise accepte votre demande avant que la conversation puisse se poursuivre.",
+    "notFound": "Entreprise introuvable",
+    "ownCompany": "C’est votre propre entreprise.",
+    "unclaimed": "Cette entreprise n’est pas encore sur Pogo Trade et ne peut donc pas recevoir de messages ici. Utilisez l’e-mail ou le téléphone de son profil.",
+    "needCompany": "Pour contacter des entreprises, ajoutez d’abord la vôtre : trouvez-la dans l’annuaire ou créez son profil.",
+    "needCompanyAction": "Configurer votre entreprise",
+    "from": "Écrire au nom de",
+    "existing": "Vous avez déjà une conversation ou une demande avec cette entreprise.",
+    "openExisting": "Ouvrir la conversation",
+    "publishFirst": "Publiez d’abord le profil de votre entreprise, pour qu’elle sache qui écrit.",
+    "publishAction": "Modifier et publier le profil",
+    "purpose": "Objet de la demande",
+    "choose": "Choisir…",
+    "purposes": {
+      "buying": "Achat / approvisionnement",
+      "supplying": "Proposer nos produits",
+      "distribution": "Distribution",
+      "partnership": "Partenariat",
+      "investment": "Investissement",
+      "other": "Autre"
+    },
+    "subject": "Sujet",
+    "message": "Message",
+    "messageHint": "Au moins 20 caractères. Précisez si possible les quantités, marchés ou délais.",
+    "attach": "Joindre des fichiers",
+    "attachHint": "Jusqu’à 5 fichiers de 10 Mo : PDF, images, documents Office.",
+    "removeFile": "Retirer {name}",
+    "fileTooBig": "{name} dépasse 10 Mo.",
+    "send": "Envoyer la demande",
+    "privacy": "Seule l’équipe de l’entreprise voit votre message. Votre adresse e-mail n’est pas partagée."
+  },
+  "Inbox": {
+    "title": "Messagerie",
+    "company": "Entreprise",
+    "noCompany": "Les messages sont envoyés et reçus par des entreprises. Ajoutez la vôtre pour commencer.",
+    "noCompanyAction": "Configurer votre entreprise",
+    "boxes": {
+      "messages": "Messages",
+      "requests": "Demandes",
+      "sent": "Envoyées"
+    },
+    "empty": {
+      "messages": "Aucune conversation pour l’instant.",
+      "requests": "Aucune demande de contact en attente.",
+      "sent": "Aucune demande envoyée en attente de réponse."
+    },
+    "you": "Vous",
+    "unread": "Non lu",
+    "status": {
+      "pending": "En attente de réponse",
+      "open": "Ouverte",
+      "declined": "Refusée"
+    },
+    "notFound": "Conversation introuvable.",
+    "back": "Messagerie",
+    "waiting": "Votre demande a été envoyée. Vous pourrez écrire à nouveau dès que l’entreprise l’aura acceptée.",
+    "waitingForManager": "Un propriétaire ou un administrateur de votre entreprise peut accepter ou refuser cette demande.",
+    "declinedByYou": "Vous avez refusé cette demande.",
+    "declinedByThem": "L’entreprise a refusé cette demande.",
+    "answerText": "Acceptez pour répondre et poursuivre la conversation. En cas de refus, l’entreprise en est informée poliment.",
+    "accept": "Accepter",
+    "decline": "Refuser",
+    "writePlaceholder": "Écrire un message…",
+    "send": "Envoyer",
+    "report": "Signaler un spam ou un abus",
+    "reportTitle": "Signaler cette conversation",
+    "reportReason": "Motif",
+    "reasons": {
+      "spam": "Spam ou publicité non sollicitée",
+      "fraud": "Fraude ou arnaque",
+      "abuse": "Contenu injurieux ou choquant",
+      "other": "Autre chose"
+    },
+    "reportDetails": "Détails (facultatif)",
+    "reportSend": "Envoyer le signalement",
+    "reportSent": "Merci. Notre équipe va l’examiner.",
+    "cancel": "Annuler"
   }
 }

@@ -45,6 +45,8 @@ export type EditableCompany = {
   phone: string | null;
   city: string | null;
   address: string | null;
+  /** Email and phone shown on the public profile. */
+  show_contact: boolean;
   logo: LogoUrls;
   status: CompanyStatus;
   published_at: string | null;
@@ -76,6 +78,10 @@ export type PublicCompany = {
   founded_year: number | null;
   website: string | null;
   city: string | null;
+  /** Shown when the company shows contact details (always for unclaimed profiles). */
+  address: string | null;
+  /** Email or phone can be revealed via /companies/{slug}/contact-details. */
+  has_contact_details: boolean;
   logo: LogoUrls;
   verified: boolean;
   /** False for profiles imported from public sources that no one has taken over yet. */
@@ -129,3 +135,59 @@ export type DirectoryResults = {
   /** Null when the search engine can't count (filters then show without numbers). */
   facets: DirectoryFacets | null;
 };
+
+export type ContactPurpose =
+  "buying" | "supplying" | "distribution" | "partnership" | "investment" | "other";
+export const CONTACT_PURPOSES: ContactPurpose[] = [
+  "buying",
+  "supplying",
+  "distribution",
+  "partnership",
+  "investment",
+  "other",
+];
+
+export type ConversationStatus = "pending" | "open" | "declined";
+
+/** The other company in a thread. */
+export type CompanyBadge = {
+  id: number;
+  slug: string;
+  name: string;
+  country: string;
+  logo: LogoUrls;
+  published: boolean;
+};
+
+export type ConversationSummary = {
+  id: number;
+  status: ConversationStatus;
+  purpose: ContactPurpose;
+  subject: string;
+  /** Sent to this company (vs. sent by it). */
+  incoming: boolean;
+  company: CompanyBadge;
+  last_message: { excerpt: string; mine: boolean; at: string } | null;
+  unread: boolean;
+  created_at: string;
+};
+
+export type ConversationMessage = {
+  id: number;
+  mine: boolean;
+  author: string | null;
+  body: string | null;
+  attachments: { id: number; name: string; size: number; mime: string }[];
+  at: string;
+};
+
+export type ConversationDetail = Omit<ConversationSummary, "last_message" | "unread"> & {
+  /** The user's own company in this thread. */
+  side: CompanyBadge;
+  can_answer: boolean;
+  can_write: boolean;
+  messages: ConversationMessage[];
+};
+
+/** company id -> unread conversations and open requests */
+export type InboxCounts = Record<string, { unread: number; requests: number }>;

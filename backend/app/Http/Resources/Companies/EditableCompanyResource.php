@@ -36,6 +36,7 @@ class EditableCompanyResource extends JsonResource
             'phone' => $this->phone,
             'city' => $this->city,
             'address' => $this->address,
+            'show_contact' => $this->show_contact,
             'logo' => app(ImageStore::class)->urls($this->logo_path, 'logo'),
             'status' => $this->status,
             'published_at' => $this->published_at,

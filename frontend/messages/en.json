@@ -10,7 +10,8 @@
     "signup": "Sign up",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "logout": "Log out"
+    "logout": "Log out",
+    "inbox": "Inbox"
   },
   "Home": {
     "headline": "Find partners and customers between Korea and Europe",
@@ -106,7 +107,6 @@
     "viewPage": "View public page",
     "publish": "Publish",
     "unpublish": "Unpublish",
-    "contactPrivate": "Not shown on your public page. Used by Pogo Trade to reach you.",
     "status": {
       "draft": "Draft",
       "published": "Published"
@@ -179,7 +179,9 @@
       "texts": "Name and description",
       "delete": "Delete product",
       "confirmDelete": "Delete this product? This can’t be undone."
-    }
+    },
+    "contactVisibility": "Your address is shown on your public profile. Email and phone appear when a visitor asks for them, if you allow it below.",
+    "showContact": "Show email and phone on our public profile"
   },
   "Company": {
     "machineTranslated": "Automatically translated from {language}",
@@ -192,7 +194,14 @@
     "byCompany": "By <company>{name}</company>",
     "claimTitle": "Is this your company?",
     "claimText": "This profile was created from public information. Claim it for free to update the details and add your products.",
-    "claimAction": "Claim this company"
+    "claimAction": "Claim this company",
+    "contactTitle": "Contact",
+    "sendMessage": "Send a message",
+    "sendMessageHint": "Your message goes to the company’s team on Pogo Trade.",
+    "contactUnclaimed": "This company isn’t on Pogo Trade yet. Contact it directly with the details below, found on its public website.",
+    "showContact": "Show email and phone",
+    "showContactError": "The contact details could not be loaded. Please try again.",
+    "contactUnclaimedNone": "This company isn’t on Pogo Trade yet, and no public contact details were found for it."
   },
   "Claim": {
     "pageTitle": "Claim your company",
@@ -247,5 +256,86 @@
     "next": "Next",
     "page": "Page {page} of {pages}",
     "productCount": "{count, plural, one {1 product} other {# products}}"
+  },
+  "Contact": {
+    "pageTitle": "Contact a company",
+    "title": "Contact {name}",
+    "intro": "Introduce your company and what you’re looking for. The company accepts your request before you can continue the conversation.",
+    "notFound": "Company not found",
+    "ownCompany": "This is your own company.",
+    "unclaimed": "This company isn’t on Pogo Trade yet, so it can’t receive messages here. Use the email or phone number on its profile.",
+    "needCompany": "To contact companies, add your own company first: find it in the directory or create its profile.",
+    "needCompanyAction": "Set up your company",
+    "from": "Write as",
+    "existing": "You already have a conversation or request with this company.",
+    "openExisting": "Open the conversation",
+    "publishFirst": "Publish your company profile first, so they can see who is writing.",
+    "publishAction": "Edit and publish your profile",
+    "purpose": "Purpose",
+    "choose": "Choose…",
+    "purposes": {
+      "buying": "Buying / sourcing",
+      "supplying": "Offering our products",
+      "distribution": "Distribution",
+      "partnership": "Partnership",
+      "investment": "Investment",
+      "other": "Other"
+    },
+    "subject": "Subject",
+    "message": "Message",
+    "messageHint": "At least 20 characters. Mention quantities, markets or timelines if you can.",
+    "attach": "Attach files",
+    "attachHint": "Up to 5 files, 10 MB each: PDF, images, Office documents.",
+    "removeFile": "Remove {name}",
+    "fileTooBig": "{name} is larger than 10 MB.",
+    "send": "Send request",
+    "privacy": "Only the company’s team sees your message. Your email address isn’t shared."
+  },
+  "Inbox": {
+    "title": "Inbox",
+    "company": "Company",
+    "noCompany": "Messages are sent and received by companies. Add your company to start.",
+    "noCompanyAction": "Set up your company",
+    "boxes": {
+      "messages": "Messages",
+      "requests": "Requests",
+      "sent": "Sent"
+    },
+    "empty": {
+      "messages": "No conversations yet.",
+      "requests": "No contact requests waiting.",
+      "sent": "You haven’t sent any requests waiting for an answer."
+    },
+    "you": "You",
+    "unread": "Unread",
+    "status": {
+      "pending": "Waiting for answer",
+      "open": "Open",
+      "declined": "Declined"
+    },
+    "notFound": "Conversation not found.",
+    "back": "Inbox",
+    "waiting": "Your request has been sent. You can write again once the company accepts it.",
+    "waitingForManager": "An owner or admin of your company can accept or decline this request.",
+    "declinedByYou": "You declined this request.",
+    "declinedByThem": "The company declined this request.",
+    "answerText": "Accept to reply and continue the conversation. If you decline, the company is told politely.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "writePlaceholder": "Write a message…",
+    "send": "Send",
+    "report": "Report spam or abuse",
+    "reportTitle": "Report this conversation",
+    "reportReason": "Reason",
+    "reasons": {
+      "spam": "Spam or unsolicited advertising",
+      "fraud": "Fraud or scam",
+      "abuse": "Abusive or offensive",
+      "other": "Something else"
+    },
+    "reportDetails": "Details (optional)",
+    "reportSend": "Send report",
+    "reportSent": "Thank you. Our team will review it.",
+    "cancel": "Cancel"
   }
 }

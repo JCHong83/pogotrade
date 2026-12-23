@@ -1,0 +1,202 @@
+<?php
+
+use App\Enums\CompanyRole;
+use App\Enums\ConversationStatus;
+use App\Events\ConversationUpdated;
+use App\Imports\CompanyImporter;
+use App\Models\Company;
+use App\Models\Conversation;
+use App\Models\Report;
+use App\Models\User;
+use App\Notifications\ConversationMail;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Testing\TestResponse;
+
+beforeEach(function () {
+    Notification::fake();
+    Event::fake([ConversationUpdated::class]);
+    Storage::fake('local');
+    $this->withHeader('Referer', 'http://localhost:3000');
+
+    $this->alice = User::factory()->create(['locale' => 'de']);
+    $this->acme = Company::factory()->published()->ownedBy($this->alice)->create(['name' => 'Acme', 'claimed_at' => now()]);
+
+    $this->bob = User::factory()->create(['locale' => 'ko']);
+    $this->hanbit = Company::factory()->published()->ownedBy($this->bob)->create(['name' => 'Hanbit', 'claimed_at' => now()]);
+});
+
+function contactHanbit(array $overrides = []): TestResponse
+{
+    return test()->postJson('/api/v1/companies/'.test()->hanbit->slug.'/contact', [
+        'from_company_id' => test()->acme->id,
+        'purpose' => 'buying',
+        'subject' => 'Semiconductor parts for our line',
+        'message' => 'We are looking for a supplier of packaging parts, about 10,000 units per month.',
+        ...$overrides,
+    ]);
+}
+
+it('sends a contact request that the recipient accepts, then both write', function () {
+    $this->actingAs($this->alice);
+    $id = contactHanbit()->assertCreated()->json('data.id');
+
+    Notification::assertSentTo($this->bob, ConversationMail::class, fn ($n) => $n->kind === 'request');
+    Event::assertDispatched(ConversationUpdated::class);
+
+    // Alice can't write before it's accepted.
+    $this->postJson("/api/v1/conversations/{$id}/messages", ['body' => 'Hello?'])->assertStatus(422);
+
+    $this->actingAs($this->bob);
+    $this->getJson("/api/v1/conversations?company={$this->hanbit->id}&box=requests")
+        ->assertJsonPath('data.0.id', $id)
+        ->assertJsonPath('data.0.company.name', 'Acme')
+        ->assertJsonPath('data.0.unread', true);
+    $this->getJson('/api/v1/conversations/counts')->assertJsonPath("data.{$this->hanbit->id}.requests", 1);
+
+    $this->getJson("/api/v1/conversations/{$id}")
+        ->assertJsonPath('data.can_answer', true)
+        ->assertJsonPath('data.can_write', false)
+        ->assertJsonPath('data.messages.0.mine', false);
+    $this->postJson("/api/v1/conversations/{$id}/accept")->assertNoContent();
+    Notification::assertSentTo($this->alice, ConversationMail::class, fn ($n) => $n->kind === 'accepted');
+
+    $this->postJson("/api/v1/conversations/{$id}/messages", ['body' => 'Happy to help. What specs do you need?'])->assertCreated();
+
+    $this->actingAs($this->alice);
+    $this->getJson("/api/v1/conversations?company={$this->acme->id}&box=messages")
+        ->assertJsonPath('data.0.unread', true)
+        ->assertJsonPath('data.0.last_message.excerpt', 'Happy to help. What specs do you need?');
+    $this->getJson("/api/v1/conversations/{$id}")->assertJsonCount(2, 'data.messages')->assertJsonPath('data.can_write', true);
+    $this->getJson('/api/v1/conversations/counts')->assertJsonPath("data.{$this->acme->id}.unread", 0);
+});
+
+it('emails once per unread streak, not for every message', function () {
+    $conversation = openConversation();
+    $this->actingAs($this->bob);
+
+    $this->postJson("/api/v1/conversations/{$conversation->id}/messages", ['body' => 'First'])->assertCreated();
+    $this->postJson("/api/v1/conversations/{$conversation->id}/messages", ['body' => 'Second'])->assertCreated();
+
+    $messageMails = fn () => Notification::sent($this->alice, ConversationMail::class)->filter(fn ($n) => $n->kind === 'message')->count();
+    expect($messageMails())->toBe(1);
+
+    // Once Alice has read the thread, the next message emails her again.
+    $this->actingAs($this->alice)->getJson("/api/v1/conversations/{$conversation->id}")->assertOk();
+    $this->actingAs($this->bob)->postJson("/api/v1/conversations/{$conversation->id}/messages", ['body' => 'Third'])->assertCreated();
+    expect($messageMails())->toBe(2);
+});
+
+it('lets the recipient decline, and keeps the request in the sender\'s sent box', function () {
+    $this->actingAs($this->alice);
+    $id = contactHanbit()->json('data.id');
+
+    $this->actingAs($this->bob)->postJson("/api/v1/conversations/{$id}/decline")->assertNoContent();
+    Notification::assertSentTo($this->alice, ConversationMail::class, fn ($n) => $n->kind === 'declined');
+
+    $this->actingAs($this->alice)
+        ->getJson("/api/v1/conversations?company={$this->acme->id}&box=sent")
+        ->assertJsonPath('data.0.status', 'declined');
+});
+
+it('refuses requests that are not allowed', function () {
+    $this->actingAs($this->alice);
+
+    // Unclaimed: no one to answer.
+    $imported = (new CompanyImporter('t'))->import([
+        'external_id' => '1', 'name' => 'Imported Co', 'country' => 'DE', 'sector' => 'logistics', 'email' => 'info@imported.de',
+    ])['company'];
+    $this->postJson("/api/v1/companies/{$imported->slug}/contact", [
+        'from_company_id' => $this->acme->id, 'purpose' => 'buying', 'subject' => 'Hello', 'message' => str_repeat('a', 30),
+    ])->assertJsonValidationErrors('from_company_id');
+
+    // Writing for a company you're not in.
+    contactHanbit(['from_company_id' => $this->hanbit->id])->assertJsonValidationErrors('from_company_id');
+
+    // A draft profile can't send.
+    $this->acme->forceFill(['status' => 'draft'])->save();
+    contactHanbit()->assertJsonValidationErrors('from_company_id');
+    $this->acme->forceFill(['status' => 'published'])->save();
+
+    // One active thread per pair: the error points to it.
+    $id = contactHanbit()->assertCreated()->json('data.id');
+    contactHanbit()->assertJsonValidationErrors('from_company_id')->assertJsonPath('errors.conversation_id.0', (string) $id);
+});
+
+it('limits new requests per day', function () {
+    config(['messaging.daily_requests' => 1]);
+    $this->actingAs($this->alice);
+    $other = Company::factory()->published()->create(['claimed_at' => now()]);
+
+    contactHanbit()->assertCreated();
+    $this->postJson("/api/v1/companies/{$other->slug}/contact", [
+        'from_company_id' => $this->acme->id, 'purpose' => 'other', 'subject' => 'Hello', 'message' => str_repeat('b', 30),
+    ])->assertJsonValidationErrors('from_company_id');
+});
+
+it('keeps threads private to the two companies', function () {
+    $conversation = openConversation();
+    $outsider = User::factory()->create();
+
+    $this->actingAs($outsider)->getJson("/api/v1/conversations/{$conversation->id}")->assertNotFound();
+    $this->actingAs($outsider)->postJson("/api/v1/conversations/{$conversation->id}/messages", ['body' => 'x'])->assertNotFound();
+    $this->actingAs($outsider)->getJson("/api/v1/conversations?company={$this->hanbit->id}&box=messages")->assertNotFound();
+});
+
+it('lets only owners and admins answer requests', function () {
+    $this->actingAs($this->alice);
+    $id = contactHanbit()->json('data.id');
+    $member = User::factory()->create();
+    $this->hanbit->members()->attach($member, ['role' => CompanyRole::Member->value]);
+
+    $this->actingAs($member)->getJson("/api/v1/conversations/{$id}")->assertOk()->assertJsonPath('data.can_answer', false);
+    $this->actingAs($member)->postJson("/api/v1/conversations/{$id}/accept")->assertForbidden();
+});
+
+it('stores attachments privately and serves them to the two companies only', function () {
+    $this->actingAs($this->alice);
+    $id = contactHanbit(['attachments' => [UploadedFile::fake()->create('specs.pdf', 200, 'application/pdf')]])->assertCreated()->json('data.id');
+
+    $attachment = $this->actingAs($this->bob)->getJson("/api/v1/conversations/{$id}")->json('data.messages.0.attachments.0');
+    expect($attachment['name'])->toBe('specs.pdf');
+
+    $this->get("/api/v1/conversations/{$id}/attachments/{$attachment['id']}")->assertOk()->assertDownload('specs.pdf');
+    $this->actingAs(User::factory()->create())->get("/api/v1/conversations/{$id}/attachments/{$attachment['id']}")->assertNotFound();
+
+    contactHanbit(['attachments' => [UploadedFile::fake()->create('run.exe', 10)]])->assertJsonValidationErrors('attachments.0');
+});
+
+it('records reports, and reporting a request declines it', function () {
+    $this->actingAs($this->alice);
+    $id = contactHanbit()->json('data.id');
+
+    $this->actingAs($this->bob)->postJson("/api/v1/conversations/{$id}/report", ['reason' => 'spam'])->assertCreated();
+
+    expect(Report::sole()->reported_company_id)->toBe($this->acme->id)
+        ->and(Conversation::find($id)->status)->toBe(ConversationStatus::Declined);
+});
+
+it('shows public contact details for unclaimed profiles, and for claimed ones that choose to', function () {
+    $imported = (new CompanyImporter('t'))->import([
+        'external_id' => '1', 'name' => 'Imported Co', 'country' => 'DE', 'sector' => 'logistics',
+        'email' => 'info@imported.de', 'phone' => '+49 30 123', 'address' => 'Hauptstr. 1',
+    ])['company'];
+
+    $this->getJson("/api/v1/companies/{$imported->slug}")->assertJsonPath('data.address', 'Hauptstr. 1')->assertJsonPath('data.has_contact_details', true);
+    $this->getJson("/api/v1/companies/{$imported->slug}/contact-details")->assertJsonPath('data.email', 'info@imported.de');
+
+    $this->hanbit->update(['email' => 'sales@hanbit.kr', 'show_contact' => false]);
+    $this->getJson("/api/v1/companies/{$this->hanbit->slug}")->assertJsonPath('data.has_contact_details', false);
+    $this->getJson("/api/v1/companies/{$this->hanbit->slug}/contact-details")->assertNotFound();
+});
+
+function openConversation(): Conversation
+{
+    test()->actingAs(test()->alice);
+    $id = contactHanbit()->json('data.id');
+    test()->actingAs(test()->bob)->postJson("/api/v1/conversations/{$id}/accept");
+
+    return Conversation::find($id);
+}

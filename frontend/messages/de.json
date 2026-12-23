@@ -10,7 +10,8 @@
     "signup": "Registrieren",
     "openMenu": "Menü öffnen",
     "closeMenu": "Menü schließen",
-    "logout": "Abmelden"
+    "logout": "Abmelden",
+    "inbox": "Postfach"
   },
   "Home": {
     "headline": "Finden Sie Partner und Kunden zwischen Korea und Europa",
@@ -106,7 +107,6 @@
     "viewPage": "Öffentliche Seite ansehen",
     "publish": "Veröffentlichen",
     "unpublish": "Veröffentlichung aufheben",
-    "contactPrivate": "Wird nicht auf Ihrer öffentlichen Seite angezeigt. Pogo Trade nutzt diese Angaben, um Sie zu erreichen.",
     "status": {
       "draft": "Entwurf",
       "published": "Veröffentlicht"
@@ -179,7 +179,9 @@
       "texts": "Name und Beschreibung",
       "delete": "Produkt löschen",
       "confirmDelete": "Dieses Produkt löschen? Das kann nicht rückgängig gemacht werden."
-    }
+    },
+    "contactVisibility": "Ihre Adresse wird im öffentlichen Profil angezeigt. E-Mail und Telefon erscheinen, wenn Besucher sie anfordern – sofern Sie es unten erlauben.",
+    "showContact": "E-Mail und Telefon im öffentlichen Profil anzeigen"
   },
   "Company": {
     "machineTranslated": "Automatisch übersetzt (Original: {language})",
@@ -192,7 +194,14 @@
     "byCompany": "Von <company>{name}</company>",
     "claimTitle": "Ist das Ihr Unternehmen?",
     "claimText": "Dieses Profil wurde aus öffentlichen Informationen erstellt. Übernehmen Sie es kostenlos, um die Angaben zu aktualisieren und Ihre Produkte hinzuzufügen.",
-    "claimAction": "Dieses Unternehmen übernehmen"
+    "claimAction": "Dieses Unternehmen übernehmen",
+    "contactTitle": "Kontakt",
+    "sendMessage": "Nachricht senden",
+    "sendMessageHint": "Ihre Nachricht geht an das Team des Unternehmens auf Pogo Trade.",
+    "contactUnclaimed": "Dieses Unternehmen ist noch nicht auf Pogo Trade. Kontaktieren Sie es direkt über die Angaben unten, die von seiner öffentlichen Website stammen.",
+    "showContact": "E-Mail und Telefon anzeigen",
+    "showContactError": "Die Kontaktdaten konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "contactUnclaimedNone": "Dieses Unternehmen ist noch nicht auf Pogo Trade, und es wurden keine öffentlichen Kontaktdaten gefunden."
   },
   "Claim": {
     "pageTitle": "Unternehmen übernehmen",
@@ -247,5 +256,86 @@
     "next": "Weiter",
     "page": "Seite {page} von {pages}",
     "productCount": "{count, plural, one {1 Produkt} other {# Produkte}}"
+  },
+  "Contact": {
+    "pageTitle": "Unternehmen kontaktieren",
+    "title": "{name} kontaktieren",
+    "intro": "Stellen Sie Ihr Unternehmen vor und beschreiben Sie, was Sie suchen. Das Unternehmen nimmt Ihre Anfrage an, bevor Sie die Unterhaltung fortsetzen können.",
+    "notFound": "Unternehmen nicht gefunden",
+    "ownCompany": "Das ist Ihr eigenes Unternehmen.",
+    "unclaimed": "Dieses Unternehmen ist noch nicht auf Pogo Trade und kann hier keine Nachrichten empfangen. Nutzen Sie die E-Mail-Adresse oder Telefonnummer im Profil.",
+    "needCompany": "Um Unternehmen zu kontaktieren, fügen Sie zuerst Ihr eigenes hinzu: Finden Sie es im Verzeichnis oder legen Sie ein Profil an.",
+    "needCompanyAction": "Unternehmen einrichten",
+    "from": "Schreiben als",
+    "existing": "Sie haben mit diesem Unternehmen bereits eine Unterhaltung oder Anfrage.",
+    "openExisting": "Unterhaltung öffnen",
+    "publishFirst": "Veröffentlichen Sie zuerst Ihr Unternehmensprofil, damit man sieht, wer schreibt.",
+    "publishAction": "Profil bearbeiten und veröffentlichen",
+    "purpose": "Anliegen",
+    "choose": "Auswählen…",
+    "purposes": {
+      "buying": "Einkauf / Beschaffung",
+      "supplying": "Angebot unserer Produkte",
+      "distribution": "Vertrieb",
+      "partnership": "Partnerschaft",
+      "investment": "Investition",
+      "other": "Sonstiges"
+    },
+    "subject": "Betreff",
+    "message": "Nachricht",
+    "messageHint": "Mindestens 20 Zeichen. Nennen Sie wenn möglich Mengen, Märkte oder Zeitpläne.",
+    "attach": "Dateien anhängen",
+    "attachHint": "Bis zu 5 Dateien mit je 10 MB: PDF, Bilder, Office-Dokumente.",
+    "removeFile": "{name} entfernen",
+    "fileTooBig": "{name} ist größer als 10 MB.",
+    "send": "Anfrage senden",
+    "privacy": "Nur das Team des Unternehmens sieht Ihre Nachricht. Ihre E-Mail-Adresse wird nicht weitergegeben."
+  },
+  "Inbox": {
+    "title": "Postfach",
+    "company": "Unternehmen",
+    "noCompany": "Nachrichten werden von Unternehmen gesendet und empfangen. Fügen Sie Ihr Unternehmen hinzu, um zu beginnen.",
+    "noCompanyAction": "Unternehmen einrichten",
+    "boxes": {
+      "messages": "Nachrichten",
+      "requests": "Anfragen",
+      "sent": "Gesendet"
+    },
+    "empty": {
+      "messages": "Noch keine Unterhaltungen.",
+      "requests": "Keine offenen Kontaktanfragen.",
+      "sent": "Keine gesendeten Anfragen, die auf Antwort warten."
+    },
+    "you": "Sie",
+    "unread": "Ungelesen",
+    "status": {
+      "pending": "Wartet auf Antwort",
+      "open": "Offen",
+      "declined": "Abgelehnt"
+    },
+    "notFound": "Unterhaltung nicht gefunden.",
+    "back": "Postfach",
+    "waiting": "Ihre Anfrage wurde gesendet. Sie können wieder schreiben, sobald das Unternehmen sie annimmt.",
+    "waitingForManager": "Eine Inhaberin, ein Inhaber oder Admin Ihres Unternehmens kann diese Anfrage annehmen oder ablehnen.",
+    "declinedByYou": "Sie haben diese Anfrage abgelehnt.",
+    "declinedByThem": "Das Unternehmen hat diese Anfrage abgelehnt.",
+    "answerText": "Nehmen Sie an, um zu antworten und die Unterhaltung fortzusetzen. Bei einer Ablehnung wird das Unternehmen höflich informiert.",
+    "accept": "Annehmen",
+    "decline": "Ablehnen",
+    "writePlaceholder": "Nachricht schreiben…",
+    "send": "Senden",
+    "report": "Spam oder Missbrauch melden",
+    "reportTitle": "Diese Unterhaltung melden",
+    "reportReason": "Grund",
+    "reasons": {
+      "spam": "Spam oder unerwünschte Werbung",
+      "fraud": "Betrug",
+      "abuse": "Beleidigend oder anstößig",
+      "other": "Etwas anderes"
+    },
+    "reportDetails": "Details (optional)",
+    "reportSend": "Meldung senden",
+    "reportSent": "Danke. Unser Team prüft die Meldung.",
+    "cancel": "Abbrechen"
   }
 }

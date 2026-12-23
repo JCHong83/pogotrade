@@ -24,6 +24,7 @@ final class CompanyRules
             'phone' => ['nullable', 'string', 'max:64'],
             'city' => ['nullable', 'string', 'max:120'],
             'address' => ['nullable', 'string', 'max:255'],
+            'show_contact' => ['sometimes', 'boolean'],
         ];
     }
 

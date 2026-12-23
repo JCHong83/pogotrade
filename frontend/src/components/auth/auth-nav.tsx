@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { Button, buttonClass } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
+import { InboxLink } from "@/components/inbox/inbox-link";
 import { useAuth } from "./auth-provider";
 
 /** Login/signup links for guests; account + logout for logged-in users. */
@@ -40,6 +41,9 @@ export function AuthNav({ stacked = false }: { stacked?: boolean }) {
 
   return (
     <>
+      {user.email_verified && (
+        <InboxLink className={buttonClass("ghost", cn(size, stacked && "justify-start"))} />
+      )}
       <Link href="/onboarding" className={buttonClass("secondary", cn(size, "truncate"))}>
         {user.name}
       </Link>

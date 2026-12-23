@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import type { EditableCompany } from "@/lib/types";
 import { Alert } from "@/components/ui/alert";
-import { Field } from "@/components/ui/field";
+import { Checkbox, Field } from "@/components/ui/field";
 import { useSaver } from "../use-saver";
 import { SaveRow } from "./save-row";
 
@@ -22,12 +22,13 @@ export function ContactSection({ company, onChange }: Props) {
       email: value("email"),
       phone: value("phone"),
       address: value("address"),
+      show_contact: form.get("show_contact") === "on",
     });
   }
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
-      <Alert>{t("contactPrivate")}</Alert>
+      <Alert>{t("contactVisibility")}</Alert>
       <Field
         label={t("fields.email")}
         name="email"
@@ -50,6 +51,11 @@ export function ContactSection({ company, onChange }: Props) {
         autoComplete="street-address"
         defaultValue={company.address ?? ""}
         error={fieldError("address")}
+      />
+      <Checkbox
+        label={t("showContact")}
+        name="show_contact"
+        defaultChecked={company.show_contact}
       />
       <SaveRow pending={pending} saved={saved} formError={formError} />
     </form>

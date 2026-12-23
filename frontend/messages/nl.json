@@ -10,7 +10,8 @@
     "signup": "Registreren",
     "openMenu": "Menu openen",
     "closeMenu": "Menu sluiten",
-    "logout": "Uitloggen"
+    "logout": "Uitloggen",
+    "inbox": "Berichten"
   },
   "Home": {
     "headline": "Vind partners en klanten tussen Korea en Europa",
@@ -106,7 +107,6 @@
     "viewPage": "Openbare pagina bekijken",
     "publish": "Publiceren",
     "unpublish": "Publicatie intrekken",
-    "contactPrivate": "Niet zichtbaar op je openbare pagina. Pogo Trade gebruikt dit om je te bereiken.",
     "status": {
       "draft": "Concept",
       "published": "Gepubliceerd"
@@ -179,7 +179,9 @@
       "texts": "Naam en beschrijving",
       "delete": "Product verwijderen",
       "confirmDelete": "Dit product verwijderen? Dit kan niet ongedaan worden gemaakt."
-    }
+    },
+    "contactVisibility": "Je adres staat op je openbare profiel. E-mail en telefoon verschijnen wanneer een bezoeker erom vraagt, als je dat hieronder toestaat.",
+    "showContact": "E-mail en telefoon tonen op ons openbare profiel"
   },
   "Company": {
     "machineTranslated": "Automatisch vertaald uit het {language}",
@@ -192,7 +194,14 @@
     "byCompany": "Van <company>{name}</company>",
     "claimTitle": "Is dit jouw bedrijf?",
     "claimText": "Dit profiel is gemaakt op basis van openbare informatie. Claim het gratis om de gegevens bij te werken en je producten toe te voegen.",
-    "claimAction": "Dit bedrijf claimen"
+    "claimAction": "Dit bedrijf claimen",
+    "contactTitle": "Contact",
+    "sendMessage": "Bericht sturen",
+    "sendMessageHint": "Je bericht gaat naar het team van het bedrijf op Pogo Trade.",
+    "contactUnclaimed": "Dit bedrijf staat nog niet op Pogo Trade. Neem rechtstreeks contact op via de gegevens hieronder, afkomstig van de openbare website.",
+    "showContact": "E-mail en telefoon tonen",
+    "showContactError": "De contactgegevens konden niet worden geladen. Probeer het opnieuw.",
+    "contactUnclaimedNone": "Dit bedrijf staat nog niet op Pogo Trade en er zijn geen openbare contactgegevens gevonden."
   },
   "Claim": {
     "pageTitle": "Claim je bedrijf",
@@ -247,5 +256,86 @@
     "next": "Volgende",
     "page": "Pagina {page} van {pages}",
     "productCount": "{count, plural, one {1 product} other {# producten}}"
+  },
+  "Contact": {
+    "pageTitle": "Contact opnemen met een bedrijf",
+    "title": "Contact opnemen met {name}",
+    "intro": "Stel je bedrijf voor en vertel wat je zoekt. Het bedrijf accepteert je aanvraag voordat jullie het gesprek kunnen voortzetten.",
+    "notFound": "Bedrijf niet gevonden",
+    "ownCompany": "Dit is je eigen bedrijf.",
+    "unclaimed": "Dit bedrijf staat nog niet op Pogo Trade en kan hier dus geen berichten ontvangen. Gebruik het e-mailadres of telefoonnummer op het profiel.",
+    "needCompany": "Voeg eerst je eigen bedrijf toe om contact op te nemen met bedrijven: zoek het in de bedrijvengids of maak een profiel aan.",
+    "needCompanyAction": "Je bedrijf instellen",
+    "from": "Schrijven als",
+    "existing": "Je hebt al een gesprek of aanvraag met dit bedrijf.",
+    "openExisting": "Gesprek openen",
+    "publishFirst": "Publiceer eerst het profiel van je bedrijf, zodat ze zien wie er schrijft.",
+    "publishAction": "Profiel bewerken en publiceren",
+    "purpose": "Doel",
+    "choose": "Kies…",
+    "purposes": {
+      "buying": "Inkoop",
+      "supplying": "Onze producten aanbieden",
+      "distribution": "Distributie",
+      "partnership": "Samenwerking",
+      "investment": "Investering",
+      "other": "Anders"
+    },
+    "subject": "Onderwerp",
+    "message": "Bericht",
+    "messageHint": "Minstens 20 tekens. Noem indien mogelijk aantallen, markten of termijnen.",
+    "attach": "Bestanden bijvoegen",
+    "attachHint": "Tot 5 bestanden van 10 MB: pdf, afbeeldingen, Office-documenten.",
+    "removeFile": "{name} verwijderen",
+    "fileTooBig": "{name} is groter dan 10 MB.",
+    "send": "Aanvraag versturen",
+    "privacy": "Alleen het team van het bedrijf ziet je bericht. Je e-mailadres wordt niet gedeeld."
+  },
+  "Inbox": {
+    "title": "Berichten",
+    "company": "Bedrijf",
+    "noCompany": "Berichten worden door bedrijven verstuurd en ontvangen. Voeg je bedrijf toe om te beginnen.",
+    "noCompanyAction": "Je bedrijf instellen",
+    "boxes": {
+      "messages": "Gesprekken",
+      "requests": "Aanvragen",
+      "sent": "Verstuurd"
+    },
+    "empty": {
+      "messages": "Nog geen gesprekken.",
+      "requests": "Geen openstaande contactaanvragen.",
+      "sent": "Geen verstuurde aanvragen die op antwoord wachten."
+    },
+    "you": "Jij",
+    "unread": "Ongelezen",
+    "status": {
+      "pending": "Wacht op antwoord",
+      "open": "Open",
+      "declined": "Afgewezen"
+    },
+    "notFound": "Gesprek niet gevonden.",
+    "back": "Berichten",
+    "waiting": "Je aanvraag is verstuurd. Je kunt weer schrijven zodra het bedrijf hem accepteert.",
+    "waitingForManager": "Een eigenaar of beheerder van je bedrijf kan deze aanvraag accepteren of afwijzen.",
+    "declinedByYou": "Je hebt deze aanvraag afgewezen.",
+    "declinedByThem": "Het bedrijf heeft deze aanvraag afgewezen.",
+    "answerText": "Accepteer om te antwoorden en het gesprek voort te zetten. Wijs je af, dan wordt het bedrijf daar netjes over geïnformeerd.",
+    "accept": "Accepteren",
+    "decline": "Afwijzen",
+    "writePlaceholder": "Schrijf een bericht…",
+    "send": "Versturen",
+    "report": "Spam of misbruik melden",
+    "reportTitle": "Dit gesprek melden",
+    "reportReason": "Reden",
+    "reasons": {
+      "spam": "Spam of ongevraagde reclame",
+      "fraud": "Fraude of oplichting",
+      "abuse": "Beledigend of aanstootgevend",
+      "other": "Iets anders"
+    },
+    "reportDetails": "Details (optioneel)",
+    "reportSend": "Melding versturen",
+    "reportSent": "Bedankt. Ons team bekijkt het.",
+    "cancel": "Annuleren"
   }
 }
