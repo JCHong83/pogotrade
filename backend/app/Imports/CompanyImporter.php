@@ -151,8 +151,14 @@ class CompanyImporter
             return null;
         }
 
-        // Only an unambiguous match: a group's companies may share one website.
-        $byDomain = Company::where('website_domain', $domain)->limit(2)->get();
+        // Only an unambiguous match: a group's companies may share one website. A group's
+        // companies in other countries are not the same company, and a profile from this
+        // source is matched by its own reference: another one with the same website is a
+        // second company of the group.
+        $byDomain = Company::where('website_domain', $domain)
+            ->where('country', $record['country'])
+            ->where(fn ($q) => $q->whereNull('import_source')->orWhere('import_source', '!=', $this->source))
+            ->limit(2)->get();
 
         return $byDomain->count() === 1 ? $byDomain->first() : null;
     }

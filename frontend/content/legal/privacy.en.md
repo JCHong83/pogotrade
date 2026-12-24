@@ -46,7 +46,14 @@ When you choose a new password, we check it against lists of passwords exposed i
 
 ### 2.4 Profiles compiled from public sources
 
-Some profiles were compiled from public business registers and directories, before anyone from the company joined Pogo Trade. Each such profile names its source. The sources we use are: [list of sources, with links].
+Some profiles were compiled from public business registers and directories, before anyone from the company joined Pogo Trade. Each such profile names its source. The sources we use are:
+
+- [Wikidata](https://www.wikidata.org) (CC0)
+- the Norwegian Central Coordinating Register for Legal Entities, from the [Brønnøysund Register Centre](https://www.brreg.no). It contains data under the Norwegian licence for Open Government data (NLOD) distributed by the Brønnøysund Register Centre.
+- the Finnish Trade Register and Business Information System, from the [Finnish Patent and Registration Office](https://www.prh.fi) (CC BY 4.0)
+- the Sirene register of [INSEE](https://www.sirene.fr), France (Licence Ouverte 2.0)
+
+From the registers we take limited companies only, never sole traders, and no names of board members or owners.
 
 - **Data:** business information about the company. We keep only business mailboxes (such as info@ or sales@) and leave out email addresses that name a person, unless the source is a public register in which publishing them is the norm.
 - **Purpose:** a directory of companies in Korea and Europe that are relevant to trade between them.

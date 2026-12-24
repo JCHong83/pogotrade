@@ -56,6 +56,19 @@ it('updates on re-import, matching by source and id, then by website', function 
         ->and(Company::sole()->phone)->toBe('+82 2 1234');
 });
 
+it('keeps a group\'s companies apart when they share a website', function () {
+    (new CompanyImporter('wikidata'))->import(importRecord(['external_id' => 'Q1', 'country' => 'SE', 'website' => 'https://www.group.com']));
+
+    // The group's company in another country is not the same company.
+    $importer = new CompanyImporter('prh');
+    $importer->import(importRecord(['external_id' => 'FI-1', 'country' => 'FI', 'website' => 'https://www.group.com']));
+    // Nor is a second company from the same source with the same website.
+    $importer->import(importRecord(['external_id' => 'FI-2', 'name' => 'Group Services Oy', 'country' => 'FI', 'website' => 'https://www.group.com']));
+
+    expect(Company::count())->toBe(3)
+        ->and(Company::where('import_ref', 'Q1')->sole()->country)->toBe('SE');
+});
+
 it('does not match companies by shared hosting domains', function () {
     $importer = new CompanyImporter('kr-registry');
     $importer->import(importRecord(['external_id' => 'A', 'website' => 'https://blog.naver.com/a']));
