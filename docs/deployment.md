@@ -126,17 +126,25 @@ In order, staging before production. Sections above give the details.
 
 ### 1. Business basics
 
-- [ ] The operating company chosen: its legal name, address, registration number and VAT ID go into the legal texts, and the Stripe and Anthropic accounts are opened under it
-- [ ] Domain registered, with mailboxes for general contact, privacy requests, reports of illegal content and the DSA single point of contact
+- [x] Operator: Hong Jae Chol, sole trader (impresa individuale) under the regime forfettario, Via San Carlo 55, 20007 Cornaredo (MI), REA MI-2564660, VAT ID IT11620740966; in the legal texts and the site footer (the P.IVA must be on the home page, DPR 633/72 art. 35)
+- [x] Domain sogdan.com bought
+- [ ] Mailboxes set up: `hello@` (general contact, imprint, sender of the site's emails), `privacy@` (privacy requests and officer), `report@` (reports of illegal content and objections), `dsa@` (DSA single point of contact)
+- [ ] Stripe and Anthropic accounts opened in the operator's name (steps 4 and 5)
 
 ### 2. Legal texts (`frontend/content/legal/`)
 
-- [ ] Placeholders in [square brackets] filled in: company details, dates, governing law and court, the Korean privacy officer, hosting providers and regions, the EU supervisory authority
-- [ ] Reviewed by a lawyer, then `<!-- draft -->` removed. Open points for the review:
-  - the legal basis for transfers to Singapore, Hong Kong, the Philippines and Thailand (section 5 is still blank), and those countries' own laws (Japan's APPI, Thailand's PDPA, the Philippines' Data Privacy Act)
-  - whether unclaimed profiles from business registers show street addresses (many Singapore companies are registered at home addresses; hiding them for register imports is the cautious choice)
-  - Anthropic's retention for AI search, once step 4 settles it
-- [ ] Professional translations added
+- [x] Operator, address, register, VAT ID, governing law (Italy), courts (Milan), lead authority (Garante), contact addresses and billing-record retention (10 years) filled in
+- [ ] "Last updated" date in the terms and privacy policy, set on launch day
+- [ ] Hosting providers and regions in the privacy policy (sections 4 and 5), once step 3 settles them
+- [ ] Reviewed by a lawyer who knows Italian commercial law and the GDPR, then `<!-- draft -->` removed from each file. Points the drafts leave to the review, each marked in the text:
+  - **Liability cap (terms 11.3).** Liability is limited to the fees paid in the last 12 months, at least €500. Under Italian law liability for intent or gross negligence can't be excluded (art. 1229 Civil Code), and onerous clauses in standard terms (limits of liability, the exclusive Milan court, automatic renewal) bind only if the customer approves them specifically (art. 1341–1342 Civil Code, "clausole vessatorie"). Online this usually means a second checkbox at signup listing those clauses; without it they could be void against an Italian customer. If the lawyer asks for one, the signup form needs that checkbox
+  - **Transfers to Singapore, Hong Kong, the Philippines and Thailand (privacy section 5, still blank).** When a company there reads a message or profile from an EU company, personal data leaves the EU. Japan and Korea have EU adequacy decisions; these four don't, so the policy must name the legal basis (for example the European Commission's standard contractual clauses, or the exception for performing the contract the user asked for, art. 49 GDPR)
+  - **Asian privacy laws.** Japan (APPI), Thailand (PDPA) and the Philippines (Data Privacy Act) may add duties of their own, such as notices or a local representative
+  - **Korean domestic agent (privacy "Representatives").** Korea requires one only from foreign businesses above revenue or user thresholds (PIPA art. 31-2); very likely not needed, to be confirmed. If not, remove the line
+  - **Identity documents in claims (privacy 2.7, claims with documents).** Companies without their own email domain upload an identity document, and some countries protect national ID numbers specially (Korea's resident registration number, for example). Confirm whether the policy needs to say more, or whether users should be asked to mask such numbers
+  - **Anthropic's retention for AI search (privacy section 5 table).** 30 days, or nothing under zero data retention, once step 4 settles it
+  - **Unclaimed register profiles.** Already cautious: street addresses from imports are never shown, contact people and claimed companies' addresses only to Pro members. Confirm this is enough, and that showing registers' business email and phone on unclaimed profiles is fine
+- [ ] Professional translations of the reviewed texts added (they exist only in English)
 - [ ] Data processing agreements accepted with every provider the privacy policy lists
 
 ### 3. Hosting and services (EU regions)

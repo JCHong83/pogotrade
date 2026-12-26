@@ -6,7 +6,7 @@ use App\Models\Conversation;
 
 class ContactRequestsChart extends DailyChart
 {
-    protected static ?int $sort = 3;
+    protected static ?int $sort = 4;
 
     protected ?string $heading = 'Contact requests per day';
 

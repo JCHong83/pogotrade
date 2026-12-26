@@ -61,6 +61,13 @@ return [
         ],
     ],
 
+    // Revenue limits of the Italian flat-rate scheme (regime forfettario) the
+    // operator is under, in cents, for the admin dashboard (FlatRateRevenue).
+    // Revenue counts when collected. Above `next_year` the scheme ends from the
+    // following year; above `immediate` it ends at once, and VAT applies from
+    // the invoice that crosses it. Check the current limits with the accountant.
+    'flat_rate_limits' => ['next_year' => 8_500_000, 'immediate' => 10_000_000],
+
     // Companies a user may create while belonging to this many (abuse
     // protection: the daily request limit is per company).
     'max_companies_per_user' => 10,
