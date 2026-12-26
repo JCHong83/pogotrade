@@ -27,6 +27,13 @@ return [
         // Licence Ouverte 2.0, INSEE Sirene. Active commercial companies (legal category 5),
         // 10+ staff, published only where the company has not opted out of distribution.
         'sirene' => ['name' => 'INSEE Sirene (Licence Ouverte)', 'url' => 'https://www.sirene.fr'],
+        // Singapore Open Data Licence 1.0 (commercial use allowed; a notice naming the
+        // dataset, date and portal, with a link to the licence, is required: profiles
+        // link to the dataset, the privacy policy gives the full notice). ACRA
+        // Information on Corporate Entities: live local companies limited by shares and
+        // foreign company branches, incorporated 5+ years ago; no investment holding,
+        // management consultancy or general wholesale shells, no public or non-profit bodies.
+        'acra' => ['name' => 'ACRA Information on Corporate Entities, data.gov.sg (Singapore Open Data Licence 1.0)', 'url' => 'https://data.gov.sg/collections/2/view'],
         // 'kr-ftc' => ['name' => 'Korea Fair Trade Commission business register', 'url' => 'https://www.ftc.go.kr'],
     ],
 

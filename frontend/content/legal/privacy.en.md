@@ -52,6 +52,7 @@ Some profiles were compiled from public business registers and directories, befo
 - the Norwegian Central Coordinating Register for Legal Entities, from the [Brønnøysund Register Centre](https://www.brreg.no). It contains data under the Norwegian licence for Open Government data (NLOD) distributed by the Brønnøysund Register Centre.
 - the Finnish Trade Register and Business Information System, from the [Finnish Patent and Registration Office](https://www.prh.fi) (CC BY 4.0)
 - the Sirene register of [INSEE](https://www.sirene.fr), France (Licence Ouverte 2.0)
+- the Singapore register of the Accounting and Corporate Regulatory Authority (ACRA). Contains information from [ACRA Information on Corporate Entities](https://data.gov.sg/collections/2/view) accessed on 26 December 2026 from data.gov.sg, which is made available under the terms of the [Singapore Open Data Licence version 1.0](https://data.gov.sg/open-data-licence).
 
 From the registers we take limited companies only, never sole traders, and no names of board members or owners.
 
