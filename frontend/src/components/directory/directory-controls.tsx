@@ -11,6 +11,11 @@ import {
   type DirectorySort,
 } from "@/lib/directory";
 import { countryOptions } from "@/lib/regions";
+import {
+  AiSearchToggle,
+  SearchSubmit,
+  useAiSearchAvailable,
+} from "@/components/search/ai-search-toggle";
 import type { DirectoryFacets, Taxonomy } from "@/lib/types";
 
 type Navigate = (changes: Partial<DirectoryParams>) => void;
@@ -61,16 +66,21 @@ export function PendingResults({ children }: { children: React.ReactNode }) {
 
 export function SearchBar() {
   const t = useTranslations("Directory");
+  const tAi = useTranslations("AiSearch");
   const { params, navigate } = useDirectory();
+  const [ai, setAi] = useState(params.ai);
+  const available = useAiSearchAvailable();
+  // The switch shows off for people who can't use it, even on an ?ai=1 link.
+  const on = ai && available !== false;
 
   return (
     <form
       role="search"
-      className="flex gap-2"
+      className="flex flex-col gap-2 sm:flex-row"
       onSubmit={(event) => {
         event.preventDefault();
         const q = String(new FormData(event.currentTarget).get("q") ?? "").trim();
-        navigate({ q });
+        navigate({ q, ai: on && q !== "" });
       }}
     >
       <input
@@ -79,17 +89,16 @@ export function SearchBar() {
         name="q"
         type="search"
         defaultValue={params.q}
-        placeholder={t("searchPlaceholder")}
-        aria-label={t("searchPlaceholder")}
+        maxLength={on ? 500 : 120}
+        placeholder={on ? tAi("placeholder") : t("searchPlaceholder")}
+        aria-label={on ? tAi("placeholder") : t("searchPlaceholder")}
         enterKeyHint="search"
-        className="focus:ring-foreground/20 h-12 min-w-0 flex-1 rounded-xl border border-black/15 bg-transparent px-4 text-base outline-none focus:ring-2 dark:border-white/20"
+        className="focus:ring-foreground/20 h-12 w-full min-w-0 rounded-xl border border-black/15 bg-transparent px-4 text-base outline-none focus:ring-2 sm:flex-1 dark:border-white/20"
       />
-      <button
-        type="submit"
-        className="bg-foreground text-background h-12 shrink-0 rounded-xl px-5 font-medium transition hover:opacity-85"
-      >
-        {t("searchAction")}
-      </button>
+      <div className="flex items-center gap-2">
+        <AiSearchToggle on={on} onChange={setAi} />
+        <SearchSubmit ai={on} label={t("searchAction")} className="flex-1 sm:flex-none" />
+      </div>
     </form>
   );
 }

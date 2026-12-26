@@ -340,6 +340,24 @@
     "page": "Seite {page} von {pages}",
     "productCount": "{count, plural, one {1 Produkt} other {# Produkte}}"
   },
+  "AiSearch": {
+    "toggle": "KI",
+    "toggleLabel": "KI-Suche verwenden",
+    "action": "KI-Suche",
+    "placeholder": "Beschreiben Sie, was Sie brauchen, z. B. Kaffeeröstereien und Becherlieferanten für ein Café in Seoul",
+    "proOnly": "Die KI-Suche ist Teil des Pro-Plans",
+    "pro": "Pro",
+    "searching": "Die KI-Suche sammelt Unternehmen…",
+    "results": "{count, plural, =0 {Keine Unternehmen gefunden} one {1 Unternehmen gefunden} other {# Unternehmen gefunden}}",
+    "remaining": "{count, plural, one {Noch 1 KI-Suche diesen Monat} other {Noch # KI-Suchen diesen Monat}}",
+    "empty": "Die KI-Suche hat keine Unternehmen gefunden. Beschreiben Sie es anders.",
+    "signIn": "Melden Sie sich an, um die KI-Suche (Teil von Pro) zu nutzen.",
+    "signInAction": "Anmelden",
+    "upgrade": "Die KI-Suche ist Teil des Pro-Plans. Sie funktioniert, wenn Sie zu einem Unternehmen mit Pro gehören.",
+    "upgradeAction": "Pläne ansehen",
+    "regular": "Normale Suche verwenden",
+    "tooShort": "Beschreiben Sie mit ein paar Worten mehr, was Sie brauchen."
+  },
   "Contact": {
     "pageTitle": "Unternehmen kontaktieren",
     "title": "{name} kontaktieren",
@@ -564,7 +582,6 @@
       "year": "/ Jahr"
     },
     "yearSaving": "Sie sparen {amount} pro Jahr gegenüber monatlicher Zahlung.",
-    "soon": "demnächst",
     "notIncluded": "nicht enthalten",
     "compareHint": "Beide Tarife sind mit ihren Leistungen aufgeführt.",
     "plans": {
@@ -585,7 +602,7 @@
       "requests": "{count} neue Kontaktanfragen pro Tag",
       "translation": "Automatische Übersetzung in alle 12 Sprachen",
       "chatTranslation": "Übersetzer in Chat-Räumen, wenn beide Unternehmen Pro haben",
-      "ai": "KI-Suche"
+      "ai": "KI-Suche: beschreiben, was Sie brauchen, und sich ergänzende Unternehmen finden"
     },
     "cta": {
       "free": "Kostenlos starten",

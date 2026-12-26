@@ -11,6 +11,8 @@ export type DirectoryParams = {
   verified: boolean;
   sort: DirectorySort;
   page: number;
+  /** AI search (Pro): the words are a description, answered with one list of companies. */
+  ai: boolean;
 };
 
 type RawParams = Record<string, string | string[] | undefined>;
@@ -24,14 +26,19 @@ const first = (value: string | string[] | undefined) =>
 export function parseDirectoryParams(raw: RawParams): DirectoryParams {
   const sort = first(raw.sort);
   const page = Number.parseInt(first(raw.page), 10);
+  const ai = first(raw.ai) === "1";
   return {
-    q: first(raw.q).trim().slice(0, 120),
+    // AI search takes a longer description.
+    q: first(raw.q)
+      .trim()
+      .slice(0, ai ? 500 : 120),
     country: list(raw.country).map((c) => c.toUpperCase()),
     sector: list(raw.sector),
     size: list(raw.size),
     verified: first(raw.verified) === "1",
     sort: sort === "name" || sort === "newest" ? sort : "",
     page: Number.isFinite(page) && page > 1 ? page : 1,
+    ai,
   };
 }
 
@@ -39,6 +46,7 @@ export function parseDirectoryParams(raw: RawParams): DirectoryParams {
 export function directoryQuery(params: Partial<DirectoryParams>): string {
   const search = new URLSearchParams();
   if (params.q) search.set("q", params.q);
+  if (params.ai) search.set("ai", "1");
   for (const key of ["country", "sector", "size"] as const) {
     for (const value of params[key] ?? []) search.append(key, value);
   }
@@ -67,6 +75,7 @@ export function activeFilterCount(params: DirectoryParams) {
 export function isIndexableView(params: DirectoryParams) {
   return (
     !params.q &&
+    !params.ai &&
     !params.size.length &&
     !params.verified &&
     !params.sort &&

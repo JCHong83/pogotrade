@@ -340,6 +340,24 @@
     "page": "Página {page} de {pages}",
     "productCount": "{count, plural, one {1 produto} other {# produtos}}"
   },
+  "AiSearch": {
+    "toggle": "IA",
+    "toggleLabel": "Usar a pesquisa com IA",
+    "action": "Pesquisa com IA",
+    "placeholder": "Descreva o que precisa, p. ex. torrefações e fornecedores de copos para um café em Seul",
+    "proOnly": "A pesquisa com IA faz parte do plano Pro",
+    "pro": "Pro",
+    "searching": "A pesquisa com IA está a reunir empresas…",
+    "results": "{count, plural, =0 {Nenhuma empresa encontrada} one {1 empresa encontrada} other {# empresas encontradas}}",
+    "remaining": "{count, plural, one {Resta 1 pesquisa com IA este mês} other {Restam # pesquisas com IA este mês}}",
+    "empty": "A pesquisa com IA não encontrou empresas. Experimente descrever de outra forma.",
+    "signIn": "Inicie sessão para usar a pesquisa com IA, incluída no plano Pro.",
+    "signInAction": "Iniciar sessão",
+    "upgrade": "A pesquisa com IA faz parte do plano Pro. Funciona quando pertence a uma empresa com Pro.",
+    "upgradeAction": "Ver planos",
+    "regular": "Usar a pesquisa normal",
+    "tooShort": "Descreva o que precisa com mais algumas palavras."
+  },
   "Contact": {
     "pageTitle": "Contactar uma empresa",
     "title": "Contactar {name}",
@@ -564,7 +582,6 @@
       "year": "/ ano"
     },
     "yearSaving": "Poupa {amount} por ano em relação à faturação mensal.",
-    "soon": "em breve",
     "notIncluded": "não incluído",
     "compareHint": "Ambos os planos estão listados com o que incluem.",
     "plans": {
@@ -585,7 +602,7 @@
       "requests": "{count} novos pedidos de contacto por dia",
       "translation": "Tradução automática para os 12 idiomas",
       "chatTranslation": "Tradutor nas salas de chat, quando ambas as empresas têm Pro",
-      "ai": "Pesquisa com IA"
+      "ai": "Pesquisa com IA: descreva o que precisa e encontre empresas complementares"
     },
     "cta": {
       "free": "Começar grátis",

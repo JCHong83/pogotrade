@@ -7,6 +7,10 @@ use App\Filament\AdminAuditor;
 use App\Media\ImageStore;
 use App\Models\Company;
 use App\Models\User;
+use App\Search\Ai\ClaudeSearchPlanner;
+use App\Search\Ai\FakeSearchPlanner;
+use App\Search\Ai\NullSearchPlanner;
+use App\Search\Ai\SearchPlanner;
 use App\Translation\DeepLTranslator;
 use App\Translation\FakeTranslator;
 use App\Translation\NullTranslator;
@@ -33,6 +37,12 @@ class AppServiceProvider extends ServiceProvider
             'deepl' => new DeepLTranslator((string) config('services.deepl.key')),
             'fake' => new FakeTranslator,
             default => new NullTranslator,
+        });
+
+        $this->app->singleton(SearchPlanner::class, fn () => match (config('services.ai_search.driver')) {
+            'claude' => new ClaudeSearchPlanner((string) config('services.anthropic.key'), (string) config('services.ai_search.model')),
+            'fake' => new FakeSearchPlanner,
+            default => new NullSearchPlanner,
         });
 
         $this->app->singleton(ImageStore::class);

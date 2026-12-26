@@ -340,6 +340,24 @@
     "page": "Page {page} sur {pages}",
     "productCount": "{count, plural, one {1 produit} other {# produits}}"
   },
+  "AiSearch": {
+    "toggle": "IA",
+    "toggleLabel": "Utiliser la recherche IA",
+    "action": "Recherche IA",
+    "placeholder": "Décrivez ce qu'il vous faut, p. ex. des torréfacteurs et des fournisseurs de gobelets pour un café à Séoul",
+    "proOnly": "La recherche IA fait partie de l'offre Pro",
+    "pro": "Pro",
+    "searching": "La recherche IA rassemble des entreprises…",
+    "results": "{count, plural, =0 {Aucune entreprise trouvée} one {1 entreprise trouvée} other {# entreprises trouvées}}",
+    "remaining": "{count, plural, one {Il reste 1 recherche IA ce mois-ci} other {Il reste # recherches IA ce mois-ci}}",
+    "empty": "La recherche IA n'a trouvé aucune entreprise. Essayez de le décrire autrement.",
+    "signIn": "Connectez-vous pour utiliser la recherche IA, incluse dans l'offre Pro.",
+    "signInAction": "Se connecter",
+    "upgrade": "La recherche IA fait partie de l'offre Pro. Elle fonctionne si vous faites partie d'une entreprise abonnée à Pro.",
+    "upgradeAction": "Voir les offres",
+    "regular": "Utiliser la recherche normale",
+    "tooShort": "Décrivez ce qu'il vous faut en quelques mots de plus."
+  },
   "Contact": {
     "pageTitle": "Contacter une entreprise",
     "title": "Contacter {name}",
@@ -564,7 +582,6 @@
       "year": "/ an"
     },
     "yearSaving": "Vous économisez {amount} par an par rapport à la facturation mensuelle.",
-    "soon": "bientôt",
     "notIncluded": "non inclus",
     "compareHint": "Les deux formules sont listées avec leur contenu.",
     "plans": {
@@ -585,7 +602,7 @@
       "requests": "{count} nouvelles demandes de contact par jour",
       "translation": "Traduction automatique dans les 12 langues",
       "chatTranslation": "Traducteur dans les salons de discussion, si les deux entreprises ont Pro",
-      "ai": "Recherche par IA"
+      "ai": "Recherche IA : décrivez ce qu'il vous faut et trouvez des entreprises complémentaires"
     },
     "cta": {
       "free": "Commencer gratuitement",

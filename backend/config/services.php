@@ -47,6 +47,21 @@ return [
         'key' => env('DEEPL_KEY'),
     ],
 
+    /*
+    | AI search (Pro): Claude turns a description into directory searches.
+    | "claude" (needs ANTHROPIC_API_KEY), "fake" (local dev and tests: searches
+    | the words as typed, no AI) or "null" (off). Haiku is fast and cheap, and
+    | planning a search is light work; any current Claude model ID works here.
+    */
+    'ai_search' => [
+        'driver' => env('AI_SEARCH_DRIVER', 'null'),
+        'model' => env('AI_SEARCH_MODEL', 'claude-haiku-5-5'),
+    ],
+
+    'anthropic' => [
+        'key' => env('ANTHROPIC_API_KEY'),
+    ],
+
     'meilisearch' => [
         'host' => env('MEILISEARCH_HOST', 'http://meilisearch:7700'),
         'key' => env('MEILISEARCH_KEY'),

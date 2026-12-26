@@ -340,6 +340,24 @@
     "page": "{page} / {pages} ページ",
     "productCount": "{count, plural, other {製品 #件}}"
   },
+  "AiSearch": {
+    "toggle": "AI",
+    "toggleLabel": "AI検索を使う",
+    "action": "AI検索",
+    "placeholder": "必要なものを説明してください。例：ソウルのカフェ向けのコーヒー焙煎業者とカップの仕入れ先",
+    "proOnly": "AI検索はProプランに含まれています",
+    "pro": "Pro",
+    "searching": "AI検索が企業を探しています…",
+    "results": "{count, plural, =0 {企業が見つかりません} other {#社が見つかりました}}",
+    "remaining": "{count, plural, other {今月のAI検索は残り#回}}",
+    "empty": "AI検索で企業が見つかりませんでした。別の言い方で説明してみてください。",
+    "signIn": "AI検索（Proプラン）を使うにはログインしてください。",
+    "signInAction": "ログイン",
+    "upgrade": "AI検索はProプランに含まれています。Proプランの企業に所属している場合に利用できます。",
+    "upgradeAction": "プランを見る",
+    "regular": "通常の検索を使う",
+    "tooShort": "必要なものをもう少し詳しく説明してください。"
+  },
   "Contact": {
     "pageTitle": "企業に問い合わせる",
     "title": "{name}に問い合わせる",
@@ -564,7 +582,6 @@
       "year": "/ 年"
     },
     "yearSaving": "月払いと比べて年間{amount}お得です。",
-    "soon": "近日公開",
     "notIncluded": "含まれません",
     "compareHint": "両プランとその内容を一覧で示しています。",
     "plans": {
@@ -585,7 +602,7 @@
       "requests": "1日{count}件の新規問い合わせ",
       "translation": "12言語すべてへの自動翻訳",
       "chatTranslation": "チャットルームの翻訳機能（両社がProの場合）",
-      "ai": "AI検索"
+      "ai": "AI検索：必要なものを説明して、補完し合う企業を見つける"
     },
     "cta": {
       "free": "無料で始める",

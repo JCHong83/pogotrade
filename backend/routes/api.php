@@ -24,6 +24,7 @@ use App\Http\Controllers\HealthController;
 use App\Http\Controllers\Messaging\ChatRoomController;
 use App\Http\Controllers\Messaging\ContactController;
 use App\Http\Controllers\Messaging\ConversationController;
+use App\Http\Controllers\Search\AiSearchController;
 use App\Http\Controllers\Site\HomeController;
 use App\Http\Controllers\Site\SitemapController;
 use App\Http\Controllers\Team\InvitationController;
@@ -89,6 +90,9 @@ Route::prefix('v1')->group(function () {
     Route::middleware(['auth:sanctum', 'verified'])->group(function () {
         Route::get('/companies/{slug}/contact', [ContactController::class, 'show']);
         Route::post('/companies/{slug}/contact', [ContactController::class, 'store'])->middleware('throttle:10,1,contact');
+
+        // AI search (Pro), counted against the company's monthly allowance
+        Route::post('/ai-search', AiSearchController::class)->middleware('throttle:10,1,ai-search');
 
         Route::get('/conversations', [ConversationController::class, 'index']);
         Route::get('/conversations/counts', [ConversationController::class, 'counts']);

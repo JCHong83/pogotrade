@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Meilisearch\Client;
+use Meilisearch\Contracts\TasksQuery;
 use Tests\TestCase;
 
 /*
@@ -44,7 +46,16 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+/** Waits until the real Meilisearch (a "testing_" index) has finished indexing. */
+function waitForSearchIndex(): void
 {
-    // ..
+    $client = app(Client::class);
+    for ($i = 0; $i < 100; $i++) {
+        $busy = $client->getTasks((new TasksQuery)->setStatuses(['enqueued', 'processing']))->getResults();
+        if ($busy === []) {
+            return;
+        }
+        usleep(50_000);
+    }
+    throw new RuntimeException('Meilisearch did not finish indexing.');
 }

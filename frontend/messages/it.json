@@ -340,6 +340,24 @@
     "page": "Pagina {page} di {pages}",
     "productCount": "{count, plural, one {1 prodotto} other {# prodotti}}"
   },
+  "AiSearch": {
+    "toggle": "AI",
+    "toggleLabel": "Usa la ricerca AI",
+    "action": "Ricerca AI",
+    "placeholder": "Descrivi ciò che ti serve, ad es. torrefazioni e fornitori di bicchieri per un bar a Seul",
+    "proOnly": "La ricerca AI fa parte del piano Pro",
+    "pro": "Pro",
+    "searching": "La ricerca AI sta raccogliendo aziende…",
+    "results": "{count, plural, =0 {Nessuna azienda trovata} one {1 azienda trovata} other {# aziende trovate}}",
+    "remaining": "{count, plural, one {1 ricerca AI rimasta questo mese} other {# ricerche AI rimaste questo mese}}",
+    "empty": "La ricerca AI non ha trovato aziende. Prova a descriverlo in un altro modo.",
+    "signIn": "Accedi per usare la ricerca AI, inclusa nel piano Pro.",
+    "signInAction": "Accedi",
+    "upgrade": "La ricerca AI fa parte del piano Pro. Funziona quando fai parte di un'azienda con Pro.",
+    "upgradeAction": "Vedi i piani",
+    "regular": "Usa la ricerca normale",
+    "tooShort": "Descrivi ciò che ti serve con qualche parola in più."
+  },
   "Contact": {
     "pageTitle": "Contatta un’azienda",
     "title": "Contatta {name}",
@@ -564,7 +582,6 @@
       "year": "/ anno"
     },
     "yearSaving": "Risparmi {amount} all'anno rispetto alla fatturazione mensile.",
-    "soon": "in arrivo",
     "notIncluded": "non incluso",
     "compareHint": "Entrambi i piani sono elencati con ciò che includono.",
     "plans": {
@@ -585,7 +602,7 @@
       "requests": "{count} nuove richieste di contatto al giorno",
       "translation": "Traduzione automatica in tutte le 12 lingue",
       "chatTranslation": "Traduttore nelle stanze di chat, se entrambe le aziende hanno Pro",
-      "ai": "Ricerca con IA"
+      "ai": "Ricerca AI: descrivi ciò che ti serve e trova aziende complementari"
     },
     "cta": {
       "free": "Inizia gratis",

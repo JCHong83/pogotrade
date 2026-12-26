@@ -340,6 +340,24 @@
     "page": "{pages}페이지 중 {page}페이지",
     "productCount": "{count, plural, other {제품 #개}}"
   },
+  "AiSearch": {
+    "toggle": "AI",
+    "toggleLabel": "AI 검색 사용",
+    "action": "AI 검색",
+    "placeholder": "필요한 것을 설명하세요. 예: 서울 카페를 위한 커피 로스터리와 컵 공급업체",
+    "proOnly": "AI 검색은 Pro 요금제에 포함됩니다",
+    "pro": "Pro",
+    "searching": "AI 검색이 회사를 찾고 있습니다…",
+    "results": "{count, plural, =0 {찾은 회사 없음} other {회사 #곳 찾음}}",
+    "remaining": "{count, plural, other {이번 달 AI 검색 #회 남음}}",
+    "empty": "AI 검색으로 찾은 회사가 없습니다. 다르게 설명해 보세요.",
+    "signIn": "AI 검색(Pro 요금제)을 사용하려면 로그인하세요.",
+    "signInAction": "로그인",
+    "upgrade": "AI 검색은 Pro 요금제에 포함됩니다. Pro 요금제를 사용하는 회사에 소속되어 있을 때 이용할 수 있습니다.",
+    "upgradeAction": "요금제 보기",
+    "regular": "일반 검색 사용",
+    "tooShort": "필요한 것을 조금 더 자세히 설명해 주세요."
+  },
   "Contact": {
     "pageTitle": "회사에 연락하기",
     "title": "{name}에 연락하기",
@@ -564,7 +582,6 @@
       "year": "/ 년"
     },
     "yearSaving": "월간 결제보다 연 {amount} 절약됩니다.",
-    "soon": "출시 예정",
     "notIncluded": "포함되지 않음",
     "compareHint": "두 요금제와 포함 내용이 나열되어 있습니다.",
     "plans": {
@@ -585,7 +602,7 @@
       "requests": "하루 새 연락 요청 {count}건",
       "translation": "12개 언어 자동 번역",
       "chatTranslation": "채팅방 번역 도우미 (두 회사 모두 Pro일 때)",
-      "ai": "AI 검색"
+      "ai": "AI 검색: 필요한 것을 설명하고 서로 보완하는 회사 찾기"
     },
     "cta": {
       "free": "무료로 시작",

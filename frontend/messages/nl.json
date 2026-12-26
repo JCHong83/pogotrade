@@ -340,6 +340,24 @@
     "page": "Pagina {page} van {pages}",
     "productCount": "{count, plural, one {1 product} other {# producten}}"
   },
+  "AiSearch": {
+    "toggle": "AI",
+    "toggleLabel": "AI-zoeken gebruiken",
+    "action": "AI-zoeken",
+    "placeholder": "Beschrijf wat u nodig hebt, bijv. koffiebranders en leveranciers van bekers voor een café in Seoul",
+    "proOnly": "AI-zoeken hoort bij het Pro-abonnement",
+    "pro": "Pro",
+    "searching": "AI-zoeken verzamelt bedrijven…",
+    "results": "{count, plural, =0 {Geen bedrijven gevonden} one {1 bedrijf gevonden} other {# bedrijven gevonden}}",
+    "remaining": "{count, plural, one {Nog 1 AI-zoekopdracht deze maand} other {Nog # AI-zoekopdrachten deze maand}}",
+    "empty": "AI-zoeken heeft geen bedrijven gevonden. Probeer het anders te beschrijven.",
+    "signIn": "Log in om AI-zoeken te gebruiken, onderdeel van Pro.",
+    "signInAction": "Inloggen",
+    "upgrade": "AI-zoeken hoort bij het Pro-abonnement. Het werkt als u bij een bedrijf met Pro hoort.",
+    "upgradeAction": "Abonnementen bekijken",
+    "regular": "Gewoon zoeken",
+    "tooShort": "Beschrijf met wat meer woorden wat u nodig hebt."
+  },
   "Contact": {
     "pageTitle": "Contact opnemen met een bedrijf",
     "title": "Contact opnemen met {name}",
@@ -564,7 +582,6 @@
       "year": "/ jaar"
     },
     "yearSaving": "U bespaart {amount} per jaar ten opzichte van maandelijkse facturering.",
-    "soon": "binnenkort",
     "notIncluded": "niet inbegrepen",
     "compareHint": "Beide abonnementen staan vermeld met wat ze bevatten.",
     "plans": {
@@ -585,7 +602,7 @@
       "requests": "{count} nieuwe contactverzoeken per dag",
       "translation": "Automatische vertaling in alle 12 talen",
       "chatTranslation": "Vertaler in chatruimtes, als beide bedrijven Pro hebben",
-      "ai": "AI-zoeken"
+      "ai": "AI-zoeken: beschrijf wat u nodig hebt en vind bedrijven die elkaar aanvullen"
     },
     "cta": {
       "free": "Gratis beginnen",

@@ -28,6 +28,8 @@ export type User = {
   pending_email: string | null;
   locale: string;
   role: "member" | "platform_admin";
+  /** Whether AI search works for this person (a member of a Pro company), and searches left this month. */
+  ai_search: { available: boolean; remaining: number | null };
   created_at: string;
 };
 

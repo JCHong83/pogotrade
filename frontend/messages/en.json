@@ -340,6 +340,24 @@
     "page": "Page {page} of {pages}",
     "productCount": "{count, plural, one {1 product} other {# products}}"
   },
+  "AiSearch": {
+    "toggle": "AI",
+    "toggleLabel": "Use AI search",
+    "action": "AI search",
+    "placeholder": "Describe what you need, e.g. coffee roasters and cup suppliers for a café in Seoul",
+    "proOnly": "AI search is part of the Pro plan",
+    "pro": "Pro",
+    "searching": "AI search is gathering companies…",
+    "results": "{count, plural, =0 {No companies found} one {1 company found} other {# companies found}}",
+    "remaining": "{count, plural, one {1 AI search left this month} other {# AI searches left this month}}",
+    "empty": "AI search found no companies for this. Try describing it differently.",
+    "signIn": "Sign in to use AI search, part of the Pro plan.",
+    "signInAction": "Sign in",
+    "upgrade": "AI search is part of the Pro plan. It works when you belong to a company on Pro.",
+    "upgradeAction": "See plans",
+    "regular": "Use regular search",
+    "tooShort": "Describe what you need in a few more words."
+  },
   "Contact": {
     "pageTitle": "Contact a company",
     "title": "Contact {name}",
@@ -564,7 +582,6 @@
       "year": "/ year"
     },
     "yearSaving": "You save {amount} a year compared with monthly billing.",
-    "soon": "coming soon",
     "notIncluded": "not included",
     "compareHint": "Both plans are listed with what they include.",
     "plans": {
@@ -585,7 +602,7 @@
       "requests": "{count} new contact requests a day",
       "translation": "Automatic translation into all 12 languages",
       "chatTranslation": "Translator in chat rooms, when both companies are on Pro",
-      "ai": "AI search"
+      "ai": "AI search: describe what you need and find complementary companies"
     },
     "cta": {
       "free": "Get started free",

@@ -21,6 +21,8 @@ return [
                 'translation' => false,
                 // The translator in chat rooms (only when both companies have it).
                 'chat_translation' => false,
+                // AI search: a description in plain words, turned into directory searches.
+                'ai_search' => false,
             ],
             'limits' => [
                 // New contact requests a company may send per 24 hours.
@@ -28,6 +30,9 @@ return [
                 // Characters of chat messages a company may have machine-translated per
                 // calendar month, counted for the company that writes them.
                 'chat_translation_characters' => 0,
+                // AI searches the company's members may run per calendar month (each
+                // new search costs an AI call; repeating a recent one is free).
+                'ai_searches' => 0,
                 'team_members' => null,
                 'products' => null,
             ],
@@ -37,10 +42,12 @@ return [
             'features' => [
                 'translation' => true,
                 'chat_translation' => true,
+                'ai_search' => true,
             ],
             'limits' => [
                 'daily_requests' => 100,
                 'chat_translation_characters' => 1_000_000,
+                'ai_searches' => 300,
                 'team_members' => null,
                 'products' => null,
             ],

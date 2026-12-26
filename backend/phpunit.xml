@@ -38,6 +38,7 @@
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="TRANSLATION_DRIVER" value="fake"/>
+        <env name="AI_SEARCH_DRIVER" value="fake"/>
         <!-- Search is off in tests, except where a test turns it on (tests/Feature/Directory). -->
         <env name="SCOUT_DRIVER" value="null"/>
         <env name="SCOUT_PREFIX" value="testing_"/>

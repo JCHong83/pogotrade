@@ -340,6 +340,24 @@
     "page": "Page {page} ng {pages}",
     "productCount": "{count, plural, one {1 produkto} other {# na produkto}}"
   },
+  "AiSearch": {
+    "toggle": "AI",
+    "toggleLabel": "Gamitin ang AI search",
+    "action": "AI search",
+    "placeholder": "Ilarawan ang kailangan mo, hal. mga coffee roaster at supplier ng tasa para sa isang café sa Seoul",
+    "proOnly": "Bahagi ng Pro plan ang AI search",
+    "pro": "Pro",
+    "searching": "Nangangalap ng mga kumpanya ang AI search…",
+    "results": "{count, plural, =0 {Walang nahanap na kumpanya} one {1 kumpanya ang nahanap} other {# kumpanya ang nahanap}}",
+    "remaining": "{count, plural, one {1 AI search na lang ngayong buwan} other {# AI search na lang ngayong buwan}}",
+    "empty": "Walang nahanap na kumpanya ang AI search. Subukang ilarawan ito sa ibang paraan.",
+    "signIn": "Mag-sign in para magamit ang AI search, bahagi ng Pro plan.",
+    "signInAction": "Mag-sign in",
+    "upgrade": "Bahagi ng Pro plan ang AI search. Gumagana ito kapag kasapi ka ng kumpanyang naka-Pro.",
+    "upgradeAction": "Tingnan ang mga plan",
+    "regular": "Gamitin ang karaniwang paghahanap",
+    "tooShort": "Ilarawan ang kailangan mo sa ilan pang salita."
+  },
   "Contact": {
     "pageTitle": "Kontakin ang isang kumpanya",
     "title": "Kontakin ang {name}",
@@ -564,7 +582,6 @@
       "year": "/ taon"
     },
     "yearSaving": "Makakatipid ka ng {amount} bawat taon kumpara sa buwanang billing.",
-    "soon": "malapit na",
     "notIncluded": "hindi kasama",
     "compareHint": "Nakalista ang dalawang plan kasama ang mga kasama nito.",
     "plans": {
@@ -585,7 +602,7 @@
       "requests": "{count} bagong contact request bawat araw",
       "translation": "Awtomatikong pagsasalin sa lahat ng 12 wika",
       "chatTranslation": "Translator sa mga chat room, kapag parehong naka-Pro ang dalawang kumpanya",
-      "ai": "AI na paghahanap"
+      "ai": "AI search: ilarawan ang kailangan mo at maghanap ng mga kumpanyang magkakaugnay"
     },
     "cta": {
       "free": "Magsimula nang libre",

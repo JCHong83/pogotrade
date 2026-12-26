@@ -58,7 +58,7 @@ export type EditableCompany = {
   role: CompanyRole | null;
   /** The company's plan and what it allows. */
   plan: string;
-  features: { translation: boolean; chat_translation: boolean };
+  features: { translation: boolean; chat_translation: boolean; ai_search: boolean };
   products?: EditableProduct[];
 };
 
@@ -327,7 +327,7 @@ export type BillingInterval = "month" | "year";
 /** A plan as shown on the pricing page (amounts in cents). */
 export type PlanInfo = {
   key: string;
-  features: { translation: boolean; chat_translation: boolean };
+  features: { translation: boolean; chat_translation: boolean; ai_search: boolean };
   limits: Record<"daily_requests" | "team_members" | "products", number | null>;
   prices: Partial<Record<BillingInterval, { amount: number }>>;
 };

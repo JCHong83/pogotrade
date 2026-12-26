@@ -206,7 +206,6 @@ function Upgrade({ billing, plans }: { billing: Billing; plans: Plans }) {
               {key === "requests"
                 ? tPricing("rows.requests", { count: pro.limits.daily_requests ?? 0 })
                 : tPricing(`rows.${key}`)}
-              {key === "ai" && <span className="text-zinc-500"> · {tPricing("soon")}</span>}
             </span>
           </li>
         ))}

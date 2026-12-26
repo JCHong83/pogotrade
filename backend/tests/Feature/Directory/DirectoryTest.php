@@ -4,21 +4,8 @@ use App\Enums\CompanyStatus;
 use App\Models\Company;
 use App\Models\Product;
 use Meilisearch\Client;
-use Meilisearch\Contracts\TasksQuery;
 
-/** These tests use the real Meilisearch (a "testing_" index), like production. */
-function waitForSearchIndex(): void
-{
-    $client = app(Client::class);
-    for ($i = 0; $i < 100; $i++) {
-        $busy = $client->getTasks((new TasksQuery)->setStatuses(['enqueued', 'processing']))->getResults();
-        if ($busy === []) {
-            return;
-        }
-        usleep(50_000);
-    }
-    throw new RuntimeException('Meilisearch did not finish indexing.');
-}
+// These tests use the real Meilisearch (a "testing_" index), like production.
 
 beforeEach(function () {
     config(['scout.driver' => 'meilisearch']);

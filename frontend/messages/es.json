@@ -340,6 +340,24 @@
     "page": "Página {page} de {pages}",
     "productCount": "{count, plural, one {1 producto} other {# productos}}"
   },
+  "AiSearch": {
+    "toggle": "IA",
+    "toggleLabel": "Usar la búsqueda con IA",
+    "action": "Búsqueda con IA",
+    "placeholder": "Describe lo que necesitas, p. ej. tostadores de café y proveedores de vasos para una cafetería en Seúl",
+    "proOnly": "La búsqueda con IA forma parte del plan Pro",
+    "pro": "Pro",
+    "searching": "La búsqueda con IA está reuniendo empresas…",
+    "results": "{count, plural, =0 {No se encontraron empresas} one {1 empresa encontrada} other {# empresas encontradas}}",
+    "remaining": "{count, plural, one {Te queda 1 búsqueda con IA este mes} other {Te quedan # búsquedas con IA este mes}}",
+    "empty": "La búsqueda con IA no encontró empresas. Prueba a describirlo de otra forma.",
+    "signIn": "Inicia sesión para usar la búsqueda con IA, incluida en el plan Pro.",
+    "signInAction": "Iniciar sesión",
+    "upgrade": "La búsqueda con IA forma parte del plan Pro. Funciona si perteneces a una empresa con Pro.",
+    "upgradeAction": "Ver planes",
+    "regular": "Usar la búsqueda normal",
+    "tooShort": "Describe lo que necesitas con algunas palabras más."
+  },
   "Contact": {
     "pageTitle": "Contactar con una empresa",
     "title": "Contactar con {name}",
@@ -564,7 +582,6 @@
       "year": "/ año"
     },
     "yearSaving": "Ahorras {amount} al año frente a la facturación mensual.",
-    "soon": "próximamente",
     "notIncluded": "no incluido",
     "compareHint": "Ambos planes aparecen con lo que incluyen.",
     "plans": {
@@ -585,7 +602,7 @@
       "requests": "{count} solicitudes de contacto nuevas al día",
       "translation": "Traducción automática a los 12 idiomas",
       "chatTranslation": "Traductor en las salas de chat, cuando ambas empresas tienen Pro",
-      "ai": "Búsqueda con IA"
+      "ai": "Búsqueda con IA: describe lo que necesitas y encuentra empresas complementarias"
     },
     "cta": {
       "free": "Empezar gratis",

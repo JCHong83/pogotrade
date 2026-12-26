@@ -73,9 +73,9 @@ function PlanCard({
         : key === "chatTranslation"
           ? plan.features.chat_translation
           : key === "ai"
-            ? paid
+            ? plan.features.ai_search
             : true;
-    return { on, label: t(`rows.${key}`), note: key === "ai" && paid ? t("soon") : null };
+    return { on, label: t(`rows.${key}`), note: null };
   };
 
   return (
