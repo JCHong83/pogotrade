@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Link } from "@/i18n/navigation";
 import { AuthNav } from "./auth/auth-nav";
 import { LanguageSwitcher } from "./language-switcher";
+import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -17,7 +18,8 @@ export function Header() {
   return (
     <header className="bg-background/90 sticky top-0 z-40 border-b border-black/10 backdrop-blur dark:border-white/10">
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-4 md:h-16 md:px-6">
-        <Link href="/" className="text-lg font-semibold">
+        <Link href="/" className="flex items-center gap-2 text-lg font-semibold">
+          <Logo />
           Sogdan
         </Link>
 
