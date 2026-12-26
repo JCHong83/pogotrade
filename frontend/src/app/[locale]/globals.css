@@ -40,13 +40,22 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter), var(--font-noto-kr), ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    var(--font-inter), var(--font-noto-kr), var(--font-noto-jp), var(--font-noto-thai),
+    ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+}
+
+/* The Korean font also has kanji and kana, drawn the Korean way: Japanese pages use the Japanese font first. */
+html:lang(ja) body {
+  font-family:
+    var(--font-inter), var(--font-noto-jp), var(--font-noto-kr), var(--font-noto-thai),
+    ui-sans-serif, system-ui, sans-serif;
 }
 
 /*

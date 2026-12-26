@@ -20,6 +20,10 @@ it('uses the locale from the Accept-Language header', function (string $header, 
     'korean' => ['ko-KR,ko;q=0.9', 'ko'],
     'polish' => ['pl', 'pl'],
     'portuguese (Brazil)' => ['pt-BR', 'pt'],
+    'japanese' => ['ja-JP,ja;q=0.9,en;q=0.8', 'ja'],
+    'thai' => ['th-TH', 'th'],
+    'filipino' => ['fil-PH,fil;q=0.9', 'fil'],
+    'tagalog, the older code for Filipino' => ['tl-PH,en;q=0.5', 'fil'],
     'unsupported falls back to first match' => ['sv-SE, de;q=0.8', 'de'],
 ]);
 

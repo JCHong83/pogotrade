@@ -6,8 +6,11 @@ use Illuminate\Support\Facades\Http;
 
 class DeepLTranslator implements Translator
 {
+    /** DeepL's codes where they differ from ours: it calls Filipino "Tagalog". */
+    private const CODES = ['fil' => 'TL'];
+
     /** DeepL wants a regional variant for some target languages. */
-    private const TARGETS = ['en' => 'EN-GB', 'pt' => 'PT-PT'];
+    private const TARGETS = ['en' => 'EN-GB', 'pt' => 'PT-PT'] + self::CODES;
 
     public function __construct(private string $key) {}
 
@@ -32,7 +35,7 @@ class DeepLTranslator implements Translator
 
         $source = $translation['detected_source_language'] ?? null;
 
-        return ['text' => $translation['text'], 'source' => $source ? strtolower(substr($source, 0, 2)) : null];
+        return ['text' => $translation['text'], 'source' => $source ? self::ourCode($source) : null];
     }
 
     /**
@@ -50,13 +53,25 @@ class DeepLTranslator implements Translator
             ->post("{$host}/v2/translate", array_filter([
                 'text' => $texts,
                 // Without a source language, DeepL detects it.
-                'source_lang' => $from ? strtoupper($from) : null,
+                'source_lang' => $from ? (self::CODES[$from] ?? strtoupper($from)) : null,
                 'target_lang' => self::TARGETS[$to] ?? strtoupper($to),
                 'preserve_formatting' => true,
             ], fn ($value) => $value !== null));
 
+        // 400: DeepL refused this request, e.g. a language it doesn't offer.
+        if ($response->status() === 400) {
+            throw new UnsupportedLanguage("DeepL refused {$from}→{$to}: ".$response->json('message', $response->body()));
+        }
         $response->throw();
 
         return $response->json('translations', []);
+    }
+
+    /** Our language code for one DeepL reports ("EN-GB" → "en", "TL" → "fil"). */
+    private static function ourCode(string $deepl): string
+    {
+        $base = strtoupper(explode('-', $deepl)[0]);
+
+        return array_search($base, self::CODES, true) ?: strtolower($base);
     }
 }

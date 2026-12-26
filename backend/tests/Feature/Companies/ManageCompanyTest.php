@@ -49,7 +49,7 @@ it('validates the company details', function (array $overrides, string $field) u
 })->with([
     'country outside Korea/Europe' => [['country' => 'US'], 'country'],
     'unknown sector' => [['sector' => 'mining'], 'sector'],
-    'unsupported language' => [['source_locale' => 'ja'], 'source_locale'],
+    'unsupported language' => [['source_locale' => 'sv'], 'source_locale'],
     'bad size' => [['size' => '7'], 'size'],
 ]);
 

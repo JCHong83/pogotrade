@@ -6,6 +6,7 @@ use App\Events\ChatMessageTranslated;
 use App\Messaging\ChatTranslation;
 use App\Models\Message;
 use App\Translation\Translator;
+use App\Translation\UnsupportedLanguage;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Queue\Attributes\DeleteWhenMissingModels;
@@ -51,7 +52,13 @@ class TranslateChatMessage implements ShouldQueue
                 return;
             }
 
-            $result = $translator->translateDetecting($text, $locale);
+            try {
+                $result = $translator->translateDetecting($text, $locale);
+            } catch (UnsupportedLanguage $e) {
+                Log::warning('Chat translation skipped a language', ['locale' => $locale, 'error' => $e->getMessage()]);
+
+                continue;
+            }
             if ($result === null) {
                 return; // service unavailable
             }

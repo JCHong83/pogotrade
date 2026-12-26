@@ -41,7 +41,7 @@
       },
       "languages": {
         "title": "Leggi nella tua lingua",
-        "text": "Il sito è disponibile in nove lingue e i profili delle aziende Pro vengono tradotti automaticamente."
+        "text": "Il sito è disponibile in 12 lingue e i profili delle aziende Pro vengono tradotti automaticamente."
       }
     },
     "asia": {
@@ -516,7 +516,7 @@
     "upgrade": "Passa a Pro",
     "manageBilling": "Gestisci fatturazione",
     "seePlans": "Vedi i piani",
-    "proPitch": "Pro traduce il profilo e i prodotti in tutte le 9 lingue e aumenta il limite giornaliero di richieste di contatto.",
+    "proPitch": "Pro traduce il profilo e i prodotti in tutte le 12 lingue e aumenta il limite giornaliero di richieste di contatto.",
     "suspended": "Sospesa",
     "suspendedNote": "Questa azienda è stata sospesa dal team di Sogdan. Il profilo è nascosto nella directory e non può inviare richieste di contatto né messaggi. L'email inviata ai titolari spiega il motivo: rispondi se pensi che sia un errore."
   },
@@ -583,7 +583,7 @@
       "messaging": "Richieste di contatto e messaggi",
       "team": "Membri del team illimitati",
       "requests": "{count} nuove richieste di contatto al giorno",
-      "translation": "Traduzione automatica in tutte le 9 lingue",
+      "translation": "Traduzione automatica in tutte le 12 lingue",
       "chatTranslation": "Traduttore nelle stanze di chat, se entrambe le aziende hanno Pro",
       "ai": "Ricerca con IA"
     },

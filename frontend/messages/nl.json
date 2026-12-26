@@ -41,7 +41,7 @@
       },
       "languages": {
         "title": "Lees het in uw taal",
-        "text": "De site is beschikbaar in negen talen, en profielen van Pro-bedrijven worden automatisch vertaald."
+        "text": "De site is beschikbaar in 12 talen, en profielen van Pro-bedrijven worden automatisch vertaald."
       }
     },
     "asia": {
@@ -516,7 +516,7 @@
     "upgrade": "Upgraden naar Pro",
     "manageBilling": "Facturering beheren",
     "seePlans": "Abonnementen bekijken",
-    "proPitch": "Pro vertaalt uw profiel en producten in alle 9 talen en verhoogt de dagelijkse limiet voor contactverzoeken.",
+    "proPitch": "Pro vertaalt uw profiel en producten in alle 12 talen en verhoogt de dagelijkse limiet voor contactverzoeken.",
     "suspended": "Geschorst",
     "suspendedNote": "Dit bedrijf is geschorst door het Sogdan-team. Het profiel is verborgen in de bedrijvengids en het bedrijf kan geen contactverzoeken of berichten versturen. De e-mail aan de eigenaren noemt de reden; beantwoord die als u denkt dat dit een vergissing is."
   },
@@ -583,7 +583,7 @@
       "messaging": "Contactverzoeken en berichten",
       "team": "Onbeperkt teamleden",
       "requests": "{count} nieuwe contactverzoeken per dag",
-      "translation": "Automatische vertaling in alle 9 talen",
+      "translation": "Automatische vertaling in alle 12 talen",
       "chatTranslation": "Vertaler in chatruimtes, als beide bedrijven Pro hebben",
       "ai": "AI-zoeken"
     },

@@ -5,10 +5,12 @@ namespace App\Jobs;
 use App\Models\Company;
 use App\Models\Product;
 use App\Translation\Translator;
+use App\Translation\UnsupportedLanguage;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Queue\Attributes\DeleteWhenMissingModels;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 /**
  * Machine-translates fields from a company's (or product's) source language
@@ -42,7 +44,14 @@ class TranslateFields implements ShouldQueue
         $results = [];
 
         foreach ($targets as $locale => $texts) {
-            $translated = $translator->translate(array_values($texts), $model->sourceLocale(), $locale);
+            try {
+                $translated = $translator->translate(array_values($texts), $model->sourceLocale(), $locale);
+            } catch (UnsupportedLanguage $e) {
+                // This language falls back to the original; the others still get translated.
+                Log::warning('Machine translation skipped a language', ['locale' => $locale, 'error' => $e->getMessage()]);
+
+                continue;
+            }
 
             if ($translated === null) {
                 return; // no translation service: leave other languages on the fallback

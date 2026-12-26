@@ -11,6 +11,9 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3
 export const OG_LOCALES: Record<string, string> = {
   en: "en_GB",
   ko: "ko_KR",
+  ja: "ja_JP",
+  th: "th_TH",
+  fil: "fil_PH",
   it: "it_IT",
   de: "de_DE",
   fr: "fr_FR",

@@ -41,7 +41,7 @@
       },
       "languages": {
         "title": "Read it in your language",
-        "text": "The site works in nine languages, and Pro companies' profiles are translated automatically."
+        "text": "The site works in 12 languages, and Pro companies' profiles are translated automatically."
       }
     },
     "asia": {
@@ -516,7 +516,7 @@
     "upgrade": "Upgrade to Pro",
     "manageBilling": "Manage billing",
     "seePlans": "See plans",
-    "proPitch": "Pro translates your profile and products into all 9 languages and raises the daily contact-request limit.",
+    "proPitch": "Pro translates your profile and products into all 12 languages and raises the daily contact-request limit.",
     "suspended": "Suspended",
     "suspendedNote": "This company has been suspended by the Sogdan team. Its profile is hidden from the directory and it can't send contact requests or messages. The email to the owners explains why; reply to it if you think this is a mistake."
   },
@@ -583,7 +583,7 @@
       "messaging": "Contact requests and messaging",
       "team": "Unlimited team members",
       "requests": "{count} new contact requests a day",
-      "translation": "Automatic translation into all 9 languages",
+      "translation": "Automatic translation into all 12 languages",
       "chatTranslation": "Translator in chat rooms, when both companies are on Pro",
       "ai": "AI search"
     },

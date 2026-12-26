@@ -1,0 +1,712 @@
+{
+  "Metadata": {
+    "title": "Sogdan",
+    "description": "アジアとヨーロッパの企業をつなぎます。"
+  },
+  "Header": {
+    "companies": "企業",
+    "pricing": "料金",
+    "login": "ログイン",
+    "signup": "新規登録",
+    "openMenu": "メニューを開く",
+    "closeMenu": "メニューを閉じる",
+    "logout": "ログアウト",
+    "inbox": "受信箱",
+    "lightMode": "ライトモードに切り替え",
+    "darkMode": "ダークモードに切り替え"
+  },
+  "Home": {
+    "metaTitle": "Sogdan · アジアとヨーロッパのB2Bディレクトリ",
+    "metaDescription": "アジアとヨーロッパのサプライヤー、バイヤー、パートナーを見つけましょう。国や業種で企業を検索し、直接連絡できます。",
+    "eyebrow": "アジア ⇄ ヨーロッパ",
+    "headline": "アジアとヨーロッパでパートナーと顧客を見つける",
+    "subheadline": "企業、製品、連絡先をまとめたシンプルなディレクトリ。あらゆる規模の企業が利用できます。",
+    "searchLabel": "企業を検索",
+    "searchPlaceholder": "企業名、製品、業種",
+    "search": "検索",
+    "ctaSignup": "無料で企業プロフィールを作成",
+    "cta": "企業を見る",
+    "stats": "{countries, plural, other {#か国}}の{companies, plural, other {#社}}",
+    "browseTitle": "国と業種から探す",
+    "featuredTitle": "注目の企業",
+    "howTitle": "ご利用の流れ",
+    "steps": {
+      "find": {
+        "title": "最適な企業を見つける",
+        "text": "国、業種、製品でディレクトリを検索できます。プロフィールには、企業が何を作り、どこにあるかが載っています。"
+      },
+      "contact": {
+        "title": "直接連絡する",
+        "text": "自社のプロフィールから問い合わせを送信します。承認されると、チームと共有の受信箱でやり取りできます。"
+      },
+      "languages": {
+        "title": "自分の言語で読む",
+        "text": "サイトは12言語に対応し、Pro企業のプロフィールは自動で翻訳されます。"
+      }
+    },
+    "asia": {
+      "title": "アジアの企業の方へ",
+      "one": "ヨーロッパ中のバイヤーや販売代理店に見つけてもらえます",
+      "two": "製品をヨーロッパの言語で紹介できます",
+      "three": "チームで一緒に問い合わせに対応できます"
+    },
+    "europe": {
+      "title": "ヨーロッパの企業の方へ",
+      "one": "業種別にアジアのメーカーやサプライヤーを探せます",
+      "two": "仲介なしで直接連絡できます",
+      "three": "プロフィールを自分の言語で読めます"
+    },
+    "claimTitle": "御社はすでに掲載されていますか？",
+    "claimText": "多くの企業が公的な登録情報からすでにディレクトリに掲載されています。勤務先のメールアドレスで登録すると、無料でプロフィールを申請し、最新の状態に保てます。",
+    "seePricing": "プランと料金を見る"
+  },
+  "LanguageSwitcher": {
+    "label": "言語"
+  },
+  "NotFound": {
+    "title": "ページが見つかりません",
+    "back": "ホームに戻る"
+  },
+  "Form": {
+    "show": "表示",
+    "hide": "非表示"
+  },
+  "Auth": {
+    "fields": {
+      "name": "氏名",
+      "email": "メールアドレス",
+      "password": "パスワード",
+      "passwordConfirm": "パスワード（確認）",
+      "newPassword": "新しいパスワード",
+      "passwordHint": "8文字以上で、英字と数字を含めてください。"
+    },
+    "errors": {
+      "generic": "問題が発生しました。もう一度お試しください。"
+    },
+    "backToLogin": "ログインに戻る",
+    "logout": "ログアウト",
+    "Login": {
+      "title": "ログイン",
+      "subtitle": "Sogdanは初めてですか？ <link>アカウントを作成</link>",
+      "remember": "ログイン状態を保持する",
+      "forgot": "パスワードをお忘れですか？",
+      "submit": "ログイン"
+    },
+    "Signup": {
+      "title": "アカウントを作成",
+      "subtitle": "すでにアカウントをお持ちですか？ <link>ログイン</link>",
+      "terms": "<terms>利用規約</terms>と<privacy>プライバシーポリシー</privacy>に同意します",
+      "submit": "アカウントを作成"
+    },
+    "ForgotPassword": {
+      "title": "パスワードの再設定",
+      "subtitle": "メールアドレスを入力してください。新しいパスワードを設定するためのリンクをお送りします。",
+      "submit": "再設定リンクを送信"
+    },
+    "ResetPassword": {
+      "title": "新しいパスワードを設定",
+      "subtitle": "メールアドレスと新しいパスワードを入力してください。",
+      "submit": "新しいパスワードを保存",
+      "success": "パスワードが変更されました。ログインできます。",
+      "invalidLink": "このリンクは不完全です。新しいリンクをリクエストしてください。",
+      "requestNew": "新しいリンクをリクエスト"
+    },
+    "VerifyEmail": {
+      "title": "メールアドレスの確認",
+      "success": "メールアドレスが確認されました。",
+      "invalid": "この確認リンクは無効か、有効期限が切れています。",
+      "continue": "続ける",
+      "resend": "新しいリンクを送信",
+      "checkInboxTitle": "受信箱をご確認ください",
+      "checkInbox": "<email></email> に確認リンクを送信しました。リンクを開いてアカウントを有効にしてください。"
+    }
+  },
+  "Onboarding": {
+    "title": "はじめに",
+    "welcome": "ようこそ、{name}さん",
+    "subtitle": "Sogdanをどのように使いますか？",
+    "createTitle": "企業プロフィールを作成",
+    "createText": "企業と製品を掲載して、アジアとヨーロッパのパートナーに見つけてもらいましょう。",
+    "joinTitle": "自社に参加する",
+    "joinText": "Sogdanで自社を管理している同僚に、{email} 宛てに招待を送ってもらってください。招待はここに表示されます。",
+    "yourCompanies": "あなたの企業",
+    "createAction": "企業プロフィールを作成",
+    "findTitle": "自社を探す",
+    "findText": "御社はすでに掲載されているかもしれません。一から作成する前に、検索してプロフィールを申請してください。",
+    "invitationsTitle": "招待",
+    "invitedBy": "{name}さんが{role}としてあなたを招待しました",
+    "accept": "参加する",
+    "decline": "辞退する"
+  },
+  "Manage": {
+    "editorTitle": "企業を編集",
+    "productEditorTitle": "製品を編集",
+    "choose": "選択…",
+    "optional": "任意",
+    "sizeOption": "従業員 {size} 人",
+    "save": "保存",
+    "saved": "保存しました",
+    "noAccess": "この企業へのアクセス権がありません。",
+    "loadError": "データを読み込めませんでした。ページを再読み込みしてください。",
+    "readOnly": "このプロフィールは閲覧できますが、変更できるのはオーナーと管理者のみです。",
+    "viewPage": "公開ページを見る",
+    "publish": "公開する",
+    "unpublish": "非公開にする",
+    "status": {
+      "draft": "下書き",
+      "published": "公開中"
+    },
+    "sections": {
+      "profile": "プロフィール",
+      "texts": "説明",
+      "contact": "連絡先",
+      "products": "製品"
+    },
+    "create": {
+      "title": "企業プロフィールを作成",
+      "subtitle": "まずは基本情報から。説明、ロゴ、製品は後から追加できます。",
+      "submit": "プロフィールを作成",
+      "websiteHint": "任意。御社がすでに掲載されているかの確認に役立ちます。",
+      "alreadyListed": "御社はすでにSogdanに掲載されています。既存のプロフィールを申請すると、情報を引き継いで続けられます。",
+      "claimExisting": "既存のプロフィールを申請"
+    },
+    "fields": {
+      "name": "企業名",
+      "country": "国",
+      "city": "都市",
+      "sector": "業種",
+      "size": "企業規模",
+      "foundedYear": "設立年",
+      "website": "ウェブサイト",
+      "sourceLocale": "あなたの言語",
+      "sourceLocaleHint": "この言語でテキストを書いてください。他の言語には私たちが翻訳します。",
+      "tagline": "キャッチフレーズ",
+      "description": "説明",
+      "email": "メールアドレス",
+      "phone": "電話番号",
+      "address": "住所",
+      "productName": "製品名",
+      "productDescription": "製品の説明",
+      "productSector": "製品カテゴリー"
+    },
+    "logo": {
+      "label": "ロゴ",
+      "upload": "ロゴをアップロード",
+      "change": "ロゴを変更",
+      "remove": "削除",
+      "hint": "512 × 512 px以上の正方形の画像。JPG、PNG、WebP。"
+    },
+    "languages": {
+      "label": "言語",
+      "state": {
+        "original": "原文",
+        "machine": "自動翻訳",
+        "edited": "あなたが編集",
+        "missing": "未翻訳"
+      },
+      "note": {
+        "source": "これはあなたの原文です。保存すると、他の言語に自動で翻訳されます。",
+        "machine": "{language}から自動翻訳されました。テキストを編集して修正できます。あなたの修正は上書きされません。",
+        "edited": "この翻訳はあなたが編集しました。原文が変わってもそのまま残ります。",
+        "missing": "まだ翻訳されていません。自分で翻訳を書くか、{language}からの自動翻訳が実行されるとここに表示されます。"
+      },
+      "original": "原文（{language}）",
+      "useAutomatic": "自動翻訳に戻す",
+      "noteFree": {
+        "source": "これはあなたの原文です。独自の翻訳を追加しない限り、他の言語の訪問者にもこのまま表示されます。",
+        "missing": "未翻訳です。訪問者には{language}の原文が表示されます。自分で翻訳を書くか、Proですべてを自動翻訳しましょう。"
+      },
+      "seePro": "Proを見る"
+    },
+    "products": {
+      "empty": "まだ製品がありません。下から最初の製品を追加してください。",
+      "add": "製品を追加",
+      "addHint": "{language}で書いてください。他の言語には自動で翻訳されます。",
+      "images": "画像",
+      "addImages": "画像を追加",
+      "imagesHint": "最大8枚。JPG、PNG、WebP。大きな写真は自動で縮小されます。",
+      "removeImage": "画像を削除",
+      "texts": "名前と説明",
+      "delete": "製品を削除",
+      "confirmDelete": "この製品を削除しますか？元に戻せません。"
+    },
+    "contactVisibility": "住所は公開プロフィールに表示されます。メールアドレスと電話番号は、下で許可した場合に、訪問者が求めると表示されます。",
+    "showContact": "公開プロフィールにメールアドレスと電話番号を表示する",
+    "backToDashboard": "ダッシュボード"
+  },
+  "Company": {
+    "machineTranslated": "{language}から自動翻訳",
+    "verified": "認証済み",
+    "employees": "従業員 {size} 人",
+    "founded": "{year}年設立",
+    "about": "概要",
+    "products": "{count, plural, =0 {製品} other {製品 #件}}",
+    "noProducts": "この企業はまだ製品を追加していません。",
+    "byCompany": "提供：<company>{name}</company>",
+    "claimTitle": "御社の企業ですか？",
+    "claimText": "このプロフィールは公開情報から作成されました。無料で申請すると、情報を更新し、製品を追加できます。",
+    "claimAction": "この企業を申請する",
+    "contactTitle": "連絡先",
+    "sendMessage": "メッセージを送る",
+    "sendMessageHint": "メッセージはSogdan上の企業のチームに届きます。",
+    "contactUnclaimed": "この企業はまだSogdanを利用していません。公式ウェブサイトに掲載されている下記の連絡先に直接ご連絡ください。",
+    "showContact": "メールアドレスと電話番号を表示",
+    "showContactError": "連絡先を読み込めませんでした。もう一度お試しください。",
+    "contactUnclaimedNone": "この企業はまだSogdanを利用しておらず、公開されている連絡先も見つかりませんでした。",
+    "sourceLabel": "このプロフィールの出典：",
+    "whyListed": "この企業が掲載されている理由",
+    "removalNote": "公開情報から掲載されていて、掲載を望まない場合",
+    "removalAction": "削除をリクエスト"
+  },
+  "Claim": {
+    "pageTitle": "企業を申請する",
+    "title": "{name}を申請する",
+    "intro": "このプロフィールは公開情報から作成されました。申請が認められると、情報の修正、ロゴの追加、製品の掲載が無料でできます。",
+    "instantText": "あなたのメールアドレス {email} はこの企業のドメインのものなので、すぐにプロフィールを引き継げます。",
+    "instantAction": "この企業を申請する",
+    "reviewText": "この企業の代表であることを確認するため、お名前と役職をお知らせください。ヒント：企業ドメインの勤務先メールアドレスなら、すぐにアクセスできます。",
+    "messageLabel": "企業での役職",
+    "messageHint": "例：役職名と、その確認方法（会社の電話番号、登記情報など）。",
+    "reviewAction": "申請を送信",
+    "pendingTitle": "申請を送信しました",
+    "pendingText": "審査のうえ、{email} 宛てにメールでお知らせします。",
+    "takenTitle": "この企業はすでに申請済みです",
+    "takenText": "この企業の方がすでにプロフィールを管理しています。勤務されている場合は、その方に追加を依頼してください。",
+    "alreadyYours": "この企業はすでにあなたが管理しています",
+    "toYourCompanies": "あなたの企業へ",
+    "notFound": "企業が見つかりません",
+    "searchLabel": "企業名またはウェブサイト",
+    "searchPlaceholder": "例：Hanbit Electronics または hanbit.co.kr",
+    "noResults": "未申請の企業は見つかりませんでした。下から新しいプロフィールを作成できます。",
+    "claimShort": "申請",
+    "firstName": "名",
+    "lastName": "姓",
+    "companyEmailLabel": "会社のメールアドレス（任意）",
+    "companyEmailHint": "企業での勤務先アドレス。確認リンクを送信できます。リンクを開くと、プロフィールはあなたのものになります。",
+    "noDomainTitle": "会社のウェブサイトやメールアドレスがない場合",
+    "noDomainText": "独自ドメインを持たない小規模企業は、代わりに登記書類で確認できます。",
+    "noDomainAction": "書類で確認する",
+    "documents": {
+      "pageTitle": "書類で申請する",
+      "title": "書類で{name}を申請する",
+      "intro": "独自ドメインや会社のメールアドレスを持たない企業向けです。地域の商工会議所が発行した商業登記の抄本と、本人確認書類をお送りください。担当者が確認し、結果をメールでお知らせします。",
+      "vatNumber": "VAT番号",
+      "vatNumberHint": "登記書類に記載のとおり。例：DE123456789。",
+      "registrationNumber": "登記番号",
+      "registrationNumberHint": "商業登記における企業の番号。",
+      "registrationDocument": "企業の登記書類",
+      "registrationDocumentHint": "VAT番号と登記番号が記載された商工会議所の抄本。PDF、JPG、PNG、WebP、10 MBまで。",
+      "idDocument": "本人確認書類",
+      "idDocumentHint": "申請者のパスポート、身分証明書、または運転免許証。PDF、JPG、PNG、WebP、10 MBまで。",
+      "privacy": "これらの書類は審査担当者のみが閲覧します。申請の判断から30日後に削除されます。",
+      "tooBig": "このファイルは10 MBを超えています。",
+      "submit": "審査に送信",
+      "back": "申請フォームに戻る"
+    },
+    "confirmEmail": {
+      "title": "会社のメールアドレスを確認",
+      "invalid": "このリンクは無効か、有効期限が切れています（リンクの有効期間は7日です）。企業を申請した方に、新しいリンクを依頼するよう私たちへの連絡をお願いしてください。"
+    }
+  },
+  "Directory": {
+    "title": "企業ディレクトリ",
+    "titleCountry": "{country}の企業",
+    "titleSector": "{sector}の企業",
+    "titleSectorCountry": "{country}の{sector}企業",
+    "description": "業種、国、規模でアジアとヨーロッパの企業を探せます。アカウント不要、無料で閲覧できます。",
+    "subtitle": "アジアとヨーロッパの企業。アカウント不要、無料で閲覧できます。",
+    "searchPlaceholder": "企業、製品、キーワードで検索",
+    "searchAction": "検索",
+    "filters": "絞り込み",
+    "country": "国",
+    "sector": "業種",
+    "size": "企業規模",
+    "verifiedOnly": "認証済み企業のみ",
+    "clearAll": "すべてクリア",
+    "showAll": "すべて表示（{count}）",
+    "showLess": "表示を減らす",
+    "sort": "並べ替え",
+    "sortRelevance": "関連度順",
+    "sortRecommended": "おすすめ",
+    "sortName": "名前順（A–Z）",
+    "sortNewest": "新着順",
+    "results": "{count, plural, =0 {企業はありません} other {#社}}",
+    "noResults": "検索に一致する企業はありません。",
+    "noResultsHint": "別の言葉で検索するか、絞り込みを減らしてください。",
+    "unavailable": "検索は一時的に利用できません。しばらくしてからもう一度お試しください。",
+    "pagination": "ページ",
+    "previous": "前へ",
+    "next": "次へ",
+    "page": "{page} / {pages} ページ",
+    "productCount": "{count, plural, other {製品 #件}}"
+  },
+  "Contact": {
+    "pageTitle": "企業に問い合わせる",
+    "title": "{name}に問い合わせる",
+    "intro": "自社の紹介と、探しているものをお書きください。企業が問い合わせを承認すると、会話を続けられます。",
+    "notFound": "企業が見つかりません",
+    "ownCompany": "これはあなた自身の企業です。",
+    "unclaimed": "この企業はまだSogdanを利用していないため、ここでメッセージを受け取れません。プロフィールに記載のメールアドレスまたは電話番号をご利用ください。",
+    "needCompany": "企業に問い合わせるには、まず自社を追加してください。ディレクトリで探すか、プロフィールを作成できます。",
+    "needCompanyAction": "自社を設定する",
+    "from": "送信者",
+    "existing": "この企業とはすでに会話または問い合わせがあります。",
+    "openExisting": "会話を開く",
+    "publishFirst": "誰からの連絡か相手にわかるよう、先に自社のプロフィールを公開してください。",
+    "publishAction": "プロフィールを編集して公開",
+    "purpose": "目的",
+    "choose": "選択…",
+    "purposes": {
+      "buying": "購入・調達",
+      "supplying": "自社製品の提案",
+      "distribution": "販売代理",
+      "partnership": "提携",
+      "investment": "投資",
+      "other": "その他"
+    },
+    "subject": "件名",
+    "message": "メッセージ",
+    "messageHint": "20文字以上。可能であれば数量、市場、時期などをお書きください。",
+    "attach": "ファイルを添付",
+    "attachHint": "最大5ファイル、各10 MBまで：PDF、画像、Officeファイル。",
+    "removeFile": "{name}を削除",
+    "fileTooBig": "{name}は10 MBを超えています。",
+    "send": "問い合わせを送信",
+    "privacy": "メッセージは企業のチームだけが閲覧します。あなたのメールアドレスは共有されません。"
+  },
+  "Inbox": {
+    "title": "受信箱",
+    "company": "企業",
+    "noCompany": "メッセージは企業単位で送受信されます。始めるには自社を追加してください。",
+    "noCompanyAction": "自社を設定する",
+    "boxes": {
+      "messages": "メッセージ",
+      "requests": "問い合わせ",
+      "sent": "送信済み"
+    },
+    "empty": {
+      "messages": "まだ会話はありません。",
+      "requests": "対応待ちの問い合わせはありません。",
+      "sent": "返答待ちの送信済み問い合わせはありません。"
+    },
+    "you": "あなた",
+    "unread": "未読",
+    "status": {
+      "pending": "返答待ち",
+      "open": "進行中",
+      "declined": "辞退"
+    },
+    "notFound": "会話が見つかりません。",
+    "back": "受信箱",
+    "waiting": "問い合わせを送信しました。企業が承認すると、再びメッセージを送れます。",
+    "waitingForManager": "この問い合わせは、自社のオーナーまたは管理者が承認・辞退できます。",
+    "declinedByYou": "この問い合わせを辞退しました。",
+    "declinedByThem": "企業がこの問い合わせを辞退しました。",
+    "answerText": "承認すると返信して会話を続けられます。辞退した場合は、相手の企業に丁寧に伝えられます。",
+    "accept": "承認",
+    "decline": "辞退",
+    "writePlaceholder": "メッセージを入力…",
+    "send": "送信",
+    "report": "スパムや不正を報告",
+    "reportTitle": "この会話を報告",
+    "reportReason": "理由",
+    "reasons": {
+      "spam": "スパムまたは迷惑な広告",
+      "fraud": "詐欺",
+      "abuse": "嫌がらせや不快な内容",
+      "other": "その他"
+    },
+    "reportDetails": "詳細（任意）",
+    "reportSend": "報告を送信",
+    "reportSent": "ありがとうございます。担当チームが確認します。",
+    "cancel": "キャンセル",
+    "chat": {
+      "loadOlder": "以前のメッセージを読み込む",
+      "emptyRoom": "このルームにはまだメッセージがありません。",
+      "typing": "{name}さんが入力中…",
+      "sending": "送信中…",
+      "translatedFrom": "{language}から翻訳 · 原文を表示",
+      "translated": "翻訳済み · 原文を表示",
+      "showTranslation": "翻訳を表示",
+      "placeholder": "#{room} にメッセージ",
+      "rooms": "ルーム",
+      "newRoom": "新しいルーム",
+      "newRoomPlaceholder": "例：注文 #1042、サンプル",
+      "create": "作成",
+      "rename": "名前を変更",
+      "save": "保存",
+      "translator": "翻訳",
+      "translatorOn": "新しいメッセージは、読む人それぞれの言語に翻訳されます。",
+      "translatorOtherSide": "翻訳機能は両社がProの場合に使えます。相手の企業はまだProではありません。",
+      "translatorUpgrade": "翻訳機能はProに含まれ、両社がProの場合に使えます。",
+      "seePlans": "プランを見る",
+      "limitReached": "自社は今月の翻訳上限に達しました。来月まで、メッセージは翻訳されずに送信されます。",
+      "failed": "問題が発生しました。もう一度お試しください。"
+    }
+  },
+  "Dashboard": {
+    "title": "企業ダッシュボード",
+    "allCompanies": "あなたの企業",
+    "editProfile": "プロフィールを編集",
+    "viewProfile": "プロフィールの詳細を見る",
+    "draftNote": "プロフィールは下書きです。説明を追加して公開すると、他の企業に見つけてもらえます。",
+    "draftNoteMember": "このプロフィールは下書きです。オーナーまたは管理者が公開できます。",
+    "roles": {
+      "owner": "オーナー",
+      "admin": "管理者",
+      "member": "メンバー"
+    },
+    "visibility": "表示状況",
+    "periodHint": "直近{days}日間、その前の{days}日間との比較",
+    "tiles": {
+      "profile_views": "プロフィール閲覧数",
+      "search_appearances": "検索結果への表示",
+      "contact_requests": "問い合わせ"
+    },
+    "delta": {
+      "same": "前の期間と同じ",
+      "new": "前の期間はなし",
+      "up": "前の期間より{pct}%増加",
+      "down": "前の期間より{pct}%減少"
+    },
+    "chartTitle": "1日あたりのプロフィール閲覧数（直近{days}日間）",
+    "chartLabel": "棒グラフ：直近{days}日間のプロフィール閲覧数 {total}",
+    "showTable": "表で表示",
+    "showChart": "グラフで表示",
+    "date": "日付",
+    "viewsOn": "{date}の閲覧数",
+    "today": "今日",
+    "inbox": "受信箱",
+    "openInbox": "受信箱を開く",
+    "unread": "未読の会話",
+    "pendingRequests": "対応が必要な問い合わせ",
+    "noRequests": "返答待ちの問い合わせはありません。",
+    "completeness": "プロフィールの充実度",
+    "completenessHint": "充実したプロフィールはディレクトリで上位に表示されます。",
+    "complete": "完了",
+    "done": "完了",
+    "todo": "未完了",
+    "checks": {
+      "claimed": "プロフィールを申請済み",
+      "description": "説明を追加",
+      "tagline": "キャッチフレーズを追加",
+      "logo": "ロゴをアップロード",
+      "products": "製品を追加",
+      "website": "ウェブサイトを追加",
+      "city": "都市を追加"
+    },
+    "team": "チーム",
+    "viewTeam": "チームを見る",
+    "manageTeam": "チームを管理",
+    "members": "{count, plural, other {メンバー #人}}",
+    "openInvitations": "{count, plural, other {未承認の招待 #件}}",
+    "teamHint": "チーム全員が受信箱を見て会話に返信できます。オーナーと管理者はプロフィールを編集し、問い合わせに対応します。",
+    "plan": "プラン",
+    "plans": {
+      "free": "無料",
+      "pro": "Pro"
+    },
+    "usage": {
+      "daily_requests": "今日送信した問い合わせ",
+      "team_members": "チームメンバー",
+      "products": "製品"
+    },
+    "unlimited": "無制限",
+    "usedOf": "{limit}中{used}",
+    "upgrade": "Proにアップグレード",
+    "manageBilling": "お支払いを管理",
+    "seePlans": "プランを見る",
+    "proPitch": "Proでは、プロフィールと製品を12言語すべてに翻訳し、1日の問い合わせ上限が引き上げられます。",
+    "suspended": "停止中",
+    "suspendedNote": "この企業はSogdanチームにより停止されています。プロフィールはディレクトリに表示されず、問い合わせやメッセージを送ることはできません。理由はオーナー宛てのメールに記載されています。誤りだと思われる場合は、そのメールにご返信ください。"
+  },
+  "Team": {
+    "title": "チーム",
+    "subtitle": "Sogdanで{company}を管理しているメンバー。",
+    "backToDashboard": "ダッシュボード",
+    "members": "メンバー",
+    "you": "あなた",
+    "roleOf": "{name}さんの役割",
+    "roles": {
+      "owner": "オーナー",
+      "admin": "管理者",
+      "member": "メンバー"
+    },
+    "leave": "退出",
+    "remove": "削除",
+    "confirmLeave": "この企業から退出しますか？プロフィールと受信箱にアクセスできなくなります。",
+    "confirmRemove": "{name}さんをチームから削除しますか？",
+    "rolesHint": "オーナーはチームと企業を管理します。管理者はプロフィールの編集、問い合わせへの対応、メンバーの招待ができます。メンバーは受信箱を読んで返信できます。",
+    "inviteTitle": "同僚を招待",
+    "inviteSent": "{email} に招待を送信しました。",
+    "email": "メールアドレス",
+    "emailHint": "このアドレスでログインまたは登録すると、招待を承認できます。",
+    "role": "役割",
+    "invite": "招待を送信",
+    "invitations": "未承認の招待",
+    "expired": "期限切れ",
+    "expires": "{date}に期限切れ",
+    "cancelInvitation": "取り消す"
+  },
+  "Pricing": {
+    "title": "料金",
+    "subtitle": "ディレクトリ、企業プロフィール、メッセージは無料です。Proなら、御社の情報をすべての言語で読んでもらえます。",
+    "interval": "請求期間",
+    "intervals": {
+      "month": "月払い",
+      "year": "年払い"
+    },
+    "twoMonthsFree": "2か月分無料",
+    "recommended": "おすすめ",
+    "forever": "ずっと無料",
+    "per": {
+      "month": "/ 月",
+      "year": "/ 年"
+    },
+    "yearSaving": "月払いと比べて年間{amount}お得です。",
+    "soon": "近日公開",
+    "notIncluded": "含まれません",
+    "compareHint": "両プランとその内容を一覧で示しています。",
+    "plans": {
+      "free": {
+        "name": "無料",
+        "description": "見つけてもらい、連絡を取るために必要なものがすべて揃っています。"
+      },
+      "pro": {
+        "name": "Pro",
+        "description": "あらゆる言語でバイヤーやパートナーに届きます。"
+      }
+    },
+    "rows": {
+      "directory": "公開ディレクトリへの掲載",
+      "profile": "企業プロフィールと製品",
+      "messaging": "問い合わせとメッセージ",
+      "team": "チームメンバー無制限",
+      "requests": "1日{count}件の新規問い合わせ",
+      "translation": "12言語すべてへの自動翻訳",
+      "chatTranslation": "チャットルームの翻訳機能（両社がProの場合）",
+      "ai": "AI検索"
+    },
+    "cta": {
+      "free": "無料で始める",
+      "yourCompanies": "あなたの企業",
+      "signup": "登録してアップグレード",
+      "upgrade": "Proにアップグレード",
+      "manage": "プランを管理",
+      "choose": "企業を選択",
+      "soon": "近日公開"
+    },
+    "notes": {
+      "vat": "価格はVAT別です。該当する場合は決済時に加算されます。",
+      "cancel": "いつでも解約できます。Proはお支払い済みの期間の終わりまで有効です。",
+      "free": "無料プランに戻っても、プロフィール、製品、メッセージは残ります。"
+    }
+  },
+  "Billing": {
+    "title": "プランとお支払い",
+    "backToDashboard": "ダッシュボード",
+    "ownersOnly": "プランとお支払いを管理できるのは、企業のオーナーのみです。",
+    "currentPlan": "現在のプラン",
+    "plans": {
+      "free": "無料",
+      "pro": "Pro"
+    },
+    "cancelled": "解約済み",
+    "endsOn": "{date}までPro、その後は無料プランになります。",
+    "billed": {
+      "month": "月払い",
+      "year": "年払い"
+    },
+    "paymentMethod": "{type}（末尾 {last4}）",
+    "freeText": "プロフィール、製品、メッセージは無料です。",
+    "pastDue": "前回のお支払いに失敗しました。Proが解約されないよう、お支払い方法を更新してください。",
+    "checkout": {
+      "processing": "ありがとうございます。お支払いの確認を待っています。まもなくProが有効になります。",
+      "success": "ありがとうございます。Proが有効になりました。プロフィールと製品をすべての言語に翻訳しています。",
+      "cancelled": "決済はキャンセルされました。料金は請求されていません。"
+    },
+    "upgradeTitle": "Proにアップグレード",
+    "upgrade": "お支払いに進む",
+    "unavailable": "サブスクリプションはまもなく開始します。",
+    "checkoutNote": "お支払いはStripeで安全に処理されます。該当する場合はVATが加算されます。VAT IDを入力できます。",
+    "manage": "お支払いを管理",
+    "manageHint": "お支払い方法や請求先情報の変更、請求書のダウンロード、解約はStripeで行えます。",
+    "invoices": "請求書",
+    "invoiceStatus": {
+      "open": "未払い",
+      "other": "未払い"
+    },
+    "viewInvoice": "表示"
+  },
+  "Footer": {
+    "tagline": "アジアとヨーロッパの貿易のためのB2Bディレクトリ。",
+    "site": "Sogdan",
+    "directory": "企業ディレクトリ",
+    "pricing": "料金",
+    "signup": "新規登録",
+    "countries": "国別の企業",
+    "terms": "利用規約",
+    "privacy": "プライバシーポリシー",
+    "imprint": "運営者情報"
+  },
+  "Legal": {
+    "terms": "利用規約",
+    "privacy": "プライバシーポリシー",
+    "imprint": "運営者情報",
+    "draft": "下書き：この文章はまだ法的な確認を受けておらず、効力はありません。",
+    "englishOnly": "この文書は現在、英語版のみです。翻訳を準備中です。"
+  },
+  "Account": {
+    "title": "アカウント設定",
+    "back": "あなたの企業",
+    "profile": "プロフィール",
+    "name": "氏名",
+    "email": "メールアドレス",
+    "emailCurrent": "現在のアドレス：{email}",
+    "newEmail": "新しいメールアドレス",
+    "emailChange": "メールアドレスを変更",
+    "emailPending": "{email} に確認リンクを送信しました。リンクを開くとアドレスが変更されます。",
+    "emailCancel": "変更を取り消す",
+    "passwordTitle": "パスワード",
+    "currentPassword": "現在のパスワード",
+    "newPassword": "新しいパスワード",
+    "confirmPassword": "新しいパスワード（確認）",
+    "passwordChange": "パスワードを変更",
+    "passwordChanged": "パスワードが変更されました。他のデバイスはログアウトされました。",
+    "languageHint": "メールは、言語メニューで選んだ言語で送信されます。",
+    "save": "保存",
+    "saved": "保存しました。",
+    "exportTitle": "あなたのデータ",
+    "exportText": "あなたについて保存されているデータ（アカウント、企業、書いたメッセージ、申請）のコピーをダウンロードできます。",
+    "exportAction": "データをダウンロード",
+    "deleteTitle": "アカウントを削除",
+    "deleteText": "アカウントは完全に削除されます。送信したメッセージは、あなたの名前を除いて企業の会話に残ります。",
+    "deleteStart": "アカウントを削除",
+    "deleteBlocked": "あなたは、他のメンバーがいる次の企業の唯一のオーナーです。先に別の方をオーナーにしてください：",
+    "deleteCompanies": "次の企業には他のメンバーがいないため、アカウントとともに削除されます：{names}",
+    "releaseCompanies": "次の掲載は未申請の状態に戻ります：{names}",
+    "password": "確認のためパスワードを入力",
+    "deleteConfirm": "アカウントを完全に削除",
+    "link": "アカウント設定"
+  },
+  "Removal": {
+    "title": "掲載の削除",
+    "heading": "{company}の掲載を削除",
+    "intro": "このプロフィールは公開情報から作成されました。企業の代表者または記載されている方は、削除を依頼できます。すべての依頼を確認し、メールで返信します。",
+    "claimedText": "このプロフィールは企業自身が管理しています。企業に連絡するか、プライバシーに関するご懸念は私たちにご連絡ください。",
+    "name": "お名前",
+    "email": "メールアドレス",
+    "emailHint": "この依頼への返信にのみ使用します。",
+    "relationship": "企業との関係",
+    "relationships": {
+      "owner": "オーナーまたは役員",
+      "employee": "従業員",
+      "representative": "法定代理人",
+      "other": "その他"
+    },
+    "reason": "掲載を削除すべき理由",
+    "submit": "依頼を送信",
+    "confirmTitle": "依頼の確認",
+    "confirmInvalid": "このリンクは無効か、有効期限が切れています（リンクの有効期間は7日です）。企業のプロフィールからもう一度依頼を送信してください。"
+  }
+}

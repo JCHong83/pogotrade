@@ -4,6 +4,7 @@ use App\Enums\TranslationStatus;
 use App\Jobs\TranslateFields;
 use App\Models\Company;
 use App\Translation\Translator;
+use App\Translation\UnsupportedLanguage;
 use Illuminate\Support\Facades\DB;
 
 /** A translator that runs $during on its first call, like an edit saved while DeepL is working. */
@@ -88,7 +89,7 @@ it('sends only missing or outdated texts to the translation service', function (
     $run = fn () => (new TranslateFields($company, ['tagline', 'description']))->handle($translator);
 
     $run();
-    expect($translator->sent)->toHaveCount(16); // 8 languages × 2 texts
+    expect($translator->sent)->toHaveCount(22); // 11 languages × 2 texts
 
     // Nothing changed: nothing is paid for again (e.g. "translate everything", or a webhook delivered twice).
     $translator->sent = [];
@@ -102,7 +103,7 @@ it('sends only missing or outdated texts to the translation service', function (
     $company->save();
     $translator->sent = [];
     $run();
-    expect($translator->sent)->toHaveCount(7)
+    expect($translator->sent)->toHaveCount(10)
         ->and(collect($translator->sent)->every(fn ($s) => str_ends_with($s, 'A new description')))->toBeTrue()
         ->and($company->fresh()->getTranslation('description', 'de'))->toBe('Selbst übersetzt');
 
@@ -113,6 +114,34 @@ it('sends only missing or outdated texts to the translation service', function (
     $translator->sent = [];
     $run();
     expect($translator->sent)->toBe(['de:A new description']);
+});
+
+it('translates the other languages when the service refuses one', function () {
+    $company = Company::factory()->published()->create(); // written in English
+    $translator = new class implements Translator
+    {
+        public function translate(array $texts, string $from, string $to): ?array
+        {
+            if ($to === 'fil') {
+                throw new UnsupportedLanguage('target_lang not supported');
+            }
+
+            return array_map(fn ($text) => '['.strtoupper($to).'] '.$text, $texts);
+        }
+
+        public function translateDetecting(string $text, string $to): ?array
+        {
+            return null; // not used for company texts
+        }
+    };
+
+    (new TranslateFields($company, ['tagline']))->handle($translator);
+
+    $company->refresh();
+    expect($company->getTranslation('tagline', 'ja', false))->toStartWith('[JA] ')
+        ->and($company->getTranslation('tagline', 'fil', false))->toBe('')
+        // Visitors reading Filipino see the original instead.
+        ->and($company->localized('tagline', 'fil'))->toBe($company->getTranslation('tagline', 'en'));
 });
 
 it('drops a queued translation quietly when the company was deleted meanwhile', function () {

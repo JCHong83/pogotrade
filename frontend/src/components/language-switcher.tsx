@@ -13,6 +13,9 @@ import { useAuth } from "./auth/auth-provider";
 const languageNames: Record<Locale, string> = {
   en: "English",
   ko: "한국어",
+  ja: "日本語",
+  th: "ไทย",
+  fil: "Filipino",
   it: "Italiano",
   de: "Deutsch",
   fr: "Français",

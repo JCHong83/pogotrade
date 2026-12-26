@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Noto_Sans_KR } from "next/font/google";
+import { Inter, Noto_Sans_JP, Noto_Sans_KR, Noto_Sans_Thai } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -12,9 +12,12 @@ import { isLocale, locales } from "@/i18n/routing";
 import { openGraph, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-// Latin-ext covers Polish, Portuguese, etc. Korean is loaded on demand.
+// Latin-ext covers Polish, Portuguese, Filipino, etc. Korean, Japanese and Thai
+// are loaded on demand, only when a page shows those characters.
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"] });
 const notoSansKr = Noto_Sans_KR({ variable: "--font-noto-kr", preload: false });
+const notoSansJp = Noto_Sans_JP({ variable: "--font-noto-jp", preload: false });
+const notoSansThai = Noto_Sans_Thai({ variable: "--font-noto-thai", preload: false });
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -45,7 +48,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     // suppressHydrationWarning: the theme script sets data-theme before React hydrates.
     <html
       lang={locale}
-      className={`${inter.variable} ${notoSansKr.variable} h-full antialiased`}
+      className={`${inter.variable} ${notoSansKr.variable} ${notoSansJp.variable} ${notoSansThai.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

@@ -18,9 +18,13 @@ class SetLocale
         /** @var list<string> $supported */
         $supported = config('app.supported_locales');
 
-        $locale = $request->hasHeader('Accept-Language')
-            ? $request->getPreferredLanguage($supported)
-            : null;
+        $header = $request->header('Accept-Language');
+        if ($header !== null) {
+            // "tl" (Tagalog) is the older code some browsers send for Filipino.
+            $request->headers->set('Accept-Language', preg_replace('/(?<![a-z])tl(?=[-_;,\s]|$)/i', 'fil', $header));
+        }
+
+        $locale = $header !== null ? $request->getPreferredLanguage($supported) : null;
 
         App::setLocale($locale ?? config('app.fallback_locale'));
 

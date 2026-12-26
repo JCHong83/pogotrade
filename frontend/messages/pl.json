@@ -41,7 +41,7 @@
       },
       "languages": {
         "title": "Czytaj w swoim języku",
-        "text": "Serwis działa w dziewięciu językach, a profile firm z planem Pro są tłumaczone automatycznie."
+        "text": "Serwis działa w 12 językach, a profile firm z planem Pro są tłumaczone automatycznie."
       }
     },
     "asia": {
@@ -516,7 +516,7 @@
     "upgrade": "Przejdź na Pro",
     "manageBilling": "Zarządzaj rozliczeniami",
     "seePlans": "Zobacz plany",
-    "proPitch": "Pro tłumaczy profil i produkty na wszystkie 9 języków i podnosi dzienny limit próśb o kontakt.",
+    "proPitch": "Pro tłumaczy profil i produkty na wszystkie 12 języków i podnosi dzienny limit próśb o kontakt.",
     "suspended": "Zawieszona",
     "suspendedNote": "Ta firma została zawieszona przez zespół Sogdan. Profil jest ukryty w katalogu, a firma nie może wysyłać próśb o kontakt ani wiadomości. Powód podano w e-mailu do właścicieli; odpowiedz na niego, jeśli uważasz, że to pomyłka."
   },
@@ -583,7 +583,7 @@
       "messaging": "Prośby o kontakt i wiadomości",
       "team": "Nieograniczona liczba członków zespołu",
       "requests": "{count} nowych próśb o kontakt dziennie",
-      "translation": "Automatyczne tłumaczenie na 9 języków",
+      "translation": "Automatyczne tłumaczenie na 12 języków",
       "chatTranslation": "Tłumacz w pokojach czatu, gdy obie firmy mają Pro",
       "ai": "Wyszukiwanie AI"
     },

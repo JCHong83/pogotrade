@@ -23,7 +23,7 @@ class CompanyImporter
 {
     /** Language a company writes in, when the record doesn't say. */
     private const COUNTRY_LOCALES = [
-        'KR' => 'ko', 'DE' => 'de', 'AT' => 'de', 'CH' => 'de', 'LI' => 'de', 'IT' => 'it', 'SM' => 'it',
+        'KR' => 'ko', 'JP' => 'ja', 'TH' => 'th', 'DE' => 'de', 'AT' => 'de', 'CH' => 'de', 'LI' => 'de', 'IT' => 'it', 'SM' => 'it',
         'FR' => 'fr', 'MC' => 'fr', 'LU' => 'fr', 'ES' => 'es', 'PT' => 'pt', 'NL' => 'nl', 'PL' => 'pl',
     ];
 

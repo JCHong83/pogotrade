@@ -11,7 +11,7 @@ final class CompanyIndex
 {
     /** Meilisearch language codes (ISO 639-3) for the platform languages, for tokenizing. */
     private const LANGUAGES = [
-        'en' => 'eng', 'ko' => 'kor', 'it' => 'ita', 'de' => 'deu', 'fr' => 'fra',
+        'en' => 'eng', 'ko' => 'kor', 'ja' => 'jpn', 'th' => 'tha', 'fil' => 'tgl', 'it' => 'ita', 'de' => 'deu', 'fr' => 'fra',
         'es' => 'spa', 'pt' => 'por', 'nl' => 'nld', 'pl' => 'pol',
     ];
 

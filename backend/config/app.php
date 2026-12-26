@@ -93,7 +93,7 @@ return [
 
     'frontend_url' => env('FRONTEND_URL', 'http://localhost:3000'),
 
-    'supported_locales' => ['en', 'ko', 'it', 'de', 'fr', 'es', 'pt', 'nl', 'pl'],
+    'supported_locales' => ['en', 'ko', 'ja', 'th', 'fil', 'it', 'de', 'fr', 'es', 'pt', 'nl', 'pl'],
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 

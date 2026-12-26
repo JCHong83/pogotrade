@@ -1,0 +1,712 @@
+{
+  "Metadata": {
+    "title": "Sogdan",
+    "description": "Pinag-uugnay ang mga kumpanya sa Asya at Europa."
+  },
+  "Header": {
+    "companies": "Mga kumpanya",
+    "pricing": "Presyo",
+    "login": "Mag-log in",
+    "signup": "Mag-sign up",
+    "openMenu": "Buksan ang menu",
+    "closeMenu": "Isara ang menu",
+    "logout": "Mag-log out",
+    "inbox": "Inbox",
+    "lightMode": "Lumipat sa light mode",
+    "darkMode": "Lumipat sa dark mode"
+  },
+  "Home": {
+    "metaTitle": "Sogdan · B2B directory para sa Asya at Europa",
+    "metaDescription": "Maghanap ng mga supplier, buyer at partner sa pagitan ng Asya at Europa. Maghanap ng mga kumpanya ayon sa bansa at sektor, at direktang makipag-ugnayan sa kanila.",
+    "eyebrow": "Asya ⇄ Europa",
+    "headline": "Maghanap ng mga partner at customer sa pagitan ng Asya at Europa",
+    "subheadline": "Isang malinis na directory ng mga kumpanya, produkto at contact, bukas sa mga negosyo ng anumang laki.",
+    "searchLabel": "Maghanap ng kumpanya",
+    "searchPlaceholder": "Kumpanya, produkto o sektor",
+    "search": "Maghanap",
+    "ctaSignup": "Gumawa ng libreng profile ng kumpanya",
+    "cta": "Tingnan ang mga kumpanya",
+    "stats": "{companies, plural, one {# kumpanya} other {# na kumpanya}} sa {countries, plural, one {# bansa} other {# na bansa}}",
+    "browseTitle": "Tumingin ayon sa bansa at sektor",
+    "featuredTitle": "Mga tampok na kumpanya",
+    "howTitle": "Paano ito gumagana",
+    "steps": {
+      "find": {
+        "title": "Hanapin ang tamang mga kumpanya",
+        "text": "Maghanap sa directory ayon sa bansa, sektor at produkto. Ipinapakita ng mga profile kung ano ang ginagawa ng kumpanya at kung nasaan ito."
+      },
+      "contact": {
+        "title": "Direktang makipag-ugnayan",
+        "text": "Magpadala ng contact request mula sa profile ng iyong kumpanya. Kapag tinanggap ito, mag-uusap kayo sa isang inbox na kasama ang iyong team."
+      },
+      "languages": {
+        "title": "Basahin sa sarili mong wika",
+        "text": "Gumagana ang site sa 12 wika, at awtomatikong isinasalin ang mga profile ng mga Pro na kumpanya."
+      }
+    },
+    "asia": {
+      "title": "Para sa mga kumpanya sa Asya",
+      "one": "Makita ng mga buyer at distributor sa buong Europa",
+      "two": "Ipakilala ang iyong mga produkto sa mga wika ng Europa",
+      "three": "Sagutin ang mga request kasama ang iyong team"
+    },
+    "europe": {
+      "title": "Para sa mga kumpanya sa Europa",
+      "one": "Maghanap ng mga manufacturer at supplier sa Asya ayon sa sektor",
+      "two": "Kontakin sila nang walang tagapamagitan",
+      "three": "Basahin ang mga profile sa sarili mong wika"
+    },
+    "claimTitle": "Nakalista na ba ang iyong kumpanya?",
+    "claimText": "Maraming kumpanya na ang nasa directory mula sa mga pampublikong rehistro. Mag-sign up gamit ang iyong work email para i-claim nang libre ang iyong profile at panatilihin itong updated.",
+    "seePricing": "Tingnan ang mga plan at presyo"
+  },
+  "LanguageSwitcher": {
+    "label": "Wika"
+  },
+  "NotFound": {
+    "title": "Hindi nahanap ang page",
+    "back": "Bumalik sa home"
+  },
+  "Form": {
+    "show": "Ipakita",
+    "hide": "Itago"
+  },
+  "Auth": {
+    "fields": {
+      "name": "Buong pangalan",
+      "email": "Email",
+      "password": "Password",
+      "passwordConfirm": "Kumpirmahin ang password",
+      "newPassword": "Bagong password",
+      "passwordHint": "Hindi bababa sa 8 character, may mga titik at numero."
+    },
+    "errors": {
+      "generic": "May nangyaring mali. Pakisubukan ulit."
+    },
+    "backToLogin": "Bumalik sa pag-log in",
+    "logout": "Mag-log out",
+    "Login": {
+      "title": "Mag-log in",
+      "subtitle": "Bago sa Sogdan? <link>Gumawa ng account</link>",
+      "remember": "Tandaan ako",
+      "forgot": "Nakalimutan ang password?",
+      "submit": "Mag-log in"
+    },
+    "Signup": {
+      "title": "Gumawa ng iyong account",
+      "subtitle": "May account ka na? <link>Mag-log in</link>",
+      "terms": "Sumasang-ayon ako sa <terms>Mga Tuntunin ng Serbisyo</terms> at sa <privacy>Patakaran sa Privacy</privacy>",
+      "submit": "Gumawa ng account"
+    },
+    "ForgotPassword": {
+      "title": "I-reset ang iyong password",
+      "subtitle": "Ilagay ang iyong email at padadalhan ka namin ng link para pumili ng bagong password.",
+      "submit": "Ipadala ang reset link"
+    },
+    "ResetPassword": {
+      "title": "Pumili ng bagong password",
+      "subtitle": "Ilagay ang iyong email at ang bago mong password.",
+      "submit": "I-save ang bagong password",
+      "success": "Napalitan na ang iyong password. Puwede ka nang mag-log in.",
+      "invalidLink": "Kulang ang link na ito. Humingi ng bago.",
+      "requestNew": "Humingi ng bagong link"
+    },
+    "VerifyEmail": {
+      "title": "Pag-verify ng email",
+      "success": "Na-verify na ang iyong email address.",
+      "invalid": "Hindi wasto o expired na ang verification link na ito.",
+      "continue": "Magpatuloy",
+      "resend": "Magpadala ng bagong link",
+      "checkInboxTitle": "Tingnan ang iyong inbox",
+      "checkInbox": "Nagpadala kami ng verification link sa <email></email>. Buksan ito para i-activate ang iyong account."
+    }
+  },
+  "Onboarding": {
+    "title": "Magsimula",
+    "welcome": "Maligayang pagdating, {name}",
+    "subtitle": "Paano mo gustong gamitin ang Sogdan?",
+    "createTitle": "Gumawa ng profile ng kumpanya",
+    "createText": "Ilista ang iyong kumpanya at mga produkto para makita ka ng mga partner sa Asya at Europa.",
+    "joinTitle": "Sumali sa iyong kumpanya",
+    "joinText": "Hilingin sa isang kasamahan na namamahala sa iyong kumpanya sa Sogdan na imbitahan ka sa {email}. Lalabas dito ang kanyang imbitasyon.",
+    "yourCompanies": "Ang iyong mga kumpanya",
+    "createAction": "Gumawa ng profile ng kumpanya",
+    "findTitle": "Hanapin ang iyong kumpanya",
+    "findText": "Baka nakalista na ang iyong kumpanya. Hanapin ito at i-claim ang profile sa halip na magsimula mula sa wala.",
+    "invitationsTitle": "Mga imbitasyon",
+    "invitedBy": "Inimbitahan ka ni {name} bilang {role}",
+    "accept": "Sumali",
+    "decline": "Tanggihan"
+  },
+  "Manage": {
+    "editorTitle": "I-edit ang kumpanya",
+    "productEditorTitle": "I-edit ang produkto",
+    "choose": "Pumili…",
+    "optional": "Opsyonal",
+    "sizeOption": "{size} na empleyado",
+    "save": "I-save",
+    "saved": "Na-save",
+    "noAccess": "Wala kang access sa kumpanyang ito.",
+    "loadError": "Hindi ma-load ang data. Paki-reload ang page.",
+    "readOnly": "Makikita mo ang profile na ito, pero mga owner at admin lang ang puwedeng magbago nito.",
+    "viewPage": "Tingnan ang pampublikong page",
+    "publish": "I-publish",
+    "unpublish": "Alisin sa publiko",
+    "status": {
+      "draft": "Draft",
+      "published": "Naka-publish"
+    },
+    "sections": {
+      "profile": "Profile",
+      "texts": "Paglalarawan",
+      "contact": "Contact",
+      "products": "Mga produkto"
+    },
+    "create": {
+      "title": "Gumawa ng profile ng iyong kumpanya",
+      "subtitle": "Magsimula sa mga pangunahing detalye. Puwede kang magdagdag ng paglalarawan, logo at mga produkto pagkatapos.",
+      "submit": "Gumawa ng profile",
+      "websiteHint": "Opsyonal. Tumutulong sa aming tingnan kung nakalista na ang iyong kumpanya.",
+      "alreadyListed": "Nakalista na ang iyong kumpanya sa Sogdan. I-claim ang kasalukuyang profile para mapanatili ang impormasyon nito at magpatuloy mula roon.",
+      "claimExisting": "I-claim ang kasalukuyang profile"
+    },
+    "fields": {
+      "name": "Pangalan ng kumpanya",
+      "country": "Bansa",
+      "city": "Lungsod",
+      "sector": "Sektor",
+      "size": "Laki ng kumpanya",
+      "foundedYear": "Taon ng pagkakatatag",
+      "website": "Website",
+      "sourceLocale": "Ang iyong wika",
+      "sourceLocaleHint": "Isinusulat mo ang iyong mga teksto sa wikang ito; isinasalin namin ang mga ito sa ibang mga wika.",
+      "tagline": "Tagline",
+      "description": "Paglalarawan",
+      "email": "Email",
+      "phone": "Telepono",
+      "address": "Address",
+      "productName": "Pangalan ng produkto",
+      "productDescription": "Paglalarawan ng produkto",
+      "productSector": "Kategorya ng produkto"
+    },
+    "logo": {
+      "label": "Logo",
+      "upload": "Mag-upload ng logo",
+      "change": "Palitan ang logo",
+      "remove": "Alisin",
+      "hint": "Parisukat na larawan, hindi bababa sa 512 × 512 px. JPG, PNG o WebP."
+    },
+    "languages": {
+      "label": "Wika",
+      "state": {
+        "original": "Orihinal",
+        "machine": "Awtomatiko",
+        "edited": "In-edit mo",
+        "missing": "Hindi pa naisalin"
+      },
+      "note": {
+        "source": "Ito ang iyong orihinal na teksto. Kapag sine-save mo ito, awtomatikong isinasalin ang ibang mga wika.",
+        "machine": "Awtomatikong isinalin mula sa {language}. I-edit ang teksto para itama ito; hindi mapapalitan ang iyong bersyon.",
+        "edited": "In-edit mo ang salin na ito. Mananatili ito kahit magbago ang orihinal.",
+        "missing": "Hindi pa naisalin. Sumulat ng sariling salin, o lalabas ito rito kapag tumakbo na ang awtomatikong pagsasalin mula sa {language}."
+      },
+      "original": "Orihinal ({language})",
+      "useAutomatic": "Gamitin na lang ang awtomatikong salin",
+      "noteFree": {
+        "source": "Ito ang iyong orihinal na teksto. Makikita ito ng mga bisita sa ibang wika kung paano ito isinulat, maliban kung magdagdag ka ng sariling salin.",
+        "missing": "Hindi naisalin. Makikita ng mga bisita ang iyong orihinal sa {language}. Sumulat ng sariling salin, o hayaang isalin ng Pro ang lahat nang awtomatiko."
+      },
+      "seePro": "Tingnan ang Pro"
+    },
+    "products": {
+      "empty": "Wala pang produkto. Idagdag ang una mong produkto sa ibaba.",
+      "add": "Magdagdag ng produkto",
+      "addHint": "Sumulat sa {language}; awtomatikong isinasalin ang ibang mga wika.",
+      "images": "Mga larawan",
+      "addImages": "Magdagdag ng mga larawan",
+      "imagesHint": "Hanggang 8 larawan. JPG, PNG o WebP; awtomatikong pinaliliit ang malalaking larawan.",
+      "removeImage": "Alisin ang larawan",
+      "texts": "Pangalan at paglalarawan",
+      "delete": "Burahin ang produkto",
+      "confirmDelete": "Burahin ang produktong ito? Hindi na ito maibabalik."
+    },
+    "contactVisibility": "Ipinapakita ang iyong address sa pampublikong profile. Lalabas ang email at telepono kapag hiningi ng bisita, kung papayagan mo sa ibaba.",
+    "showContact": "Ipakita ang email at telepono sa aming pampublikong profile",
+    "backToDashboard": "Dashboard"
+  },
+  "Company": {
+    "machineTranslated": "Awtomatikong isinalin mula sa {language}",
+    "verified": "Verified",
+    "employees": "{size} na empleyado",
+    "founded": "Itinatag noong {year}",
+    "about": "Tungkol dito",
+    "products": "{count, plural, =0 {Mga produkto} one {1 produkto} other {# na produkto}}",
+    "noProducts": "Wala pang naidagdag na produkto ang kumpanyang ito.",
+    "byCompany": "Mula sa <company>{name}</company>",
+    "claimTitle": "Ito ba ang iyong kumpanya?",
+    "claimText": "Ginawa ang profile na ito mula sa pampublikong impormasyon. I-claim ito nang libre para i-update ang mga detalye at idagdag ang iyong mga produkto.",
+    "claimAction": "I-claim ang kumpanyang ito",
+    "contactTitle": "Contact",
+    "sendMessage": "Magpadala ng mensahe",
+    "sendMessageHint": "Mapupunta ang iyong mensahe sa team ng kumpanya sa Sogdan.",
+    "contactUnclaimed": "Wala pa sa Sogdan ang kumpanyang ito. Direktang makipag-ugnayan gamit ang mga detalye sa ibaba, na nakita sa pampublikong website nito.",
+    "showContact": "Ipakita ang email at telepono",
+    "showContactError": "Hindi ma-load ang mga contact detail. Pakisubukan ulit.",
+    "contactUnclaimedNone": "Wala pa sa Sogdan ang kumpanyang ito, at walang nakitang pampublikong contact detail para dito.",
+    "sourceLabel": "Pinagmulan ng profile na ito:",
+    "whyListed": "Bakit nakalista ang kumpanyang ito?",
+    "removalNote": "Nakalista mula sa mga pampublikong source at ayaw mong nandito?",
+    "removalAction": "Humiling ng pag-alis"
+  },
+  "Claim": {
+    "pageTitle": "I-claim ang iyong kumpanya",
+    "title": "I-claim ang {name}",
+    "intro": "Ginawa ang profile na ito mula sa pampublikong impormasyon. Kapag sa iyo na ito, puwede mong itama ang mga detalye, magdagdag ng logo at ilista ang iyong mga produkto, nang libre.",
+    "instantText": "Nasa sariling domain ng kumpanyang ito ang iyong email na {email}, kaya puwede mong kunin agad ang profile.",
+    "instantAction": "I-claim ang kumpanyang ito",
+    "reviewText": "Sabihin sa amin kung sino ka at ang iyong tungkulin, para makumpirma namin na kinakatawan mo ang kumpanyang ito. Tip: gamit ang work email sa sariling domain ng kumpanya, makakakuha ka agad ng access.",
+    "messageLabel": "Ang iyong tungkulin sa kumpanya",
+    "messageHint": "Halimbawa ang iyong posisyon, at kung paano namin ito masusuri (numero ng telepono ng kumpanya, rehistro…).",
+    "reviewAction": "Ipadala ang request",
+    "pendingTitle": "Naipadala ang request",
+    "pendingText": "Susuriin namin ito at mag-e-email sa iyo sa {email}.",
+    "takenTitle": "Na-claim na ang kumpanyang ito",
+    "takenText": "May taga-kumpanyang ito na namamahala na sa profile. Kung nagtatrabaho ka roon, hilingin sa kanilang idagdag ka.",
+    "alreadyYours": "Ikaw na ang namamahala sa kumpanyang ito",
+    "toYourCompanies": "Pumunta sa iyong mga kumpanya",
+    "notFound": "Hindi nahanap ang kumpanya",
+    "searchLabel": "Pangalan o website ng kumpanya",
+    "searchPlaceholder": "hal. Hanbit Electronics o hanbit.co.kr",
+    "noResults": "Walang nahanap na kumpanyang hindi pa na-claim. Puwede kang gumawa ng bagong profile sa ibaba.",
+    "claimShort": "I-claim",
+    "firstName": "Pangalan",
+    "lastName": "Apelyido",
+    "companyEmailLabel": "Email ng kumpanya (opsyonal)",
+    "companyEmailHint": "Ang iyong work address sa kumpanya. Puwede kaming magpadala dito ng confirmation link: kapag binuksan mo ito, sa iyo na ang profile.",
+    "noDomainTitle": "Walang website o email ng kumpanya?",
+    "noDomainText": "Ang maliliit na negosyong walang sariling domain ay puwedeng mag-verify gamit ang kanilang mga dokumento ng rehistro.",
+    "noDomainAction": "Mag-verify gamit ang mga dokumento",
+    "documents": {
+      "pageTitle": "Mag-claim gamit ang mga dokumento",
+      "title": "I-claim ang {name} gamit ang mga dokumento",
+      "intro": "Para sa mga negosyong walang sariling domain o email ng kumpanya. Ipadala sa amin ang extract mula sa rehistro ng kumpanya, na inisyu ng iyong lokal na chamber of commerce, at isang ID. Mano-mano namin itong susuriin at ie-email sa iyo ang resulta.",
+      "vatNumber": "VAT number",
+      "vatNumberHint": "Gaya ng nasa dokumento ng rehistro, hal. DE123456789.",
+      "registrationNumber": "Numero ng rehistro",
+      "registrationNumberHint": "Ang numero ng kumpanya sa commercial register.",
+      "registrationDocument": "Dokumento ng rehistro ng kumpanya",
+      "registrationDocumentHint": "Extract mula sa chamber of commerce na nagpapakita ng VAT at numero ng rehistro. PDF, JPG, PNG o WebP, hanggang 10 MB.",
+      "idDocument": "ID",
+      "idDocumentHint": "Pasaporte, ID card o lisensya sa pagmamaneho ng taong nagki-claim. PDF, JPG, PNG o WebP, hanggang 10 MB.",
+      "privacy": "Ang aming review team lang ang makakakita ng mga dokumentong ito. Buburahin ang mga ito 30 araw matapos naming pagpasyahan ang iyong request.",
+      "tooBig": "Lampas sa 10 MB ang file na ito.",
+      "submit": "Ipadala para suriin",
+      "back": "Bumalik sa claim form"
+    },
+    "confirmEmail": {
+      "title": "Kumpirmahin ang email ng kumpanya",
+      "invalid": "Hindi wasto o expired na ang link na ito (may bisa ang mga link sa loob ng 7 araw). Hilingin sa taong nag-claim ng kumpanya na makipag-ugnayan sa amin para sa bagong link."
+    }
+  },
+  "Directory": {
+    "title": "Directory ng mga kumpanya",
+    "titleCountry": "Mga kumpanya sa {country}",
+    "titleSector": "Mga kumpanya sa {sector}",
+    "titleSectorCountry": "Mga kumpanya sa {sector} sa {country}",
+    "description": "Maghanap ng mga kumpanya sa Asya at Europa ayon sa sektor, bansa at laki. Libreng tingnan, hindi kailangan ng account.",
+    "subtitle": "Mga kumpanya sa Asya at Europa. Libreng tingnan, hindi kailangan ng account.",
+    "searchPlaceholder": "Maghanap ng kumpanya, produkto o keyword",
+    "searchAction": "Maghanap",
+    "filters": "Mga filter",
+    "country": "Bansa",
+    "sector": "Sektor",
+    "size": "Laki ng kumpanya",
+    "verifiedOnly": "Mga verified na kumpanya lang",
+    "clearAll": "I-clear lahat",
+    "showAll": "Ipakita lahat ({count})",
+    "showLess": "Ipakita nang mas kaunti",
+    "sort": "Ayusin ayon sa",
+    "sortRelevance": "Pinakaangkop",
+    "sortRecommended": "Inirerekomenda",
+    "sortName": "Pangalan (A–Z)",
+    "sortNewest": "Pinakabago",
+    "results": "{count, plural, =0 {Walang kumpanya} one {1 kumpanya} other {# na kumpanya}}",
+    "noResults": "Walang kumpanyang tumutugma sa iyong paghahanap.",
+    "noResultsHint": "Subukan ang ibang mga salita o alisin ang ilang filter.",
+    "unavailable": "Pansamantalang hindi available ang paghahanap. Pakisubukan ulit mamaya.",
+    "pagination": "Mga page",
+    "previous": "Nakaraan",
+    "next": "Susunod",
+    "page": "Page {page} ng {pages}",
+    "productCount": "{count, plural, one {1 produkto} other {# na produkto}}"
+  },
+  "Contact": {
+    "pageTitle": "Kontakin ang isang kumpanya",
+    "title": "Kontakin ang {name}",
+    "intro": "Ipakilala ang iyong kumpanya at kung ano ang hinahanap mo. Tatanggapin muna ng kumpanya ang iyong request bago kayo makapagpatuloy sa usapan.",
+    "notFound": "Hindi nahanap ang kumpanya",
+    "ownCompany": "Ito ang sarili mong kumpanya.",
+    "unclaimed": "Wala pa sa Sogdan ang kumpanyang ito, kaya hindi ito makakatanggap ng mga mensahe rito. Gamitin ang email o numero ng telepono sa profile nito.",
+    "needCompany": "Para kumontak ng mga kumpanya, idagdag muna ang sarili mong kumpanya: hanapin ito sa directory o gumawa ng profile nito.",
+    "needCompanyAction": "I-set up ang iyong kumpanya",
+    "from": "Sumulat bilang",
+    "existing": "May usapan o request ka na sa kumpanyang ito.",
+    "openExisting": "Buksan ang usapan",
+    "publishFirst": "I-publish muna ang profile ng iyong kumpanya, para makita nila kung sino ang sumusulat.",
+    "publishAction": "I-edit at i-publish ang iyong profile",
+    "purpose": "Layunin",
+    "choose": "Pumili…",
+    "purposes": {
+      "buying": "Pagbili / sourcing",
+      "supplying": "Pag-aalok ng aming mga produkto",
+      "distribution": "Distribusyon",
+      "partnership": "Partnership",
+      "investment": "Pamumuhunan",
+      "other": "Iba pa"
+    },
+    "subject": "Paksa",
+    "message": "Mensahe",
+    "messageHint": "Hindi bababa sa 20 character. Banggitin ang dami, mga market o timeline kung kaya mo.",
+    "attach": "Mag-attach ng mga file",
+    "attachHint": "Hanggang 5 file, 10 MB bawat isa: PDF, mga larawan, mga Office document.",
+    "removeFile": "Alisin ang {name}",
+    "fileTooBig": "Lampas sa 10 MB ang {name}.",
+    "send": "Ipadala ang request",
+    "privacy": "Ang team lang ng kumpanya ang makakakita ng iyong mensahe. Hindi ibinabahagi ang iyong email address."
+  },
+  "Inbox": {
+    "title": "Inbox",
+    "company": "Kumpanya",
+    "noCompany": "Mga kumpanya ang nagpapadala at tumatanggap ng mga mensahe. Idagdag ang iyong kumpanya para magsimula.",
+    "noCompanyAction": "I-set up ang iyong kumpanya",
+    "boxes": {
+      "messages": "Mga mensahe",
+      "requests": "Mga request",
+      "sent": "Naipadala"
+    },
+    "empty": {
+      "messages": "Wala pang mga usapan.",
+      "requests": "Walang naghihintay na contact request.",
+      "sent": "Wala kang naipadalang request na naghihintay ng sagot."
+    },
+    "you": "Ikaw",
+    "unread": "Hindi pa nababasa",
+    "status": {
+      "pending": "Naghihintay ng sagot",
+      "open": "Bukas",
+      "declined": "Tinanggihan"
+    },
+    "notFound": "Hindi nahanap ang usapan.",
+    "back": "Inbox",
+    "waiting": "Naipadala na ang iyong request. Makakasulat ka ulit kapag tinanggap ito ng kumpanya.",
+    "waitingForManager": "Ang owner o admin ng iyong kumpanya ang puwedeng tumanggap o tumanggi sa request na ito.",
+    "declinedByYou": "Tinanggihan mo ang request na ito.",
+    "declinedByThem": "Tinanggihan ng kumpanya ang request na ito.",
+    "answerText": "Tanggapin para makasagot at maipagpatuloy ang usapan. Kung tatanggihan mo, magalang na sasabihan ang kumpanya.",
+    "accept": "Tanggapin",
+    "decline": "Tanggihan",
+    "writePlaceholder": "Sumulat ng mensahe…",
+    "send": "Ipadala",
+    "report": "I-report ang spam o pang-aabuso",
+    "reportTitle": "I-report ang usapang ito",
+    "reportReason": "Dahilan",
+    "reasons": {
+      "spam": "Spam o hindi hinihinging advertising",
+      "fraud": "Panloloko o scam",
+      "abuse": "Mapang-abuso o nakakasakit",
+      "other": "Iba pa"
+    },
+    "reportDetails": "Mga detalye (opsyonal)",
+    "reportSend": "Ipadala ang report",
+    "reportSent": "Salamat. Susuriin ito ng aming team.",
+    "cancel": "Kanselahin",
+    "chat": {
+      "loadOlder": "I-load ang mga naunang mensahe",
+      "emptyRoom": "Wala pang mensahe sa room na ito.",
+      "typing": "Nagta-type si {name}…",
+      "sending": "Ipinapadala…",
+      "translatedFrom": "Isinalin mula sa {language} · ipakita ang orihinal",
+      "translated": "Isinalin · ipakita ang orihinal",
+      "showTranslation": "Ipakita ang salin",
+      "placeholder": "Mensahe sa #{room}",
+      "rooms": "Mga room",
+      "newRoom": "Bagong room",
+      "newRoomPlaceholder": "hal. Order #1042, Mga sample",
+      "create": "Gumawa",
+      "rename": "Palitan ang pangalan",
+      "save": "I-save",
+      "translator": "Translator",
+      "translatorOn": "Isinasalin ang mga bagong mensahe sa wika ng bawat nagbabasa.",
+      "translatorOtherSide": "Gumagana ang translator kapag parehong naka-Pro ang dalawang kumpanya. Hindi pa naka-Pro ang kabilang kumpanya.",
+      "translatorUpgrade": "Bahagi ng Pro ang translator, at gumagana ito kapag pareho itong mayroon ang dalawang kumpanya.",
+      "seePlans": "Tingnan ang mga plan",
+      "limitReached": "Naubos na ng iyong kumpanya ang allowance sa pagsasalin ngayong buwan. Ipapadala ang mga mensahe nang hindi isinasalin hanggang sa susunod na buwan.",
+      "failed": "May nangyaring mali. Pakisubukan ulit."
+    }
+  },
+  "Dashboard": {
+    "title": "Dashboard ng kumpanya",
+    "allCompanies": "Ang iyong mga kumpanya",
+    "editProfile": "I-edit ang profile",
+    "viewProfile": "Tingnan ang mga detalye ng profile",
+    "draftNote": "Draft pa ang iyong profile. Magdagdag ng paglalarawan at i-publish ito para makita ka ng ibang mga kumpanya.",
+    "draftNoteMember": "Draft pa ang profile na ito. Ang owner o admin ang puwedeng mag-publish nito.",
+    "roles": {
+      "owner": "Owner",
+      "admin": "Admin",
+      "member": "Miyembro"
+    },
+    "visibility": "Visibility",
+    "periodHint": "Huling {days} araw, kumpara sa {days} araw bago noon",
+    "tiles": {
+      "profile_views": "Mga view ng profile",
+      "search_appearances": "Paglabas sa paghahanap",
+      "contact_requests": "Mga contact request"
+    },
+    "delta": {
+      "same": "Kapareho ng nakaraang panahon",
+      "new": "Wala noong nakaraang panahon",
+      "up": "{pct}% na mas marami kaysa sa nakaraang panahon",
+      "down": "{pct}% na mas kaunti kaysa sa nakaraang panahon"
+    },
+    "chartTitle": "Mga view ng profile bawat araw, huling {days} araw",
+    "chartLabel": "Bar chart: {total} na view ng profile sa huling {days} araw",
+    "showTable": "Ipakita bilang table",
+    "showChart": "Ipakita bilang chart",
+    "date": "Petsa",
+    "viewsOn": "mga view noong {date}",
+    "today": "Ngayon",
+    "inbox": "Inbox",
+    "openInbox": "Buksan ang inbox",
+    "unread": "Mga hindi pa nababasang usapan",
+    "pendingRequests": "Mga request na sasagutin",
+    "noRequests": "Walang contact request na naghihintay ng sagot.",
+    "completeness": "Pagkakumpleto ng profile",
+    "completenessHint": "Mas mataas ang ranggo ng mga kumpletong profile sa directory.",
+    "complete": "Kumpleto",
+    "done": "tapos na",
+    "todo": "gagawin",
+    "checks": {
+      "claimed": "Na-claim ang profile",
+      "description": "Magdagdag ng paglalarawan",
+      "tagline": "Magdagdag ng tagline",
+      "logo": "Mag-upload ng logo",
+      "products": "Magdagdag ng produkto",
+      "website": "Idagdag ang iyong website",
+      "city": "Idagdag ang iyong lungsod"
+    },
+    "team": "Team",
+    "viewTeam": "Tingnan ang team",
+    "manageTeam": "Pamahalaan ang team",
+    "members": "{count, plural, one {# miyembro} other {# na miyembro}}",
+    "openInvitations": "{count, plural, one {# bukas na imbitasyon} other {# na bukas na imbitasyon}}",
+    "teamHint": "Nakikita ng lahat sa team ang inbox at puwede silang sumagot sa mga usapan. Ang mga owner at admin ang nag-e-edit ng profile at sumasagot sa mga contact request.",
+    "plan": "Plan",
+    "plans": {
+      "free": "Libre",
+      "pro": "Pro"
+    },
+    "usage": {
+      "daily_requests": "Mga contact request na naipadala ngayon",
+      "team_members": "Mga miyembro ng team",
+      "products": "Mga produkto"
+    },
+    "unlimited": "walang limitasyon",
+    "usedOf": "{used} sa {limit}",
+    "upgrade": "Mag-upgrade sa Pro",
+    "manageBilling": "Pamahalaan ang billing",
+    "seePlans": "Tingnan ang mga plan",
+    "proPitch": "Isinasalin ng Pro ang iyong profile at mga produkto sa lahat ng 12 wika at itinataas ang araw-araw na limitasyon ng contact request.",
+    "suspended": "Suspendido",
+    "suspendedNote": "Sinuspinde ng Sogdan team ang kumpanyang ito. Nakatago ang profile nito sa directory at hindi ito makakapagpadala ng mga contact request o mensahe. Ipinaliliwanag ng email sa mga owner kung bakit; sumagot doon kung sa tingin mo ay pagkakamali ito."
+  },
+  "Team": {
+    "title": "Team",
+    "subtitle": "Mga taong namamahala sa {company} sa Sogdan.",
+    "backToDashboard": "Dashboard",
+    "members": "Mga miyembro",
+    "you": "ikaw",
+    "roleOf": "Tungkulin ni {name}",
+    "roles": {
+      "owner": "Owner",
+      "admin": "Admin",
+      "member": "Miyembro"
+    },
+    "leave": "Umalis",
+    "remove": "Alisin",
+    "confirmLeave": "Umalis sa kumpanyang ito? Mawawalan ka ng access sa profile at inbox nito.",
+    "confirmRemove": "Alisin si {name} sa team?",
+    "rolesHint": "Pinamamahalaan ng mga owner ang team at ang kumpanya. Ine-edit ng mga admin ang profile, sinasagot ang mga contact request at nag-iimbita ng mga miyembro. Nagbabasa at sumasagot ang mga miyembro sa inbox.",
+    "inviteTitle": "Mag-imbita ng kasamahan",
+    "inviteSent": "Naipadala ang imbitasyon sa {email}.",
+    "email": "Email address",
+    "emailHint": "Tatanggapin nila ito sa pag-log in o pag-sign up gamit ang address na ito.",
+    "role": "Tungkulin",
+    "invite": "Ipadala ang imbitasyon",
+    "invitations": "Mga bukas na imbitasyon",
+    "expired": "Expired",
+    "expires": "Mag-e-expire sa {date}",
+    "cancelInvitation": "Kanselahin"
+  },
+  "Pricing": {
+    "title": "Presyo",
+    "subtitle": "Libre ang directory, ang profile ng iyong kumpanya at ang pagmemensahe. Ginagawang mababasa ng Pro ang iyong kumpanya sa bawat wika.",
+    "interval": "Panahon ng billing",
+    "intervals": {
+      "month": "Buwanan",
+      "year": "Taunan"
+    },
+    "twoMonthsFree": "2 buwang libre",
+    "recommended": "Inirerekomenda",
+    "forever": "habambuhay",
+    "per": {
+      "month": "/ buwan",
+      "year": "/ taon"
+    },
+    "yearSaving": "Makakatipid ka ng {amount} bawat taon kumpara sa buwanang billing.",
+    "soon": "malapit na",
+    "notIncluded": "hindi kasama",
+    "compareHint": "Nakalista ang dalawang plan kasama ang mga kasama nito.",
+    "plans": {
+      "free": {
+        "name": "Libre",
+        "description": "Lahat ng kailangan mo para makita at makipag-ugnayan."
+      },
+      "pro": {
+        "name": "Pro",
+        "description": "Abutin ang mga buyer at partner sa bawat wika."
+      }
+    },
+    "rows": {
+      "directory": "Nakalista sa pampublikong directory",
+      "profile": "Profile ng kumpanya at mga produkto",
+      "messaging": "Mga contact request at pagmemensahe",
+      "team": "Walang limitasyong miyembro ng team",
+      "requests": "{count} bagong contact request bawat araw",
+      "translation": "Awtomatikong pagsasalin sa lahat ng 12 wika",
+      "chatTranslation": "Translator sa mga chat room, kapag parehong naka-Pro ang dalawang kumpanya",
+      "ai": "AI na paghahanap"
+    },
+    "cta": {
+      "free": "Magsimula nang libre",
+      "yourCompanies": "Ang iyong mga kumpanya",
+      "signup": "Mag-sign up para mag-upgrade",
+      "upgrade": "Mag-upgrade sa Pro",
+      "manage": "Pamahalaan ang iyong plan",
+      "choose": "Pumili ng kumpanya",
+      "soon": "Malapit na"
+    },
+    "notes": {
+      "vat": "Hindi kasama sa presyo ang VAT, na idinadagdag sa checkout kung naaangkop.",
+      "cancel": "Kanselahin anumang oras: mananatili ang Pro hanggang sa katapusan ng panahong binayaran mo.",
+      "free": "Mananatili ang mga profile, produkto at mensahe kapag bumalik ka sa libreng plan."
+    }
+  },
+  "Billing": {
+    "title": "Plan at billing",
+    "backToDashboard": "Dashboard",
+    "ownersOnly": "Mga owner lang ng kumpanya ang puwedeng mamahala sa plan at billing nito.",
+    "currentPlan": "Kasalukuyang plan",
+    "plans": {
+      "free": "Libre",
+      "pro": "Pro"
+    },
+    "cancelled": "Kinansela",
+    "endsOn": "Pro hanggang {date}, pagkatapos ay ang libreng plan.",
+    "billed": {
+      "month": "Sinisingil buwan-buwan",
+      "year": "Sinisingil taon-taon"
+    },
+    "paymentMethod": "{type} na nagtatapos sa {last4}",
+    "freeText": "Libre ang iyong profile, mga produkto at pagmemensahe.",
+    "pastDue": "Hindi natuloy ang huling bayad. I-update ang iyong paraan ng pagbabayad para hindi makansela ang Pro.",
+    "checkout": {
+      "processing": "Salamat! Hinihintay namin ang kumpirmasyon ng bayad; maa-activate ang Pro sa ilang sandali.",
+      "success": "Salamat! Aktibo na ang Pro. Isinasalin na ang iyong profile at mga produkto sa lahat ng wika.",
+      "cancelled": "Kinansela ang checkout. Walang siningil."
+    },
+    "upgradeTitle": "Mag-upgrade sa Pro",
+    "upgrade": "Magpatuloy sa pagbabayad",
+    "unavailable": "Malapit nang magbukas ang mga subscription.",
+    "checkoutNote": "Ligtas na pinoproseso ng Stripe ang bayad. Idinadagdag ang VAT kung naaangkop; puwede kang maglagay ng VAT ID.",
+    "manage": "Pamahalaan ang billing",
+    "manageHint": "Palitan ang paraan ng pagbabayad o mga detalye ng billing, mag-download ng mga invoice o magkansela, sa Stripe.",
+    "invoices": "Mga invoice",
+    "invoiceStatus": {
+      "open": "Hindi pa bayad",
+      "other": "Hindi nabayaran"
+    },
+    "viewInvoice": "Tingnan"
+  },
+  "Footer": {
+    "tagline": "Ang B2B directory para sa kalakalan sa pagitan ng Asya at Europa.",
+    "site": "Sogdan",
+    "directory": "Directory ng mga kumpanya",
+    "pricing": "Presyo",
+    "signup": "Mag-sign up",
+    "countries": "Mga kumpanya ayon sa bansa",
+    "terms": "Mga Tuntunin ng Serbisyo",
+    "privacy": "Patakaran sa Privacy",
+    "imprint": "Impormasyon ng operator"
+  },
+  "Legal": {
+    "terms": "Mga Tuntunin ng Serbisyo",
+    "privacy": "Patakaran sa Privacy",
+    "imprint": "Impormasyon ng operator",
+    "draft": "Draft: hindi pa nasusuri ng abogado ang tekstong ito at hindi pa ito ipinatutupad.",
+    "englishOnly": "Sa English lang muna available ang dokumentong ito. Inihahanda pa ang salin."
+  },
+  "Account": {
+    "title": "Mga setting ng account",
+    "back": "Ang iyong mga kumpanya",
+    "profile": "Profile",
+    "name": "Pangalan",
+    "email": "Email address",
+    "emailCurrent": "Kasalukuyang address: {email}",
+    "newEmail": "Bagong email address",
+    "emailChange": "Palitan ang email address",
+    "emailPending": "Nagpadala kami ng confirmation link sa {email}. Mapapalitan ang iyong address kapag binuksan mo ito.",
+    "emailCancel": "Kanselahin ang pagpapalit",
+    "passwordTitle": "Password",
+    "currentPassword": "Kasalukuyang password",
+    "newPassword": "Bagong password",
+    "confirmPassword": "Ulitin ang bagong password",
+    "passwordChange": "Palitan ang password",
+    "passwordChanged": "Napalitan na ang iyong password. Na-sign out na ang ibang mga device.",
+    "languageHint": "Ipinapadala ang mga email sa wikang pipiliin mo sa language menu.",
+    "save": "I-save",
+    "saved": "Na-save.",
+    "exportTitle": "Ang iyong data",
+    "exportText": "I-download ang kopya ng data na naka-store tungkol sa iyo: ang iyong account, mga kumpanya, mga mensaheng isinulat mo at ang iyong mga request.",
+    "exportAction": "I-download ang aking data",
+    "deleteTitle": "Burahin ang account",
+    "deleteText": "Permanenteng mabubura ang iyong account. Mananatili ang mga mensaheng ipinadala mo sa mga usapan ng iyong kumpanya, nang wala ang iyong pangalan.",
+    "deleteStart": "Burahin ang aking account",
+    "deleteBlocked": "Ikaw lang ang owner ng mga kumpanyang ito, na may ibang miyembro. Gawin munang owner ang ibang tao:",
+    "deleteCompanies": "Walang ibang miyembro ang mga kumpanyang ito at mabubura kasama ng iyong account: {names}",
+    "releaseCompanies": "Babalik sa hindi pa na-claim ang mga listing na ito: {names}",
+    "password": "Ang iyong password, para kumpirmahin",
+    "deleteConfirm": "Permanenteng burahin ang aking account",
+    "link": "Mga setting ng account"
+  },
+  "Removal": {
+    "title": "Mag-alis ng listing",
+    "heading": "Alisin ang listing ng {company}",
+    "intro": "Binuo ang profile na ito mula sa mga pampublikong source. Kung kinakatawan mo ang kumpanya o nakapangalan ka rito, puwede mong hilingin sa aming alisin ito. Sinusuri namin ang bawat request at sumasagot sa email.",
+    "claimedText": "Ang kumpanya mismo ang namamahala sa profile na ito. Pakikontak ang kumpanya, o kami kung may alalahanin ka tungkol sa privacy.",
+    "name": "Ang iyong pangalan",
+    "email": "Ang iyong email address",
+    "emailHint": "Gagamitin lang namin ito para sagutin ang request na ito.",
+    "relationship": "Ang iyong kaugnayan sa kumpanya",
+    "relationships": {
+      "owner": "Owner o direktor",
+      "employee": "Empleyado",
+      "representative": "Legal na kinatawan",
+      "other": "Iba pa"
+    },
+    "reason": "Bakit dapat alisin ang listing?",
+    "submit": "Ipadala ang request",
+    "confirmTitle": "Kumpirmahin ang iyong request",
+    "confirmInvalid": "Hindi wasto o expired na ang link na ito (may bisa ang mga link sa loob ng 7 araw). Pakipadala ulit ang iyong request mula sa profile ng kumpanya."
+  }
+}
