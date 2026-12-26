@@ -18,7 +18,8 @@ The browser only talks to the website. Next.js forwards `/api/*` and `/sanctum/*
 | Email (SMTP or API) | verification, messages, billing | Postmark, Amazon SES or similar; SPF, DKIM and DMARC set up for the sending domain |
 | Reverb | live inbox updates | `php artisan reverb:start` as a daemon (Laravel Cloud: WebSockets add-on) |
 | Stripe | Pro subscriptions | see `backend/.env.example` |
-| DeepL | machine translation (Pro) | DeepL API key |
+| DeepL | machine translation (Pro) | DeepL API Pro key (texts deleted after translation, as the privacy policy says) |
+| Anthropic | AI search (Pro) | Claude Console organization and API key; see Go-live steps 4 |
 | Sentry | error monitoring | one project for the API, one for the website |
 
 ## API: environment
@@ -54,7 +55,8 @@ MEILISEARCH_HOST=…  MEILISEARCH_KEY=…   # a search key with the rights Scout
 MAIL_MAILER=…  MAIL_FROM_ADDRESS=hello@sogdan.com
 REVERB_HOST=ws.sogdan.com  REVERB_PORT=443  REVERB_SCHEME=https
 STRIPE_KEY=…  STRIPE_SECRET=…  STRIPE_WEBHOOK_SECRET=…  STRIPE_PRICE_PRO_MONTHLY=…  STRIPE_PRICE_PRO_YEARLY=…
-DEEPL_KEY=…
+TRANSLATION_DRIVER=deepl  DEEPL_KEY=…
+AI_SEARCH_DRIVER=claude  ANTHROPIC_API_KEY=…  AI_SEARCH_MODEL=claude-haiku-5-5
 SENTRY_LARAVEL_DSN=…  SENTRY_TRACES_SAMPLE_RATE=0.1   # EU region (*.ingest.de.sentry.io); set data retention to 30 days
 ```
 
@@ -118,13 +120,87 @@ NEXT_PUBLIC_SENTRY_DSN=…  SENTRY_AUTH_TOKEN=…  SENTRY_ORG=…  SENTRY_PROJEC
 
 Restore the database into a staging environment once before launch, and after that every quarter, to make sure the backups work.
 
-## Before launch
+## Go-live steps
 
-- [ ] Legal texts reviewed by a lawyer, placeholders filled in, `<!-- draft -->` removed (`frontend/content/legal/`), and professional translations added
-- [ ] Data processing agreements with each processor listed in the privacy policy
-- [ ] Initial directory imported (`php artisan companies:import`) and spot-checked
-- [ ] Stripe live mode: products, prices, tax registrations, webhook
-- [ ] Sentry DSNs set, a test error from each app seen in Sentry
-- [ ] Uptime checks and alerts active
-- [ ] A database backup restored once
+In order, staging before production. Sections above give the details.
+
+### 1. Business basics
+
+- [ ] The operating company chosen: its legal name, address, registration number and VAT ID go into the legal texts, and the Stripe and Anthropic accounts are opened under it
+- [ ] Domain registered, with mailboxes for general contact, privacy requests, reports of illegal content and the DSA single point of contact
+
+### 2. Legal texts (`frontend/content/legal/`)
+
+- [ ] Placeholders in [square brackets] filled in: company details, dates, governing law and court, the Korean privacy officer, hosting providers and regions, the EU supervisory authority
+- [ ] Reviewed by a lawyer, then `<!-- draft -->` removed. Open points for the review:
+  - the legal basis for transfers to Singapore, Hong Kong, the Philippines and Thailand (section 5 is still blank), and those countries' own laws (Japan's APPI, Thailand's PDPA, the Philippines' Data Privacy Act)
+  - whether unclaimed profiles from business registers show street addresses (many Singapore companies are registered at home addresses; hiding them for register imports is the cautious choice)
+  - Anthropic's retention for AI search, once step 4 settles it
+- [ ] Professional translations added
+- [ ] Data processing agreements accepted with every provider the privacy policy lists
+
+### 3. Hosting and services (EU regions)
+
+- [ ] API: Laravel Cloud (or Forge) with managed PostgreSQL 17, Redis, the WebSockets add-on (Reverb), a queue worker and the scheduler
+- [ ] Website: Vercel, root directory `frontend`
+- [ ] Meilisearch Cloud
+- [ ] S3: a public bucket for media and a private, encrypted one for attachments
+- [ ] Email provider, with SPF, DKIM and DMARC on the sending domain
+- [ ] Sentry (two projects, EU region, 30-day retention); Plausible if wanted
+
+### 4. API keys
+
+- [ ] **DeepL:** API Pro plan; `TRANSLATION_DRIVER=deepl`, `DEEPL_KEY`
+- [ ] **Anthropic:** a Claude Console organization under the operating company, with billing and a monthly spend limit. An API key from a workspace kept for production, stored only in the platform's environment settings; `AI_SEARCH_DRIVER=claude`, `ANTHROPIC_API_KEY`, `AI_SEARCH_MODEL=claude-haiku-5-5`
+- [ ] **Anthropic retention:** zero data retention is not a setting; ask Anthropic for it (Haiku 5.5 works under it). Until it is approved the standard retention applies, and the privacy policy must say so (placeholder in section 5)
+
+An AI search with Haiku 5.5 costs a small fraction of a cent (estimate: about 2,000 input and 300 output tokens), so a company using its 300 monthly searches costs about €0.10.
+
+### 5. Stripe
+
+- [ ] Account activated for live payments (business verification)
+- [ ] Product "Pro" with two EUR prices: €29 a month and €290 a year (as in terms 6.1)
+- [ ] Stripe Tax on, with your VAT registrations (prices exclude VAT)
+- [ ] Customer portal set up: payment method, plan switch, cancellation, invoices
+- [ ] Webhook to `https://api.sogdan.com/stripe/webhook` with `customer.subscription.*`, `customer.updated`, `customer.deleted`, `invoice.payment_action_required`, `invoice.payment_succeeded`, `invoice.payment_failed`
+- [ ] `STRIPE_KEY`, `STRIPE_SECRET`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_PRO_MONTHLY`, `STRIPE_PRICE_PRO_YEARLY`: test mode on staging, live mode only in production
+
+### 6. Deploy to staging
+
+- [ ] Environment filled in for both apps (see above); easy to miss: `APP_ENV=production`, `APP_DEBUG=false`, the same `FRONTEND_API_KEY` on both, `ATTACHMENTS_BUCKET`, `LOG_DAILY_DAYS=30`
+- [ ] Deploy script run; `/api/health` answers 200
+- [ ] Directory imported. The import files are not in git (`backend/storage/app/private/imports/`, see `docs/imports.md`): copy them to the server and run `php artisan companies:import <file> --source=<key>`, Wikidata first, because the register imports match existing companies by website:
+
+  | Files | `--source` |
+  |---|---|
+  | `wikidata-companies.jsonl`, `it-furniture-wikidata.jsonl`, `jp-wikidata.jsonl`, `sg-wikidata.jsonl`, `hk-wikidata.jsonl`, `th-wikidata.jsonl`, `ph-wikidata.jsonl` | `wikidata` |
+  | `fr-sirene.jsonl` | `sirene` |
+  | `no-brreg.jsonl` | `brreg` |
+  | `fi-prh.jsonl` | `prh` |
+  | `sg-acra.jsonl` | `acra` |
+
+  Then `php artisan scout:import "App\Models\Company"`, and spot-check profiles from each source. The local sample companies and test accounts are not carried over.
+- [ ] Your account made a platform admin
+
+### 7. Test on staging
+
+- [ ] Sign-up and verification email, password reset
+- [ ] Claiming a company, by domain email and with documents
+- [ ] Upgrade with a Stripe test card, cancel in the portal; the webhook deliveries succeed in Stripe
+- [ ] AI search with the real Anthropic key (its first live call), and DeepL translation
+- [ ] Chat: live updates, attachments, the translator
+- [ ] Admin panel, including its emailed sign-in code
 - [ ] `make e2e` passing against staging (`E2E_BASE_URL=https://staging… E2E_MAILPIT_URL=…`, with a mail catcher on staging)
+
+### 8. Monitoring and backups
+
+- [ ] Uptime checks and alerts active
+- [ ] A test error from each app seen in Sentry
+- [ ] A database backup restored once
+
+### 9. Launch
+
+- [ ] Production set up like staging, with the live Stripe keys
+- [ ] DNS: the website domain to Vercel, the API domain to the API platform
+- [ ] `https://sogdan.com/sitemap.xml` submitted to Google Search Console
+- [ ] Sentry and Stripe webhook failures watched during the first days
