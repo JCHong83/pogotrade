@@ -68,7 +68,9 @@ A company always needs at least one owner. Owners are responsible for who they l
 
 4.3 **Machine translation.** With the Pro plan, profile and product texts are translated automatically into the Service's languages. Machine translations can contain mistakes. The text in the original language is the binding one, and we aren't responsible for translation errors. You can replace a translation with your own.
 
-4.4 **Removing content.** We may remove or hide content, or limit an account or company, if it breaks these terms or the law (section 7).
+4.4 **AI search.** With the Pro plan, members of a company can describe in plain words what they are looking for, and an AI model turns the description into searches of the directory. The results are companies from the directory, found automatically: they can be incomplete or include companies that don't fit, and they are not a recommendation by us. Each company has a monthly number of AI searches, shown in the Service.
+
+4.5 **Removing content.** We may remove or hide content, or limit an account or company, if it breaks these terms or the law (section 7).
 
 ## 5. Using the Service fairly
 
@@ -88,7 +90,7 @@ A company always needs at least one owner. Owners are responsible for who they l
 
 ## 6. Plans and payment
 
-6.1 **Plans.** The directory, a company profile, products and messaging are free. The paid **Pro** plan adds features such as machine translation of the profile into every language of the Service, and higher limits. Prices and features are shown on the pricing page. At launch, Pro costs €29 per month or €290 per year, per company.
+6.1 **Plans.** The directory, a company profile, products and messaging are free. The paid **Pro** plan adds features such as machine translation of the profile into every language of the Service, AI search, and higher limits. Prices and features are shown on the pricing page. At launch, Pro costs €29 per month or €290 per year, per company.
 
 6.2 **Prices and VAT.** Prices exclude VAT. VAT is added where it applies, calculated by Stripe from your billing address and VAT number. For businesses in another EU country with a valid VAT number, the reverse-charge rule may apply.
 

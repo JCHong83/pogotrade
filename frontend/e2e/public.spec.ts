@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("landing page leads into the directory and a company profile", async ({ page }) => {
   await page.goto("/en");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Korea and Europe");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Asia and Europe");
 
   await page
     .getByRole("link", { name: /Browse companies/ })

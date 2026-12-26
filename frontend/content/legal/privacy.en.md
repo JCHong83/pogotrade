@@ -42,6 +42,8 @@ When you choose a new password, we check it against lists of passwords exposed i
 
 **Machine translation:** with the Pro plan, company texts are translated by DeepL (section 4). In chat rooms where both companies are on Pro and someone has switched the translator on, new messages are sent to DeepL too and translated into the account language of each member of both companies; the translations are stored with the message and deleted with it.
 
+**AI search:** with the Pro plan, a search written in plain words is sent to Anthropic, whose AI model turns it into searches of the directory. Only the search text and the interface language are sent, not your name, email address or other account data. We keep the resulting search plan for one day, without any link to you, so that repeating a search is quick, and count searches per company for the plan's monthly allowance.
+
 **Public visibility:** published profiles are public and can be found by search engines. A company's email address and phone number are shown only after a visitor clicks to reveal them, which keeps them away from bots.
 
 ### 2.4 Profiles compiled from public sources
@@ -158,6 +160,7 @@ We use only cookies that are strictly necessary for the Service to work:
 | [email provider]                   | Sending emails                                                                                     | Email address, name, email content                                                                   | [region]                         |
 | Stripe                             | Payments, invoices, VAT calculation (Stripe Tax)                                                   | Billing data                                                                                         | EU and USA                       |
 | DeepL                              | Machine translation (Pro plan), with the DeepL API Pro, which deletes texts after translating them | Company and product texts, and chat messages in rooms with the translator on; both can contain names | EU (Germany)                     |
+| Anthropic                          | AI search (Pro plan): turning a search written in plain words into directory searches              | The search text (no account data)                                                                    | USA                              |
 | Sentry                             | Error reports                                                                                      | See section 2.11                                                                                     | EU (Germany)                     |
 | Plausible Analytics (if enabled)   | Website statistics                                                                                 | See section 2.10                                                                                     | EU (Germany)                     |
 
@@ -170,16 +173,17 @@ The Service connects companies in Asia (South Korea, Japan, Singapore, Hong Kong
 - **EU and Korea:** the European Commission has decided that Korea ensures an adequate level of protection (Decision (EU) 2022/254). For transfers from Korea, the overseas recipients are listed below, as PIPA Art. 28-8 requires.
 - **EU and Japan:** the European Commission has decided that Japan ensures an adequate level of protection (Decision (EU) 2019/419).
 - **Singapore, Hong Kong, the Philippines and Thailand:** [legal basis for transfers to these countries, which have no EU adequacy decision, and any requirements of their own data protection laws: to be completed after legal review.]
-- **Other countries:** transfers to other countries, such as Stripe's processing in the USA, rely on the EU-US Data Privacy Framework or on the European Commission's standard contractual clauses.
+- **Other countries:** transfers to other countries, such as Stripe's and Anthropic's processing in the USA, rely on the EU-US Data Privacy Framework or on the European Commission's standard contractual clauses.
 
-| Recipient           | Country      | Data                         | Purpose          | When and how                                                            | Retention           |
-| ------------------- | ------------ | ---------------------------- | ---------------- | ----------------------------------------------------------------------- | ------------------- |
-| [Hosting provider]  | [country]    | All data of the Service      | Hosting          | Continuously, over encrypted connections                                | As in section 6     |
-| Amazon Web Services | [country]    | Files                        | Storage          | Continuously, over encrypted connections                                | As in section 6     |
-| Stripe              | Ireland, USA | Billing data                 | Payments         | When you pay                                                            | As tax law requires |
-| DeepL               | Germany      | Company texts, chat messages | Translation      | When a text is saved, or a message is sent with the translator on (Pro) | Not kept            |
-| Sentry              | Germany      | Error reports                | Error monitoring | When an error happens                                                   | 30 days             |
-| [others]            |              |                              |                  |                                                                         |                     |
+| Recipient           | Country      | Data                         | Purpose          | When and how                                                            | Retention                                                                |
+| ------------------- | ------------ | ---------------------------- | ---------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| [Hosting provider]  | [country]    | All data of the Service      | Hosting          | Continuously, over encrypted connections                                | As in section 6                                                          |
+| Amazon Web Services | [country]    | Files                        | Storage          | Continuously, over encrypted connections                                | As in section 6                                                          |
+| Stripe              | Ireland, USA | Billing data                 | Payments         | When you pay                                                            | As tax law requires                                                      |
+| DeepL               | Germany      | Company texts, chat messages | Translation      | When a text is saved, or a message is sent with the translator on (Pro) | Not kept                                                                 |
+| Anthropic           | USA          | AI search text               | AI search        | When a Pro user runs an AI search, over an encrypted connection         | [30 days, or not kept under zero data retention: confirm with Anthropic] |
+| Sentry              | Germany      | Error reports                | Error monitoring | When an error happens                                                   | 30 days                                                                  |
+| [others]            |              |                              |                  |                                                                         |                                                                          |
 
 If you don't want your data transferred abroad, you can delete your account or the data in question. The Service can't be used without such transfers.
 
