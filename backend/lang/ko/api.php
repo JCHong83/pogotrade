@@ -44,6 +44,8 @@ return [
     'too_many_companies' => '최대 :max개 회사에만 소속될 수 있습니다.',
     'contact_user_daily_limit' => '오늘 보낼 수 있는 새 연락 요청 한도에 도달했습니다. 내일 다시 시도해 주세요.',
     'contact_not_open' => '상대 회사가 요청을 수락하면 메시지를 보낼 수 있습니다.',
+    'chat_too_many_rooms' => '한 대화에서 채팅방은 최대 :max개까지 열 수 있습니다.',
+    'chat_translation_unavailable' => '번역 도우미는 두 회사 모두 Pro 요금제를 사용할 때만 이용할 수 있습니다.',
     'mail_request_subject' => ':company에서 연락을 요청했습니다',
     'mail_request_line' => ':company에서 Sogdan을 통해 연락 요청을 보냈습니다: “:subject”',
     'mail_request_action' => '요청 보기',

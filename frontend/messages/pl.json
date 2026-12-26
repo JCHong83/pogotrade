@@ -419,7 +419,30 @@
     "reportDetails": "Szczegóły (opcjonalnie)",
     "reportSend": "Wyślij zgłoszenie",
     "reportSent": "Dziękujemy. Nasz zespół je sprawdzi.",
-    "cancel": "Anuluj"
+    "cancel": "Anuluj",
+    "chat": {
+      "loadOlder": "Wczytaj wcześniejsze wiadomości",
+      "emptyRoom": "W tym pokoju nie ma jeszcze wiadomości.",
+      "typing": "{name} pisze…",
+      "sending": "Wysyłanie…",
+      "translatedFrom": "Przetłumaczono z: {language} · pokaż oryginał",
+      "translated": "Przetłumaczono · pokaż oryginał",
+      "showTranslation": "Pokaż tłumaczenie",
+      "placeholder": "Wiadomość do #{room}",
+      "rooms": "Pokoje",
+      "newRoom": "Nowy pokój",
+      "newRoomPlaceholder": "np. Zamówienie 1042, Próbki",
+      "create": "Utwórz",
+      "rename": "Zmień nazwę",
+      "save": "Zapisz",
+      "translator": "Tłumacz",
+      "translatorOn": "Nowe wiadomości są tłumaczone na język każdego czytelnika.",
+      "translatorOtherSide": "Tłumacz działa, gdy obie firmy mają Pro. Druga firma jeszcze go nie ma.",
+      "translatorUpgrade": "Tłumacz jest częścią planu Pro i działa, gdy mają go obie firmy.",
+      "seePlans": "Zobacz plany",
+      "limitReached": "Twoja firma wykorzystała limit tłumaczeń na ten miesiąc. Do przyszłego miesiąca wiadomości są wysyłane bez tłumaczenia.",
+      "failed": "Coś poszło nie tak. Spróbuj ponownie."
+    }
   },
   "Dashboard": {
     "title": "Panel firmy",
@@ -561,7 +584,8 @@
       "team": "Nieograniczona liczba członków zespołu",
       "requests": "{count} nowych próśb o kontakt dziennie",
       "translation": "Automatyczne tłumaczenie na 9 języków",
-      "ai": "Wyszukiwanie AI i tłumaczony czat"
+      "chatTranslation": "Tłumacz w pokojach czatu, gdy obie firmy mają Pro",
+      "ai": "Wyszukiwanie AI"
     },
     "cta": {
       "free": "Zacznij bezpłatnie",

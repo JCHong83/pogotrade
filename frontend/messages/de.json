@@ -419,7 +419,30 @@
     "reportDetails": "Details (optional)",
     "reportSend": "Meldung senden",
     "reportSent": "Danke. Unser Team prüft die Meldung.",
-    "cancel": "Abbrechen"
+    "cancel": "Abbrechen",
+    "chat": {
+      "loadOlder": "Ältere Nachrichten laden",
+      "emptyRoom": "Noch keine Nachrichten in diesem Raum.",
+      "typing": "{name} schreibt…",
+      "sending": "Wird gesendet…",
+      "translatedFrom": "Aus dem {language} übersetzt · Original anzeigen",
+      "translated": "Übersetzt · Original anzeigen",
+      "showTranslation": "Übersetzung anzeigen",
+      "placeholder": "Nachricht an #{room}",
+      "rooms": "Räume",
+      "newRoom": "Neuer Raum",
+      "newRoomPlaceholder": "z. B. Auftrag 1042, Muster",
+      "create": "Erstellen",
+      "rename": "Umbenennen",
+      "save": "Speichern",
+      "translator": "Übersetzer",
+      "translatorOn": "Neue Nachrichten werden in die Sprache jedes Lesers übersetzt.",
+      "translatorOtherSide": "Der Übersetzer funktioniert, wenn beide Unternehmen Pro haben. Das andere Unternehmen hat es noch nicht.",
+      "translatorUpgrade": "Der Übersetzer gehört zu Pro und funktioniert, wenn beide Unternehmen es haben.",
+      "seePlans": "Tarife ansehen",
+      "limitReached": "Ihr Unternehmen hat das Übersetzungskontingent dieses Monats aufgebraucht. Nachrichten werden bis zum nächsten Monat unübersetzt gesendet.",
+      "failed": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+    }
   },
   "Dashboard": {
     "title": "Unternehmens-Dashboard",
@@ -561,7 +584,8 @@
       "team": "Unbegrenzt viele Teammitglieder",
       "requests": "{count} neue Kontaktanfragen pro Tag",
       "translation": "Automatische Übersetzung in alle 9 Sprachen",
-      "ai": "KI-Suche und übersetzter Chat"
+      "chatTranslation": "Übersetzer in Chat-Räumen, wenn beide Unternehmen Pro haben",
+      "ai": "KI-Suche"
     },
     "cta": {
       "free": "Kostenlos starten",

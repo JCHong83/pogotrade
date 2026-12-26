@@ -20,6 +20,7 @@ const ROWS = [
   "team",
   "requests",
   "translation",
+  "chatTranslation",
   "ai",
 ] as const;
 
@@ -66,7 +67,14 @@ function PlanCard({
         note: null,
       };
     }
-    const on = key === "translation" ? plan.features.translation : key === "ai" ? paid : true;
+    const on =
+      key === "translation"
+        ? plan.features.translation
+        : key === "chatTranslation"
+          ? plan.features.chat_translation
+          : key === "ai"
+            ? paid
+            : true;
     return { on, label: t(`rows.${key}`), note: key === "ai" && paid ? t("soon") : null };
   };
 

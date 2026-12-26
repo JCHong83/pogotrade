@@ -44,6 +44,8 @@ return [
     'too_many_companies' => 'Puedes pertenecer como máximo a :max empresas.',
     'contact_user_daily_limit' => 'Has alcanzado el límite de nuevas solicitudes de contacto de hoy. Inténtalo de nuevo mañana.',
     'contact_not_open' => 'Podrás escribir cuando la empresa acepte tu solicitud.',
+    'chat_too_many_rooms' => 'Puedes abrir como máximo :max salas en una conversación.',
+    'chat_translation_unavailable' => 'El traductor solo está disponible cuando ambas empresas tienen el plan Pro.',
     'mail_request_subject' => ':company quiere ponerse en contacto',
     'mail_request_line' => ':company te ha enviado una solicitud de contacto en Sogdan: «:subject».',
     'mail_request_action' => 'Ver solicitud',

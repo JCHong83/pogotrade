@@ -18,7 +18,8 @@ it('exports the user\'s own data as a download', function () {
     $other = Company::factory()->published()->create();
     $conversation = new Conversation;
     $conversation->forceFill(['initiator_company_id' => $company->id, 'recipient_company_id' => $other->id, 'initiator_user_id' => $this->user->id, 'purpose' => 'buying', 'subject' => 'Parts', 'status' => 'open'])->save();
-    $conversation->messages()->forceCreate(['company_id' => $company->id, 'user_id' => $this->user->id, 'body' => 'Hello from Alice']);
+    $room = $conversation->rooms()->create(['title' => 'Parts']);
+    $conversation->messages()->forceCreate(['chat_room_id' => $room->id, 'company_id' => $company->id, 'user_id' => $this->user->id, 'body' => 'Hello from Alice']);
 
     $response = $this->actingAs($this->user)->get('/api/v1/user/export')->assertOk();
 

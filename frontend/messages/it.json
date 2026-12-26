@@ -419,7 +419,30 @@
     "reportDetails": "Dettagli (facoltativo)",
     "reportSend": "Invia segnalazione",
     "reportSent": "Grazie. Il nostro team la esaminerà.",
-    "cancel": "Annulla"
+    "cancel": "Annulla",
+    "chat": {
+      "loadOlder": "Carica messaggi precedenti",
+      "emptyRoom": "Ancora nessun messaggio in questa stanza.",
+      "typing": "{name} sta scrivendo…",
+      "sending": "Invio…",
+      "translatedFrom": "Tradotto da: {language} · mostra originale",
+      "translated": "Tradotto · mostra originale",
+      "showTranslation": "Mostra traduzione",
+      "placeholder": "Messaggio in #{room}",
+      "rooms": "Stanze",
+      "newRoom": "Nuova stanza",
+      "newRoomPlaceholder": "es. Ordine 1042, Campioni",
+      "create": "Crea",
+      "rename": "Rinomina",
+      "save": "Salva",
+      "translator": "Traduttore",
+      "translatorOn": "I nuovi messaggi vengono tradotti nella lingua di ogni lettore.",
+      "translatorOtherSide": "Il traduttore funziona quando entrambe le aziende hanno Pro. L’altra azienda non ce l’ha ancora.",
+      "translatorUpgrade": "Il traduttore fa parte di Pro e funziona quando entrambe le aziende ce l’hanno.",
+      "seePlans": "Vedi i piani",
+      "limitReached": "La tua azienda ha esaurito la quota di traduzione di questo mese. I messaggi vengono inviati senza traduzione fino al mese prossimo.",
+      "failed": "Qualcosa è andato storto. Riprova."
+    }
   },
   "Dashboard": {
     "title": "Dashboard aziendale",
@@ -561,7 +584,8 @@
       "team": "Membri del team illimitati",
       "requests": "{count} nuove richieste di contatto al giorno",
       "translation": "Traduzione automatica in tutte le 9 lingue",
-      "ai": "Ricerca con IA e chat tradotta"
+      "chatTranslation": "Traduttore nelle stanze di chat, se entrambe le aziende hanno Pro",
+      "ai": "Ricerca con IA"
     },
     "cta": {
       "free": "Inizia gratis",

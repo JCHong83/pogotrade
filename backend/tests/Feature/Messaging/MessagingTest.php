@@ -48,8 +48,10 @@ it('sends a contact request that the recipient accepts, then both write', functi
     Notification::assertSentTo($this->bob, ConversationMail::class, fn ($n) => $n->kind === 'request');
     Event::assertDispatched(ConversationUpdated::class);
 
-    // Alice can't write before it's accepted.
-    $this->postJson("/api/v1/conversations/{$id}/messages", ['body' => 'Hello?'])->assertStatus(422);
+    // The request's subject names the first room; Alice can't write before it's accepted.
+    $room = Conversation::find($id)->rooms()->sole();
+    expect($room->title)->toBe('Semiconductor parts for our line');
+    $this->postJson("/api/v1/conversations/{$id}/rooms/{$room->id}/messages", ['body' => 'Hello?'])->assertStatus(422);
 
     $this->actingAs($this->bob);
     $this->getJson("/api/v1/conversations?company={$this->hanbit->id}&box=requests")
@@ -61,11 +63,15 @@ it('sends a contact request that the recipient accepts, then both write', functi
     $this->getJson("/api/v1/conversations/{$id}")
         ->assertJsonPath('data.can_answer', true)
         ->assertJsonPath('data.can_write', false)
-        ->assertJsonPath('data.messages.0.mine', false);
+        ->assertJsonPath('data.rooms.0.unread', true);
+    $this->getJson("/api/v1/conversations/{$id}/rooms/{$room->id}/messages")
+        ->assertJsonPath('data.0.company_id', $this->acme->id);
     $this->postJson("/api/v1/conversations/{$id}/accept")->assertNoContent();
     Notification::assertSentTo($this->alice, ConversationMail::class, fn ($n) => $n->kind === 'accepted');
 
-    $this->postJson("/api/v1/conversations/{$id}/messages", ['body' => 'Happy to help. What specs do you need?'])->assertCreated();
+    $this->postJson("/api/v1/conversations/{$id}/rooms/{$room->id}/messages", ['body' => 'Happy to help. What specs do you need?'])
+        ->assertCreated()
+        ->assertJsonPath('data.body', 'Happy to help. What specs do you need?');
 
     $this->getJson('/api/v1/conversations/counts')->assertJsonPath("data.{$this->hanbit->id}.unread", 0); // own message
 
@@ -74,23 +80,25 @@ it('sends a contact request that the recipient accepts, then both write', functi
     $this->getJson("/api/v1/conversations?company={$this->acme->id}&box=messages")
         ->assertJsonPath('data.0.unread', true)
         ->assertJsonPath('data.0.last_message.excerpt', 'Happy to help. What specs do you need?');
-    $this->getJson("/api/v1/conversations/{$id}")->assertJsonCount(2, 'data.messages')->assertJsonPath('data.can_write', true);
+    $this->getJson("/api/v1/conversations/{$id}")->assertJsonPath('data.can_write', true);
+    $this->getJson("/api/v1/conversations/{$id}/rooms/{$room->id}/messages")->assertJsonCount(2, 'data');
     $this->getJson('/api/v1/conversations/counts')->assertJsonPath("data.{$this->acme->id}.unread", 0);
 });
 
 it('emails once per unread streak, not for every message', function () {
     $conversation = openConversation();
+    $url = roomUrl($conversation);
     $this->actingAs($this->bob);
 
-    $this->postJson("/api/v1/conversations/{$conversation->id}/messages", ['body' => 'First'])->assertCreated();
-    $this->postJson("/api/v1/conversations/{$conversation->id}/messages", ['body' => 'Second'])->assertCreated();
+    $this->postJson("{$url}/messages", ['body' => 'First'])->assertCreated();
+    $this->postJson("{$url}/messages", ['body' => 'Second'])->assertCreated();
 
     $messageMails = fn () => Notification::sent($this->alice, ConversationMail::class)->filter(fn ($n) => $n->kind === 'message')->count();
     expect($messageMails())->toBe(1);
 
-    // Once Alice has read the thread, the next message emails her again.
-    $this->actingAs($this->alice)->getJson("/api/v1/conversations/{$conversation->id}")->assertOk();
-    $this->actingAs($this->bob)->postJson("/api/v1/conversations/{$conversation->id}/messages", ['body' => 'Third'])->assertCreated();
+    // Once Alice has read the room, the next message emails her again.
+    $this->actingAs($this->alice)->getJson("{$url}/messages")->assertOk();
+    $this->actingAs($this->bob)->postJson("{$url}/messages", ['body' => 'Third'])->assertCreated();
     expect($messageMails())->toBe(2);
 });
 
@@ -191,7 +199,7 @@ it('stores attachments privately and serves them to the two companies only', fun
     $this->actingAs($this->alice);
     $id = contactHanbit(['attachments' => [UploadedFile::fake()->create('specs.pdf', 200, 'application/pdf')]])->assertCreated()->json('data.id');
 
-    $attachment = $this->actingAs($this->bob)->getJson("/api/v1/conversations/{$id}")->json('data.messages.0.attachments.0');
+    $attachment = $this->actingAs($this->bob)->getJson(roomUrl(Conversation::find($id)).'/messages')->json('data.0.attachments.0');
     expect($attachment['name'])->toBe('specs.pdf');
 
     $this->get("/api/v1/conversations/{$id}/attachments/{$attachment['id']}")->assertOk()->assertDownload('specs.pdf');
@@ -233,6 +241,12 @@ it('shows public contact details for unclaimed profiles, and for claimed ones th
     $this->getJson("/api/v1/companies/{$this->hanbit->slug}")->assertJsonPath('data.has_contact_details', false);
     $this->getJson("/api/v1/companies/{$this->hanbit->slug}/contact-details")->assertNotFound();
 });
+
+/** The API address of a conversation's first room. */
+function roomUrl(Conversation $conversation): string
+{
+    return "/api/v1/conversations/{$conversation->id}/rooms/{$conversation->rooms()->first()->id}";
+}
 
 function openConversation(): Conversation
 {

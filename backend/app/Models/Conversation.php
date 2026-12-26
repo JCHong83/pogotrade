@@ -13,14 +13,13 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
  * A thread between two companies: the initiator's contact request, then (once
- * the recipient accepts) a conversation.
+ * the recipient accepts) a chat with titled rooms. The first room is named
+ * after the request's subject.
  *
  * @property ConversationStatus $status
  * @property ContactPurpose $purpose
  * @property ?CarbonInterface $last_message_at
  * @property ?int $last_message_id
- * @property ?int $initiator_read_id
- * @property ?int $recipient_read_id
  */
 class Conversation extends Model
 {
@@ -63,6 +62,12 @@ class Conversation extends Model
         return $this->hasMany(Message::class)->orderBy('id');
     }
 
+    /** @return HasMany<ChatRoom, $this> */
+    public function rooms(): HasMany
+    {
+        return $this->hasMany(ChatRoom::class)->orderBy('id');
+    }
+
     /** @return HasOne<Message, $this> */
     public function lastMessage(): HasOne
     {
@@ -98,15 +103,28 @@ class Conversation extends Model
     public static function countsFor(Company $company): array
     {
         // Counted in the database: the badge asks often, and a busy company has many threads.
-        $readMarker = 'CASE WHEN initiator_company_id = ? THEN initiator_read_id ELSE recipient_read_id END';
-
         return [
             'unread' => static::involving($company->id)->where('status', ConversationStatus::Open)
-                ->whereNotNull('last_message_id')
-                ->whereRaw("COALESCE({$readMarker}, 0) < last_message_id", [$company->id])
+                ->whereExists(fn ($q) => self::unreadRooms($q, $company->id))
                 ->count(),
             'requests' => static::where('recipient_company_id', $company->id)->where('status', ConversationStatus::Pending)->count(),
         ];
+    }
+
+    /**
+     * Rooms of the outer conversation with messages the company hasn't read.
+     *
+     * @param  \Illuminate\Database\Query\Builder  $query
+     */
+    private static function unreadRooms($query, int $companyId): void
+    {
+        $query->selectRaw('1')->from('chat_rooms')
+            ->whereColumn('chat_rooms.conversation_id', 'conversations.id')
+            ->whereNotNull('chat_rooms.last_message_id')
+            ->whereRaw(
+                'COALESCE(CASE WHEN conversations.initiator_company_id = ? THEN chat_rooms.initiator_read_id ELSE chat_rooms.recipient_read_id END, 0) < chat_rooms.last_message_id',
+                [$companyId],
+            );
     }
 
     /** The side a user writes as: the company of theirs taking part, or null. */
@@ -126,19 +144,9 @@ class Conversation extends Model
         return $company->id === $this->initiator_company_id ? $this->recipient : $this->initiator;
     }
 
+    /** Whether any room has messages the company hasn't read. */
     public function isUnreadFor(Company $company): bool
     {
-        if (! $this->last_message_id) {
-            return false;
-        }
-        $read = $company->id === $this->initiator_company_id ? $this->initiator_read_id : $this->recipient_read_id;
-
-        return $read === null || $read < $this->last_message_id;
-    }
-
-    public function markReadFor(Company $company): void
-    {
-        $column = $company->id === $this->initiator_company_id ? 'initiator_read_id' : 'recipient_read_id';
-        $this->forceFill([$column => $this->last_message_id])->saveQuietly();
+        return $this->rooms->contains(fn (ChatRoom $room) => $room->setRelation('conversation', $this)->isUnreadFor($company));
     }
 }

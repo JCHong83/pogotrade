@@ -199,7 +199,7 @@ function Upgrade({ billing, plans }: { billing: Billing; plans: Plans }) {
         </p>
       </div>
       <ul className="flex flex-col gap-2 text-sm">
-        {(["translation", "requests", "ai"] as const).map((key) => (
+        {(["translation", "chatTranslation", "requests", "ai"] as const).map((key) => (
           <li key={key} className="flex gap-2.5">
             <span aria-hidden>✓</span>
             <span>

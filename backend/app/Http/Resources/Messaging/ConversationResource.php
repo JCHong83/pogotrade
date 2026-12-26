@@ -3,21 +3,23 @@
 namespace App\Http\Resources\Messaging;
 
 use App\Enums\ConversationStatus;
+use App\Messaging\ChatPresenter;
+use App\Models\ChatRoom;
 use App\Models\Company;
 use App\Models\Conversation;
-use App\Models\Message;
-use App\Models\MessageAttachment;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * A whole thread with its messages, seen from one company's side.
+ * A thread with its rooms (not their messages: each room loads its own, in
+ * pages), seen from one company's side.
  *
  * @mixin Conversation
  */
 class ConversationResource extends JsonResource
 {
-    public function __construct(Conversation $conversation, private Company $side, private bool $canAnswer)
+    /** @param  array<string, mixed>  $translation  ChatTranslation::stateFor() */
+    public function __construct(Conversation $conversation, private Company $side, private bool $canAnswer, private array $translation)
     {
         parent::__construct($conversation);
     }
@@ -37,19 +39,12 @@ class ConversationResource extends JsonResource
             'company' => CompanyBadge::from($this->resource->otherSide($this->side)),
             'can_answer' => $incoming && $this->status === ConversationStatus::Pending && $this->canAnswer,
             'can_write' => $this->status === ConversationStatus::Open,
-            'messages' => $this->messages->map(fn (Message $m) => [
-                'id' => $m->id,
-                'mine' => $m->company_id === $this->side->id,
-                'author' => $m->user?->name,
-                'body' => $m->body,
-                'attachments' => $m->attachments->map(fn (MessageAttachment $a) => [
-                    'id' => $a->id,
-                    'name' => $a->name,
-                    'size' => $a->size,
-                    'mime' => $a->mime,
-                ])->all(),
-                'at' => $m->created_at,
-            ])->all(),
+            'rooms' => $this->rooms->map(fn (ChatRoom $room) => ChatPresenter::room(
+                $room->setRelation('conversation', $this->resource),
+                $this->side,
+                $room->getRelation('lastMessage'),
+            ))->all(),
+            'translation' => $this->translation,
             'created_at' => $this->created_at,
         ];
     }

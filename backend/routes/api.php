@@ -21,6 +21,7 @@ use App\Http\Controllers\Companies\StatsController;
 use App\Http\Controllers\Companies\TaxonomyController;
 use App\Http\Controllers\Dashboard\DashboardController;
 use App\Http\Controllers\HealthController;
+use App\Http\Controllers\Messaging\ChatRoomController;
 use App\Http\Controllers\Messaging\ContactController;
 use App\Http\Controllers\Messaging\ConversationController;
 use App\Http\Controllers\Site\HomeController;
@@ -94,7 +95,13 @@ Route::prefix('v1')->group(function () {
         Route::get('/conversations/{conversation}', [ConversationController::class, 'show']);
         Route::post('/conversations/{conversation}/accept', [ConversationController::class, 'accept']);
         Route::post('/conversations/{conversation}/decline', [ConversationController::class, 'decline']);
-        Route::post('/conversations/{conversation}/messages', [ConversationController::class, 'send'])->middleware('throttle:30,1,message');
+        // Chat rooms of an accepted conversation, and their messages
+        Route::post('/conversations/{conversation}/rooms', [ChatRoomController::class, 'store'])->middleware('throttle:20,1,chat-room');
+        Route::patch('/conversations/{conversation}/rooms/{room}', [ChatRoomController::class, 'update'])->middleware('throttle:30,1,chat-room');
+        Route::get('/conversations/{conversation}/rooms/{room}/messages', [ChatRoomController::class, 'messages']);
+        Route::post('/conversations/{conversation}/rooms/{room}/messages', [ChatRoomController::class, 'send'])->middleware('throttle:60,1,message');
+        Route::post('/conversations/{conversation}/rooms/{room}/read', [ChatRoomController::class, 'read'])->middleware('throttle:120,1,chat-read');
+        Route::get('/conversations/{conversation}/messages/{message}', [ChatRoomController::class, 'message']);
         Route::post('/conversations/{conversation}/report', [ConversationController::class, 'report'])->middleware('throttle:10,1,report');
         Route::get('/conversations/{conversation}/attachments/{attachment}', [ConversationController::class, 'attachment']);
     });

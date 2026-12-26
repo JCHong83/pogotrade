@@ -44,6 +44,8 @@ return [
     'too_many_companies' => 'Możesz należeć maksymalnie do :max firm.',
     'contact_user_daily_limit' => 'Osiągnięto dzisiejszy limit nowych próśb o kontakt. Spróbuj ponownie jutro.',
     'contact_not_open' => 'Możesz pisać, gdy firma zaakceptuje Twoją prośbę.',
+    'chat_too_many_rooms' => 'W jednej rozmowie możesz otworzyć najwyżej :max pokoi.',
+    'chat_translation_unavailable' => 'Tłumacz jest dostępny tylko wtedy, gdy obie firmy mają plan Pro.',
     'mail_request_subject' => ':company chce nawiązać kontakt',
     'mail_request_line' => ':company wysłała Ci prośbę o kontakt w Sogdan: „:subject”.',
     'mail_request_action' => 'Zobacz prośbę',

@@ -40,7 +40,7 @@ When you choose a new password, we check it against lists of passwords exposed i
 - **Purpose:** showing the company in the public directory and to other companies.
 - **Basis:** contract with the company's team, and the legitimate interest of the company and of the directory's users in finding business partners (Art. 6(1)(f)).
 
-**Machine translation:** with the Pro plan, company texts are translated by DeepL (section 4).
+**Machine translation:** with the Pro plan, company texts are translated by DeepL (section 4). In chat rooms where both companies are on Pro and someone has switched the translator on, new messages are sent to DeepL too and translated into the account language of each member of both companies; the translations are stored with the message and deleted with it.
 
 **Public visibility:** published profiles are public and can be found by search engines. A company's email address and phone number are shown only after a visitor clicks to reveal them, which keeps them away from bots.
 
@@ -148,17 +148,17 @@ We use only cookies that are strictly necessary for the Service to work:
 
 **Service providers** process data on our behalf, under data processing agreements (Art. 28 GDPR; entrustment under PIPA Art. 26):
 
-| Provider                           | Task                                                                                               | Data                                               | Location                         |
-| ---------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------- | -------------------------------- |
-| [Laravel Cloud / hosting provider] | Hosting of the API, database, cache and live messaging                                             | All data of the Service                            | [EU region]                      |
-| [Vercel]                           | Hosting of the website                                                                             | IP address, requested pages                        | [EU region; global edge network] |
-| Amazon Web Services                | File storage: logos and product images (public), message attachments (private, encrypted)          | Files                                              | [EU region, e.g. Frankfurt]      |
-| [Meilisearch Cloud / self-hosted]  | Search                                                                                             | Published company profiles (no account data)       | [region]                         |
-| [email provider]                   | Sending emails                                                                                     | Email address, name, email content                 | [region]                         |
-| Stripe                             | Payments, invoices, VAT calculation (Stripe Tax)                                                   | Billing data                                       | EU and USA                       |
-| DeepL                              | Machine translation (Pro plan), with the DeepL API Pro, which deletes texts after translating them | Company and product texts, which can contain names | EU (Germany)                     |
-| Sentry                             | Error reports                                                                                      | See section 2.11                                   | EU (Germany)                     |
-| Plausible Analytics (if enabled)   | Website statistics                                                                                 | See section 2.10                                   | EU (Germany)                     |
+| Provider                           | Task                                                                                               | Data                                                                                                 | Location                         |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------- |
+| [Laravel Cloud / hosting provider] | Hosting of the API, database, cache and live messaging                                             | All data of the Service                                                                              | [EU region]                      |
+| [Vercel]                           | Hosting of the website                                                                             | IP address, requested pages                                                                          | [EU region; global edge network] |
+| Amazon Web Services                | File storage: logos and product images (public), message attachments (private, encrypted)          | Files                                                                                                | [EU region, e.g. Frankfurt]      |
+| [Meilisearch Cloud / self-hosted]  | Search                                                                                             | Published company profiles (no account data)                                                         | [region]                         |
+| [email provider]                   | Sending emails                                                                                     | Email address, name, email content                                                                   | [region]                         |
+| Stripe                             | Payments, invoices, VAT calculation (Stripe Tax)                                                   | Billing data                                                                                         | EU and USA                       |
+| DeepL                              | Machine translation (Pro plan), with the DeepL API Pro, which deletes texts after translating them | Company and product texts, and chat messages in rooms with the translator on; both can contain names | EU (Germany)                     |
+| Sentry                             | Error reports                                                                                      | See section 2.11                                                                                     | EU (Germany)                     |
+| Plausible Analytics (if enabled)   | Website statistics                                                                                 | See section 2.10                                                                                     | EU (Germany)                     |
 
 **Others:** we give data to authorities only when the law requires it. We don't sell personal data, and we don't share it for advertising.
 
@@ -169,14 +169,14 @@ The Service connects companies in Korea and the EU, so data travels between them
 - **EU and Korea:** the European Commission has decided that Korea ensures an adequate level of protection (Decision (EU) 2022/254). For transfers from Korea, the overseas recipients are listed below, as PIPA Art. 28-8 requires.
 - **Other countries:** transfers to other countries, such as Stripe's processing in the USA, rely on the EU-US Data Privacy Framework or on the European Commission's standard contractual clauses.
 
-| Recipient           | Country      | Data                    | Purpose          | When and how                             | Retention           |
-| ------------------- | ------------ | ----------------------- | ---------------- | ---------------------------------------- | ------------------- |
-| [Hosting provider]  | [country]    | All data of the Service | Hosting          | Continuously, over encrypted connections | As in section 6     |
-| Amazon Web Services | [country]    | Files                   | Storage          | Continuously, over encrypted connections | As in section 6     |
-| Stripe              | Ireland, USA | Billing data            | Payments         | When you pay                             | As tax law requires |
-| DeepL               | Germany      | Company texts           | Translation      | When a text is saved (Pro)               | Not kept            |
-| Sentry              | Germany      | Error reports           | Error monitoring | When an error happens                    | 30 days             |
-| [others]            |              |                         |                  |                                          |                     |
+| Recipient           | Country      | Data                         | Purpose          | When and how                                                            | Retention           |
+| ------------------- | ------------ | ---------------------------- | ---------------- | ----------------------------------------------------------------------- | ------------------- |
+| [Hosting provider]  | [country]    | All data of the Service      | Hosting          | Continuously, over encrypted connections                                | As in section 6     |
+| Amazon Web Services | [country]    | Files                        | Storage          | Continuously, over encrypted connections                                | As in section 6     |
+| Stripe              | Ireland, USA | Billing data                 | Payments         | When you pay                                                            | As tax law requires |
+| DeepL               | Germany      | Company texts, chat messages | Translation      | When a text is saved, or a message is sent with the translator on (Pro) | Not kept            |
+| Sentry              | Germany      | Error reports                | Error monitoring | When an error happens                                                   | 30 days             |
+| [others]            |              |                              |                  |                                                                         |                     |
 
 If you don't want your data transferred abroad, you can delete your account or the data in question. The Service can't be used without such transfers.
 

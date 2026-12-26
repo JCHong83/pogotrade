@@ -44,6 +44,8 @@ return [
     'too_many_companies' => 'U kunt bij maximaal :max bedrijven horen.',
     'contact_user_daily_limit' => 'U hebt de limiet voor nieuwe contactverzoeken van vandaag bereikt. Probeer het morgen opnieuw.',
     'contact_not_open' => 'Je kunt schrijven zodra het bedrijf je aanvraag heeft geaccepteerd.',
+    'chat_too_many_rooms' => 'U kunt maximaal :max ruimtes openen in één gesprek.',
+    'chat_translation_unavailable' => 'De vertaler is alleen beschikbaar als beide bedrijven het Pro-abonnement hebben.',
     'mail_request_subject' => ':company wil contact met je opnemen',
     'mail_request_line' => ':company heeft je via Sogdan een contactaanvraag gestuurd: ‘:subject’.',
     'mail_request_action' => 'Aanvraag bekijken',

@@ -419,7 +419,30 @@
     "reportDetails": "Details (optional)",
     "reportSend": "Send report",
     "reportSent": "Thank you. Our team will review it.",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "chat": {
+      "loadOlder": "Load earlier messages",
+      "emptyRoom": "No messages in this room yet.",
+      "typing": "{name} is typing…",
+      "sending": "Sending…",
+      "translatedFrom": "Translated from {language} · show original",
+      "translated": "Translated · show original",
+      "showTranslation": "Show translation",
+      "placeholder": "Message #{room}",
+      "rooms": "Rooms",
+      "newRoom": "New room",
+      "newRoomPlaceholder": "e.g. Order #1042, Samples",
+      "create": "Create",
+      "rename": "Rename",
+      "save": "Save",
+      "translator": "Translator",
+      "translatorOn": "New messages are translated into each reader’s language.",
+      "translatorOtherSide": "The translator works when both companies are on Pro. The other company isn’t yet.",
+      "translatorUpgrade": "The translator is part of Pro, and works when both companies have it.",
+      "seePlans": "See plans",
+      "limitReached": "Your company has used this month’s translation allowance. Messages are sent untranslated until next month.",
+      "failed": "Something went wrong. Please try again."
+    }
   },
   "Dashboard": {
     "title": "Company dashboard",
@@ -561,7 +584,8 @@
       "team": "Unlimited team members",
       "requests": "{count} new contact requests a day",
       "translation": "Automatic translation into all 9 languages",
-      "ai": "AI search and translated chat"
+      "chatTranslation": "Translator in chat rooms, when both companies are on Pro",
+      "ai": "AI search"
     },
     "cta": {
       "free": "Get started free",

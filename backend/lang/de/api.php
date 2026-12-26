@@ -44,6 +44,8 @@ return [
     'too_many_companies' => 'Sie können höchstens :max Unternehmen angehören.',
     'contact_user_daily_limit' => 'Sie haben das heutige Limit für neue Kontaktanfragen erreicht. Bitte versuchen Sie es morgen erneut.',
     'contact_not_open' => 'Sie können schreiben, sobald das Unternehmen Ihre Anfrage angenommen hat.',
+    'chat_too_many_rooms' => 'Sie können höchstens :max Räume in einer Unterhaltung öffnen.',
+    'chat_translation_unavailable' => 'Der Übersetzer ist nur verfügbar, wenn beide Unternehmen den Pro-Tarif haben.',
     'mail_request_subject' => ':company möchte mit Ihnen in Kontakt treten',
     'mail_request_line' => ':company hat Ihnen über Sogdan eine Kontaktanfrage gesendet: „:subject“.',
     'mail_request_action' => 'Anfrage ansehen',

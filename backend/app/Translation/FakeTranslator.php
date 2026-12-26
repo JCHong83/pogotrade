@@ -9,4 +9,10 @@ class FakeTranslator implements Translator
     {
         return array_map(fn (string $text) => '['.strtoupper($to).'] '.$text, $texts);
     }
+
+    /** Can't detect languages: always translates (source unknown). */
+    public function translateDetecting(string $text, string $to): ?array
+    {
+        return ['text' => '['.strtoupper($to).'] '.$text, 'source' => null];
+    }
 }

@@ -5,7 +5,8 @@
 
 import Echo from "laravel-echo";
 import Pusher, { type ChannelAuthorizationCallback } from "pusher-js";
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
+import type { ChatMessage, ChatRoom } from "@/lib/types";
 
 const KEY = process.env.NEXT_PUBLIC_REVERB_APP_KEY;
 
@@ -95,4 +96,60 @@ export function useConversationUpdates(
       for (const id of ids) echo.leave(`company.${id}`);
     };
   }, [key]);
+}
+
+export type TypingSignal = { name: string; company_id: number };
+
+type ChatHandlers = {
+  /** A new message: with its content, or only ids (message_id, room_id) when it was too big to push. */
+  onMessage: (event: { message?: ChatMessage; message_id?: number; room_id?: number }) => void;
+  onTranslated: (event: {
+    message_id: number;
+    room_id: number;
+    locale: string;
+    source_locale: string | null;
+    body?: string;
+  }) => void;
+  onRoom: (room: ChatRoom) => void;
+  onTyping: (signal: TypingSignal & { room_id: number }) => void;
+};
+
+/**
+ * The live chat of one conversation: messages, translations, room changes and
+ * typing signals. Returns a function that tells the other side "I'm typing"
+ * (no-op without live updates; the caller then polls).
+ */
+export function useChatChannel(conversationId: number | null, handlers: ChatHandlers) {
+  const current = useRef(handlers);
+  useEffect(() => {
+    current.current = handlers;
+  });
+
+  useEffect(() => {
+    const echo = connection();
+    if (!echo || conversationId === null) return;
+    const name = `conversation.${conversationId}`;
+    echo
+      .private(name)
+      .listen(".message.sent", (e: Parameters<ChatHandlers["onMessage"]>[0]) =>
+        current.current.onMessage(e),
+      )
+      .listen(".message.translated", (e: Parameters<ChatHandlers["onTranslated"]>[0]) =>
+        current.current.onTranslated(e),
+      )
+      .listen(".room.updated", (e: { room: ChatRoom }) => current.current.onRoom(e.room))
+      .listenForWhisper("typing", (e: TypingSignal & { room_id: number }) =>
+        current.current.onTyping(e),
+      );
+    return () => echo.leave(name);
+  }, [conversationId]);
+
+  return useCallback(
+    (signal: TypingSignal & { room_id: number }) => {
+      const echo = connection();
+      if (!echo || conversationId === null) return;
+      echo.private(`conversation.${conversationId}`).whisper("typing", signal);
+    },
+    [conversationId],
+  );
 }

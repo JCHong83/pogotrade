@@ -419,7 +419,30 @@
     "reportDetails": "상세 내용 (선택)",
     "reportSend": "신고하기",
     "reportSent": "감사합니다. 검토 후 조치하겠습니다.",
-    "cancel": "취소"
+    "cancel": "취소",
+    "chat": {
+      "loadOlder": "이전 메시지 불러오기",
+      "emptyRoom": "이 채팅방에는 아직 메시지가 없습니다.",
+      "typing": "{name} 님이 입력 중…",
+      "sending": "보내는 중…",
+      "translatedFrom": "{language}에서 번역됨 · 원문 보기",
+      "translated": "번역됨 · 원문 보기",
+      "showTranslation": "번역 보기",
+      "placeholder": "#{room}에 메시지 보내기",
+      "rooms": "채팅방",
+      "newRoom": "새 채팅방",
+      "newRoomPlaceholder": "예: 주문 1042, 샘플",
+      "create": "만들기",
+      "rename": "이름 변경",
+      "save": "저장",
+      "translator": "번역 도우미",
+      "translatorOn": "새 메시지가 읽는 사람의 언어로 번역됩니다.",
+      "translatorOtherSide": "번역 도우미는 두 회사 모두 Pro일 때 작동합니다. 상대 회사는 아직 Pro가 아닙니다.",
+      "translatorUpgrade": "번역 도우미는 Pro 기능이며, 두 회사 모두 Pro일 때 작동합니다.",
+      "seePlans": "요금제 보기",
+      "limitReached": "이번 달 번역 한도를 모두 사용했습니다. 다음 달까지 메시지는 번역 없이 전송됩니다.",
+      "failed": "문제가 발생했습니다. 다시 시도해 주세요."
+    }
   },
   "Dashboard": {
     "title": "회사 대시보드",
@@ -561,7 +584,8 @@
       "team": "팀원 무제한",
       "requests": "하루 새 연락 요청 {count}건",
       "translation": "9개 언어 자동 번역",
-      "ai": "AI 검색과 번역 채팅"
+      "chatTranslation": "채팅방 번역 도우미 (두 회사 모두 Pro일 때)",
+      "ai": "AI 검색"
     },
     "cta": {
       "free": "무료로 시작",

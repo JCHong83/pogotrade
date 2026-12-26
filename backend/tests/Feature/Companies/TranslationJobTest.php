@@ -24,6 +24,11 @@ function translatorWithEditDuring(Closure $during): Translator
 
             return array_map(fn ($text) => '['.strtoupper($to).'] '.$text, $texts);
         }
+
+        public function translateDetecting(string $text, string $to): ?array
+        {
+            return null; // not used for company texts
+        }
     };
 }
 
@@ -73,6 +78,11 @@ it('sends only missing or outdated texts to the translation service', function (
             array_push($this->sent, ...array_map(fn ($t) => "{$to}:{$t}", $texts));
 
             return array_map(fn ($text) => '['.strtoupper($to).'] '.$text, $texts);
+        }
+
+        public function translateDetecting(string $text, string $to): ?array
+        {
+            return null; // not used for company texts
         }
     };
     $run = fn () => (new TranslateFields($company, ['tagline', 'description']))->handle($translator);

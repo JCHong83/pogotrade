@@ -55,7 +55,8 @@ function conversationWith(Company $from, Company $to, ConversationStatus $status
         'subject' => 'Parts',
         'status' => $status,
     ])->save();
-    $conversation->messages()->forceCreate(['company_id' => $from->id, 'body' => 'Buy cheap watches now']);
+    $room = $conversation->rooms()->create(['title' => 'Parts']);
+    $conversation->messages()->forceCreate(['chat_room_id' => $room->id, 'company_id' => $from->id, 'body' => 'Buy cheap watches now']);
 
     return $conversation;
 }
@@ -174,7 +175,7 @@ it('suspends a company: hidden, its requests withdrawn, unable to write', functi
 
     $this->withHeader('Referer', 'http://localhost:3000')->actingAs($this->owner);
     $this->getJson("/api/v1/companies/{$acme->slug}")->assertNotFound();
-    $this->postJson("/api/v1/conversations/{$open->id}/messages", ['body' => 'Hi', 'company_id' => $acme->id])->assertForbidden();
+    $this->postJson("/api/v1/conversations/{$open->id}/rooms/{$open->rooms()->first()->id}/messages", ['body' => 'Hi', 'company_id' => $acme->id])->assertForbidden();
     $this->postJson("/api/v1/companies/{$other->slug}/contact", [
         'from_company_id' => $acme->id, 'purpose' => 'buying', 'subject' => 'Hello there', 'message' => str_repeat('Long enough message. ', 3),
     ])->assertUnprocessable();

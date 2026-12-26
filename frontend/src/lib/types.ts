@@ -56,7 +56,7 @@ export type EditableCompany = {
   role: CompanyRole | null;
   /** The company's plan and what it allows. */
   plan: string;
-  features: { translation: boolean };
+  features: { translation: boolean; chat_translation: boolean };
   products?: EditableProduct[];
 };
 
@@ -179,13 +179,43 @@ export type ConversationSummary = {
   created_at: string;
 };
 
-export type ConversationMessage = {
+export type ChatAttachment = { id: number; name: string; size: number; mime: string };
+
+export type ChatMessage = {
   id: number;
-  mine: boolean;
+  room_id: number;
+  /** The company that wrote it: the message is "mine" when it's the viewer's side. */
+  company_id: number;
   author: string | null;
   body: string | null;
-  attachments: { id: number; name: string; size: number; mime: string }[];
+  /** The language the translator detected, once the message was translated. */
+  source_locale: string | null;
+  /** The translation into the viewer's account language, if there is one. */
+  translation: { locale: string; body: string } | null;
+  attachments: ChatAttachment[];
   at: string;
+  /** Sent from this browser, waiting for the server (optimistic). */
+  pending?: boolean;
+};
+
+export type ChatRoom = {
+  id: number;
+  title: string;
+  translation_enabled: boolean;
+  last_message_at: string | null;
+  last_message: { excerpt: string | null; company_id: number } | null;
+  unread?: boolean;
+};
+
+export type ChatTranslationState = {
+  /** Both companies are on Pro (and the service is configured). */
+  available: boolean;
+  /** The viewer's own company is on Pro. */
+  own_plan: boolean;
+  /** The viewer's company has used its monthly allowance. */
+  limit_reached: boolean;
+  /** The viewer's account language: translations are made into it. */
+  locale: string;
 };
 
 export type ConversationDetail = Omit<ConversationSummary, "last_message" | "unread"> & {
@@ -193,7 +223,8 @@ export type ConversationDetail = Omit<ConversationSummary, "last_message" | "unr
   side: CompanyBadge;
   can_answer: boolean;
   can_write: boolean;
-  messages: ConversationMessage[];
+  rooms: ChatRoom[];
+  translation: ChatTranslationState;
 };
 
 /** company id -> unread conversations and open requests */
@@ -294,7 +325,7 @@ export type BillingInterval = "month" | "year";
 /** A plan as shown on the pricing page (amounts in cents). */
 export type PlanInfo = {
   key: string;
-  features: { translation: boolean };
+  features: { translation: boolean; chat_translation: boolean };
   limits: Record<"daily_requests" | "team_members" | "products", number | null>;
   prices: Partial<Record<BillingInterval, { amount: number }>>;
 };

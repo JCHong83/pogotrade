@@ -44,6 +44,8 @@ return [
     'too_many_companies' => 'Pode pertencer no máximo a :max empresas.',
     'contact_user_daily_limit' => 'Atingiu o limite de novos pedidos de contacto de hoje. Tente novamente amanhã.',
     'contact_not_open' => 'Poderá escrever quando a empresa aceitar o seu pedido.',
+    'chat_too_many_rooms' => 'Pode abrir no máximo :max salas numa conversa.',
+    'chat_translation_unavailable' => 'O tradutor só está disponível quando ambas as empresas têm o plano Pro.',
     'mail_request_subject' => ':company quer entrar em contacto',
     'mail_request_line' => ':company enviou-lhe um pedido de contacto na Sogdan: “:subject”.',
     'mail_request_action' => 'Ver pedido',

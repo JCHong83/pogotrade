@@ -9,4 +9,9 @@ class NullTranslator implements Translator
     {
         return null;
     }
+
+    public function translateDetecting(string $text, string $to): ?array
+    {
+        return null;
+    }
 }

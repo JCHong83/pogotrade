@@ -7,6 +7,7 @@ use App\Enums\ReportReason;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Messaging\ConversationResource;
 use App\Http\Resources\Messaging\ConversationSummaryResource;
+use App\Messaging\ChatTranslation;
 use App\Messaging\Messenger;
 use App\Models\Company;
 use App\Models\Conversation;
@@ -32,7 +33,7 @@ class ConversationController extends Controller
         ]);
         $company = $user->companies()->findOrFail($params['company']);
 
-        $query = Conversation::with(['initiator', 'recipient', 'lastMessage'])->latest('last_message_at');
+        $query = Conversation::with(['initiator', 'recipient', 'lastMessage', 'rooms'])->latest('last_message_at');
         match ($params['box']) {
             'messages' => $query->involving($company->id)->where('status', ConversationStatus::Open),
             'requests' => $query->where('recipient_company_id', $company->id)->where('status', ConversationStatus::Pending),
@@ -57,13 +58,17 @@ class ConversationController extends Controller
         return response()->json(['data' => $counts]);
     }
 
-    public function show(Request $request, Conversation $conversation): ConversationResource
+    public function show(Request $request, Conversation $conversation, ChatTranslation $translation): ConversationResource
     {
         [$user, $side] = $this->side($request, $conversation);
-        $conversation->load(['initiator', 'recipient', 'messages.user', 'messages.attachments']);
-        $conversation->markReadFor($side);
+        $conversation->load(['initiator', 'recipient', 'rooms.lastMessage']);
 
-        return new ConversationResource($conversation, $side, (bool) $side->roleOf($user)?->canEdit());
+        return new ConversationResource(
+            $conversation,
+            $side,
+            (bool) $side->roleOf($user)?->canEdit(),
+            $translation->stateFor($conversation, $side, $user),
+        );
     }
 
     public function accept(Request $request, Conversation $conversation, Messenger $messenger): Response
@@ -78,22 +83,6 @@ class ConversationController extends Controller
         $this->answer($request, $conversation, $messenger, false);
 
         return response()->noContent();
-    }
-
-    public function send(Request $request, Conversation $conversation, Messenger $messenger): Response
-    {
-        [$user, $side] = $this->side($request, $conversation);
-        abort_unless($conversation->status === ConversationStatus::Open, 422, __('api.contact_not_open'));
-        abort_if($side->isSuspended(), 403, __('api.company_suspended'));
-
-        $data = $request->validate([
-            'body' => ['required_without:attachments', 'nullable', 'string', 'max:5000'],
-            ...MessagingRules::attachments(),
-        ]);
-
-        $messenger->send($conversation, $user, $side, $data['body'] ?? null, $request->file('attachments', []));
-
-        return response()->noContent(201);
     }
 
     /** Report spam or abuse. Reporting a request also declines it. */
@@ -147,7 +136,7 @@ class ConversationController extends Controller
     }
 
     /** @return array{User, Company} the user and the company they act for in this thread */
-    private function side(Request $request, Conversation $conversation): array
+    public static function sideFor(Request $request, Conversation $conversation): array
     {
         /** @var User $user */
         $user = $request->user();
@@ -155,5 +144,11 @@ class ConversationController extends Controller
         abort_unless($side !== null, 404);
 
         return [$user, $side];
+    }
+
+    /** @return array{User, Company} */
+    private function side(Request $request, Conversation $conversation): array
+    {
+        return self::sideFor($request, $conversation);
     }
 }

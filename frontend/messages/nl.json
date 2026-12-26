@@ -419,7 +419,30 @@
     "reportDetails": "Details (optioneel)",
     "reportSend": "Melding versturen",
     "reportSent": "Bedankt. Ons team bekijkt het.",
-    "cancel": "Annuleren"
+    "cancel": "Annuleren",
+    "chat": {
+      "loadOlder": "Eerdere berichten laden",
+      "emptyRoom": "Nog geen berichten in deze ruimte.",
+      "typing": "{name} typt…",
+      "sending": "Verzenden…",
+      "translatedFrom": "Vertaald uit het {language} · origineel tonen",
+      "translated": "Vertaald · origineel tonen",
+      "showTranslation": "Vertaling tonen",
+      "placeholder": "Bericht in #{room}",
+      "rooms": "Ruimtes",
+      "newRoom": "Nieuwe ruimte",
+      "newRoomPlaceholder": "bijv. Order 1042, Monsters",
+      "create": "Aanmaken",
+      "rename": "Hernoemen",
+      "save": "Opslaan",
+      "translator": "Vertaler",
+      "translatorOn": "Nieuwe berichten worden vertaald in de taal van elke lezer.",
+      "translatorOtherSide": "De vertaler werkt als beide bedrijven Pro hebben. Het andere bedrijf heeft het nog niet.",
+      "translatorUpgrade": "De vertaler hoort bij Pro en werkt als beide bedrijven het hebben.",
+      "seePlans": "Abonnementen bekijken",
+      "limitReached": "Uw bedrijf heeft de vertaaltegoed van deze maand opgebruikt. Berichten worden tot volgende maand onvertaald verstuurd.",
+      "failed": "Er ging iets mis. Probeer het opnieuw."
+    }
   },
   "Dashboard": {
     "title": "Bedrijfsdashboard",
@@ -561,7 +584,8 @@
       "team": "Onbeperkt teamleden",
       "requests": "{count} nieuwe contactverzoeken per dag",
       "translation": "Automatische vertaling in alle 9 talen",
-      "ai": "AI-zoeken en vertaalde chat"
+      "chatTranslation": "Vertaler in chatruimtes, als beide bedrijven Pro hebben",
+      "ai": "AI-zoeken"
     },
     "cta": {
       "free": "Gratis beginnen",
