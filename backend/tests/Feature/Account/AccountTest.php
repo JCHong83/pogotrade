@@ -22,7 +22,7 @@ it('exports the user\'s own data as a download', function () {
 
     $response = $this->actingAs($this->user)->get('/api/v1/user/export')->assertOk();
 
-    expect($response->headers->get('Content-Disposition'))->toContain('attachment; filename="pogo-trade-data-')
+    expect($response->headers->get('Content-Disposition'))->toContain('attachment; filename="sogdan-data-')
         ->and($response->json('account.email'))->toBe('alice@acme.example')
         ->and($response->json('companies.0'))->toMatchArray(['name' => 'Acme', 'role' => 'owner'])
         ->and($response->json('messages_written.0.body'))->toBe('Hello from Alice')

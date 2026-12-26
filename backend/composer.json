@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "pogo-trade/backend",
+    "name": "sogdan/backend",
     "type": "project",
-    "description": "Pogo Trade API",
+    "description": "Sogdan API",
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {

@@ -32,7 +32,7 @@ test("an account from signup to deletion", async ({ page }, testInfo) => {
   await page.goto("/en/account");
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download my data" }).click();
-  expect((await download).suggestedFilename()).toMatch(/^pogo-trade-data-.*\.json$/);
+  expect((await download).suggestedFilename()).toMatch(/^sogdan-data-.*\.json$/);
 
   await page.getByRole("button", { name: "Delete my account" }).click();
   await expect(page.getByText(company)).toBeVisible(); // deleted with the account

@@ -4,13 +4,13 @@
 
 _Last updated: [date]_
 
-These terms govern the use of Pogo Trade, the website pogotrade.com and its services (the "Service"). The Service is operated by [operator legal name], [legal form], [address], registered at [register and number], VAT ID [number] ("Pogo Trade", "we", "us").
+These terms govern the use of Sogdan, the website sogdan.com and its services (the "Service"). The Service is operated by [operator legal name], [legal form], [address], registered at [register and number], VAT ID [number] ("Sogdan", "we", "us").
 
 By creating an account, you accept these terms for yourself and for every company you add, claim or manage on the Service ("your company"). If you don't agree, don't use the Service.
 
 ## 1. The Service
 
-1.1 Pogo Trade is a directory that connects companies in Korea and Europe. Companies can:
+1.1 Sogdan is a directory that connects companies in Korea and Europe. Companies can:
 
 - present themselves and their products
 - be found by other companies

@@ -36,7 +36,7 @@ class AdminPanelProvider extends PanelProvider
             // Admins see every account, company and reported thread: a code sent by email
             // on every sign-in. Admins without it set up are asked to on their next one.
             ->multiFactorAuthentication([EmailAuthentication::make()], isRequired: true)
-            ->brandName('Pogo Trade admin')
+            ->brandName('Sogdan admin')
             ->colors(['primary' => Color::Blue])
             ->navigationGroups(['Review', 'Directory', 'Billing', 'Operations'])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')

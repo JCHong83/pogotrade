@@ -37,12 +37,12 @@ jobs:
       postgres:
         image: postgres:17-alpine
         env:
-          POSTGRES_DB: pogo_trade_testing
-          POSTGRES_USER: pogo
+          POSTGRES_DB: sogdan_testing
+          POSTGRES_USER: sogdan
           POSTGRES_PASSWORD: secret
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U pogo" --health-interval 5s --health-retries 10
+          --health-cmd "pg_isready -U sogdan" --health-interval 5s --health-retries 10
       # The directory tests search a real index, as in production.
       meilisearch:
         image: getmeili/meilisearch:v1.15

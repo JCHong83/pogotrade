@@ -33,15 +33,15 @@ it('is rate limited, since every call reaches the database and the search engine
 
 it('fails in production until attachments are on a private bucket of their own', function () {
     app()->detectEnvironment(fn () => 'production');
-    config(['media.disk' => 's3', 'filesystems.disks.s3.bucket' => 'pogo-media']);
+    config(['media.disk' => 's3', 'filesystems.disks.s3.bucket' => 'sogdan-media']);
 
     config(['messaging.disk' => 'local']);
     expect(HealthController::attachmentsArePrivate())->toBeFalse();
 
-    config(['messaging.disk' => 'attachments', 'filesystems.disks.attachments.bucket' => 'pogo-media']);
+    config(['messaging.disk' => 'attachments', 'filesystems.disks.attachments.bucket' => 'sogdan-media']);
     expect(HealthController::attachmentsArePrivate())->toBeFalse(); // the public media bucket
 
-    config(['filesystems.disks.attachments.bucket' => 'pogo-attachments']);
+    config(['filesystems.disks.attachments.bucket' => 'sogdan-attachments']);
     expect(HealthController::attachmentsArePrivate())->toBeTrue();
 });
 

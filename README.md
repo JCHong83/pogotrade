@@ -1,7 +1,7 @@
-# Pogo Trade
+# Sogdan
 
 B2B directory and contact platform connecting companies in Korea and Europe.
-Concept and build plan: [docs/PogoTrade.md](docs/PogoTrade.md).
+Concept and build plan: [docs/Sogdan.md](docs/Sogdan.md).
 
 The directory is filled from public company data and is free to browse; companies claim
 their imported profile to manage it. Importing and claiming: [docs/imports.md](docs/imports.md).
@@ -79,7 +79,7 @@ cache, search, scheduler, queue); errors go to Sentry once `SENTRY_LARAVEL_DSN` 
 
 After `make artisan c="db:seed"` (password `password` for both):
 
-- `admin@pogotrade.test`: platform admin
+- `admin@sogdan.test`: platform admin
 - `test@example.com`: regular member
 
 Emails (verification, password reset, messages) land in Mailpit.

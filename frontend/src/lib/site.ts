@@ -43,11 +43,11 @@ export function alternates(locale: string, path: string): NonNullable<Metadata["
  */
 export function openGraph(locale: string, extra: NonNullable<Metadata["openGraph"]> = {}) {
   return {
-    siteName: "Pogo Trade",
+    siteName: "Sogdan",
     locale: OG_LOCALES[locale],
     alternateLocale: locales.filter((l) => l !== locale).map((l) => OG_LOCALES[l]),
     type: "website",
-    images: [{ url: `/${locale}/opengraph-image`, width: 1200, height: 630, alt: "Pogo Trade" }],
+    images: [{ url: `/${locale}/opengraph-image`, width: 1200, height: 630, alt: "Sogdan" }],
     ...extra,
   } as NonNullable<Metadata["openGraph"]>;
 }

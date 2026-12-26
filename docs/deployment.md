@@ -5,7 +5,7 @@ Production runs as two apps:
 - **API** (`backend/`, Laravel): Laravel Cloud, or Forge on a server of your own. Also serves the admin dashboard at `/admin` and the Stripe webhook.
 - **Website** (`frontend/`, Next.js): Vercel.
 
-The browser only talks to the website. Next.js forwards `/api/*` and `/sanctum/*` to the API, so the sign-in cookies belong to the website's own domain and CORS isn't needed. Example domains below: `pogotrade.com` (website) and `api.pogotrade.com` (API).
+The browser only talks to the website. Next.js forwards `/api/*` and `/sanctum/*` to the API, so the sign-in cookies belong to the website's own domain and CORS isn't needed. Example domains below: `sogdan.com` (website) and `api.sogdan.com` (API).
 
 ## Services the API needs
 
@@ -28,10 +28,10 @@ Start from `backend/.env.example`. Production values to change:
 ```dotenv
 APP_ENV=production
 APP_DEBUG=false
-APP_URL=https://api.pogotrade.com
-FRONTEND_URL=https://pogotrade.com
+APP_URL=https://api.sogdan.com
+FRONTEND_URL=https://sogdan.com
 
-SANCTUM_STATEFUL_DOMAINS=pogotrade.com,www.pogotrade.com
+SANCTUM_STATEFUL_DOMAINS=sogdan.com,www.sogdan.com
 SESSION_DOMAIN=null          # cookies stay on the domain that set them
 SESSION_SECURE_COOKIE=true
 
@@ -51,8 +51,8 @@ LOG_LEVEL=warning
 ADMIN_ALLOWED_IPS=           # optional: office/VPN ranges for /admin
 PASSWORD_BREACH_CHECK=true   # default; new passwords are checked against Have I Been Pwned (k-anonymity)
 MEILISEARCH_HOST=…  MEILISEARCH_KEY=…   # a search key with the rights Scout needs
-MAIL_MAILER=…  MAIL_FROM_ADDRESS=hello@pogotrade.com
-REVERB_HOST=ws.pogotrade.com  REVERB_PORT=443  REVERB_SCHEME=https
+MAIL_MAILER=…  MAIL_FROM_ADDRESS=hello@sogdan.com
+REVERB_HOST=ws.sogdan.com  REVERB_PORT=443  REVERB_SCHEME=https
 STRIPE_KEY=…  STRIPE_SECRET=…  STRIPE_WEBHOOK_SECRET=…  STRIPE_PRICE_PRO_MONTHLY=…  STRIPE_PRICE_PRO_YEARLY=…
 DEEPL_KEY=…
 SENTRY_LARAVEL_DSN=…  SENTRY_TRACES_SAMPLE_RATE=0.1   # EU region (*.ingest.de.sentry.io); set data retention to 30 days
@@ -91,11 +91,11 @@ The admin panel asks every admin for a code sent by email at each sign-in; an ad
 - Environment variables (production and preview):
 
 ```dotenv
-BACKEND_URL=https://api.pogotrade.com
+BACKEND_URL=https://api.sogdan.com
 FRONTEND_API_KEY=…           # same value as the API's; server-only, never NEXT_PUBLIC_
-NEXT_PUBLIC_SITE_URL=https://pogotrade.com
-NEXT_PUBLIC_REVERB_APP_KEY=…  NEXT_PUBLIC_REVERB_HOST=ws.pogotrade.com  NEXT_PUBLIC_REVERB_PORT=443  NEXT_PUBLIC_REVERB_SCHEME=https
-NEXT_PUBLIC_PLAUSIBLE_DOMAIN=pogotrade.com
+NEXT_PUBLIC_SITE_URL=https://sogdan.com
+NEXT_PUBLIC_REVERB_APP_KEY=…  NEXT_PUBLIC_REVERB_HOST=ws.sogdan.com  NEXT_PUBLIC_REVERB_PORT=443  NEXT_PUBLIC_REVERB_SCHEME=https
+NEXT_PUBLIC_PLAUSIBLE_DOMAIN=sogdan.com
 NEXT_PUBLIC_SENTRY_DSN=…  SENTRY_AUTH_TOKEN=…  SENTRY_ORG=…  SENTRY_PROJECT=…
 ```
 
@@ -103,7 +103,7 @@ NEXT_PUBLIC_SENTRY_DSN=…  SENTRY_AUTH_TOKEN=…  SENTRY_ORG=…  SENTRY_PROJEC
 
 ## Monitoring
 
-- **Uptime:** check `https://api.pogotrade.com/api/health` every minute; it answers 503 naming the failing part (database, cache, search, scheduler, queue). Also check `https://pogotrade.com/en` so the website itself is covered. Any uptime service works (Better Stack, UptimeRobot, Oh Dear…).
+- **Uptime:** check `https://api.sogdan.com/api/health` every minute; it answers 503 naming the failing part (database, cache, search, scheduler, queue). Also check `https://sogdan.com/en` so the website itself is covered. Any uptime service works (Better Stack, UptimeRobot, Oh Dear…).
 - **Errors:** Sentry, with alerts for new issues. Both apps send no personal data: no user details, cookies, headers or request bodies.
 - **Stripe:** watch webhook failures in the Stripe dashboard.
 

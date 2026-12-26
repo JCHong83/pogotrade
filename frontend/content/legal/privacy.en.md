@@ -4,9 +4,9 @@
 
 _Last updated: [date]_
 
-This policy explains which personal data Pogo Trade processes, why, for how long, who receives it and what rights you have. It is written to meet the EU General Data Protection Regulation (GDPR) and the Korean Personal Information Protection Act (PIPA). In this policy, "Pogo Trade", "we" and "us" mean the operator named in section 1, and the "Service" means the website pogotrade.com and its API.
+This policy explains which personal data Sogdan processes, why, for how long, who receives it and what rights you have. It is written to meet the EU General Data Protection Regulation (GDPR) and the Korean Personal Information Protection Act (PIPA). In this policy, "Sogdan", "we" and "us" mean the operator named in section 1, and the "Service" means the website sogdan.com and its API.
 
-Pogo Trade is a business-to-business directory that connects companies in Korea and Europe. Most of the data on it is about companies. It contains personal data where companies show the names or contact details of people, where people have an account, and where people write to each other or to us.
+Sogdan is a business-to-business directory that connects companies in Korea and Europe. Most of the data on it is about companies. It contains personal data where companies show the names or contact details of people, where people have an account, and where people write to each other or to us.
 
 ## 1. Who is responsible
 
@@ -46,7 +46,7 @@ When you choose a new password, we check it against lists of passwords exposed i
 
 ### 2.4 Profiles compiled from public sources
 
-Some profiles were compiled from public business registers and directories, before anyone from the company joined Pogo Trade. Each such profile names its source. The sources we use are:
+Some profiles were compiled from public business registers and directories, before anyone from the company joined Sogdan. Each such profile names its source. The sources we use are:
 
 - [Wikidata](https://www.wikidata.org) (CC0)
 - the Norwegian Central Coordinating Register for Legal Entities, from the [Brønnøysund Register Centre](https://www.brreg.no). It contains data under the Norwegian licence for Open Government data (NLOD) distributed by the Brønnøysund Register Centre.
@@ -131,10 +131,10 @@ We make no decisions about you based solely on automated processing that have le
 
 We use only cookies that are strictly necessary for the Service to work:
 
-| Cookie               | Purpose                                                | Duration                                                |
-| -------------------- | ------------------------------------------------------ | ------------------------------------------------------- |
-| `pogo-trade-session` | Keeps you signed in                                    | 2 hours after your last activity, or until you sign out |
-| `XSRF-TOKEN`         | Protects your forms against cross-site request forgery | Same as the session                                     |
+| Cookie           | Purpose                                                | Duration                                                |
+| ---------------- | ------------------------------------------------------ | ------------------------------------------------------- |
+| `sogdan-session` | Keeps you signed in                                    | 2 hours after your last activity, or until you sign out |
+| `XSRF-TOKEN`     | Protects your forms against cross-site request forgery | Same as the session                                     |
 
 - **When they are set:** only once you sign in or send a form (for example a signup, a contact request or a removal request). Visitors who only browse get no cookies.
 - **What we don't use:** language, advertising, social media or tracking cookies, and no tracking pixels.

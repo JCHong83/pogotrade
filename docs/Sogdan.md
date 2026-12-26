@@ -1,6 +1,6 @@
-# Pogo Trade
+# Sogdan
 
-Pogo Trade is a web app for companies in Korea and Europe that need to gain visibility and contact potential customer and partners. The mission is to offer visibility to all companies, small and big, ease of lead search through a clean database, lower cold outreach barries through ease of communication.
+Sogdan is a web app for companies in Korea and Europe that need to gain visibility and contact potential customer and partners. The mission is to offer visibility to all companies, small and big, ease of lead search through a clean database, lower cold outreach barries through ease of communication.
 
 ### Concept (updated December 2026)
 

@@ -24,7 +24,7 @@ class AccountController extends Controller
         $user = $request->user();
 
         return response()->json($this->account->export($user), 200, [
-            'Content-Disposition' => 'attachment; filename="pogo-trade-data-'.now()->format('Y-m-d').'.json"',
+            'Content-Disposition' => 'attachment; filename="sogdan-data-'.now()->format('Y-m-d').'.json"',
         ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     }
 

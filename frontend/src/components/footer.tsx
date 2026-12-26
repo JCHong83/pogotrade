@@ -14,7 +14,7 @@ export function Footer() {
     <footer className="border-t border-black/10 dark:border-white/10">
       <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 text-sm sm:grid-cols-3 sm:px-6">
         <div className="flex flex-col gap-2">
-          <p className="text-base font-semibold">Pogo Trade</p>
+          <p className="text-base font-semibold">Sogdan</p>
           <p className="text-zinc-600 dark:text-zinc-400">{t("tagline")}</p>
         </div>
         <nav aria-label={t("site")} className="flex flex-col gap-2">
@@ -46,7 +46,7 @@ export function Footer() {
         </nav>
       </div>
       <div className="mx-auto flex w-full max-w-6xl flex-wrap gap-x-5 gap-y-2 px-4 pb-8 text-xs text-zinc-500 sm:px-6">
-        <span>© Pogo Trade</span>
+        <span>© Sogdan</span>
         <Link href="/terms" className="hover:underline">
           {t("terms")}
         </Link>

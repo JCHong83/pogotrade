@@ -1,1 +1,1 @@
-CREATE DATABASE pogo_trade_testing OWNER pogo;
+CREATE DATABASE sogdan_testing OWNER sogdan;

@@ -26,7 +26,7 @@ class TeamInvitation extends Notification implements ShouldQueue
     public function toMail(object $notifiable): MailMessage
     {
         $vars = [
-            'inviter' => $this->invitation->inviter->name ?? 'Pogo Trade',
+            'inviter' => $this->invitation->inviter->name ?? 'Sogdan',
             'company' => $this->invitation->company->name,
             'role' => __('api.team_role_'.$this->invitation->role->value),
             'email' => $this->invitation->email,

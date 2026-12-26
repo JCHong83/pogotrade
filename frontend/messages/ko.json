@@ -1,6 +1,6 @@
 {
   "Metadata": {
-    "title": "Pogo Trade",
+    "title": "Sogdan",
     "description": "한국과 유럽의 기업을 연결합니다."
   },
   "Header": {
@@ -14,7 +14,7 @@
     "inbox": "받은편지함"
   },
   "Home": {
-    "metaTitle": "Pogo Trade · 한국과 유럽을 잇는 B2B 디렉터리",
+    "metaTitle": "Sogdan · 한국과 유럽을 잇는 B2B 디렉터리",
     "metaDescription": "한국과 유럽의 공급업체, 바이어, 파트너를 찾아보세요. 국가와 업종별로 기업을 검색하고 직접 연락할 수 있습니다.",
     "eyebrow": "한국 ⇄ 유럽",
     "headline": "한국과 유럽에서 파트너와 고객을 찾으세요",
@@ -85,7 +85,7 @@
     "logout": "로그아웃",
     "Login": {
       "title": "로그인",
-      "subtitle": "Pogo Trade가 처음이신가요? <link>계정 만들기</link>",
+      "subtitle": "Sogdan이 처음이신가요? <link>계정 만들기</link>",
       "remember": "로그인 상태 유지",
       "forgot": "비밀번호를 잊으셨나요?",
       "submit": "로그인"
@@ -122,11 +122,11 @@
   "Onboarding": {
     "title": "시작하기",
     "welcome": "{name}님, 환영합니다",
-    "subtitle": "Pogo Trade를 어떻게 사용하시겠어요?",
+    "subtitle": "Sogdan을 어떻게 사용하시겠어요?",
     "createTitle": "기업 프로필 만들기",
     "createText": "회사와 제품을 등록해 한국과 유럽의 파트너가 찾을 수 있도록 하세요.",
     "joinTitle": "회사에 합류하기",
-    "joinText": "Pogo Trade에서 회사를 관리하는 동료에게 {email} 주소로 초대해 달라고 요청하세요. 초대가 여기에 표시됩니다.",
+    "joinText": "Sogdan에서 회사를 관리하는 동료에게 {email} 주소로 초대해 달라고 요청하세요. 초대가 여기에 표시됩니다.",
     "yourCompanies": "내 회사",
     "createAction": "기업 프로필 만들기",
     "findTitle": "내 회사 찾기",
@@ -165,7 +165,7 @@
       "subtitle": "기본 정보부터 시작하세요. 소개, 로고, 제품은 다음에 추가할 수 있습니다.",
       "submit": "프로필 만들기",
       "websiteHint": "선택 사항입니다. 회사가 이미 등록되어 있는지 확인하는 데 사용됩니다.",
-      "alreadyListed": "회사가 이미 Pogo Trade에 등록되어 있습니다. 기존 프로필의 소유권을 신청하면 등록된 정보를 그대로 이어서 사용할 수 있습니다.",
+      "alreadyListed": "회사가 이미 Sogdan에 등록되어 있습니다. 기존 프로필의 소유권을 신청하면 등록된 정보를 그대로 이어서 사용할 수 있습니다.",
       "claimExisting": "기존 프로필 소유권 신청"
     },
     "fields": {
@@ -246,11 +246,11 @@
     "claimAction": "소유권 신청하기",
     "contactTitle": "연락처",
     "sendMessage": "메시지 보내기",
-    "sendMessageHint": "메시지는 Pogo Trade의 회사 담당자에게 전달됩니다.",
-    "contactUnclaimed": "이 회사는 아직 Pogo Trade에 가입하지 않았습니다. 회사 웹사이트에 공개된 아래 정보로 직접 연락해 주세요.",
+    "sendMessageHint": "메시지는 Sogdan의 회사 담당자에게 전달됩니다.",
+    "contactUnclaimed": "이 회사는 아직 Sogdan에 가입하지 않았습니다. 회사 웹사이트에 공개된 아래 정보로 직접 연락해 주세요.",
     "showContact": "이메일 및 전화번호 보기",
     "showContactError": "연락처를 불러오지 못했습니다. 다시 시도해 주세요.",
-    "contactUnclaimedNone": "이 회사는 아직 Pogo Trade에 가입하지 않았으며, 공개된 연락처 정보를 찾지 못했습니다.",
+    "contactUnclaimedNone": "이 회사는 아직 Sogdan에 가입하지 않았으며, 공개된 연락처 정보를 찾지 못했습니다.",
     "sourceLabel": "이 프로필의 출처:",
     "whyListed": "이 기업이 등록된 이유",
     "removalNote": "공개 자료로 등록되었으며 게재를 원하지 않으시나요?",
@@ -316,7 +316,7 @@
     "intro": "회사 소개와 찾고 있는 내용을 적어 주세요. 상대 회사가 요청을 수락하면 대화를 이어갈 수 있습니다.",
     "notFound": "회사를 찾을 수 없습니다",
     "ownCompany": "내 회사입니다.",
-    "unclaimed": "이 회사는 아직 Pogo Trade에 가입하지 않아 이곳에서 메시지를 받을 수 없습니다. 프로필의 이메일이나 전화번호를 이용해 주세요.",
+    "unclaimed": "이 회사는 아직 Sogdan에 가입하지 않아 이곳에서 메시지를 받을 수 없습니다. 프로필의 이메일이나 전화번호를 이용해 주세요.",
     "needCompany": "다른 회사에 연락하려면 먼저 내 회사를 등록하세요. 디렉터리에서 찾거나 새 프로필을 만들 수 있습니다.",
     "needCompanyAction": "내 회사 등록하기",
     "from": "보내는 회사",
@@ -465,11 +465,11 @@
     "seePlans": "요금제 보기",
     "proPitch": "Pro는 프로필과 제품을 9개 언어로 모두 번역하고 하루 연락 요청 한도를 늘려 줍니다.",
     "suspended": "정지됨",
-    "suspendedNote": "Pogo Trade 팀이 이 회사를 정지했습니다. 프로필이 디렉터리에서 숨겨지며 연락 요청이나 메시지를 보낼 수 없습니다. 사유는 소유자에게 보낸 이메일에 있으며, 잘못된 조치라고 생각되면 그 이메일에 회신해 주세요."
+    "suspendedNote": "Sogdan 팀이 이 회사를 정지했습니다. 프로필이 디렉터리에서 숨겨지며 연락 요청이나 메시지를 보낼 수 없습니다. 사유는 소유자에게 보낸 이메일에 있으며, 잘못된 조치라고 생각되면 그 이메일에 회신해 주세요."
   },
   "Team": {
     "title": "팀",
-    "subtitle": "Pogo Trade에서 {company}을(를) 관리하는 사람들입니다.",
+    "subtitle": "Sogdan에서 {company}을(를) 관리하는 사람들입니다.",
     "backToDashboard": "대시보드",
     "members": "팀원",
     "you": "나",
@@ -586,7 +586,7 @@
   },
   "Footer": {
     "tagline": "한국과 유럽 간 무역을 위한 B2B 디렉터리입니다.",
-    "site": "Pogo Trade",
+    "site": "Sogdan",
     "directory": "기업 디렉터리",
     "pricing": "요금제",
     "signup": "가입하기",

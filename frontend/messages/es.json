@@ -1,6 +1,6 @@
 {
   "Metadata": {
-    "title": "Pogo Trade",
+    "title": "Sogdan",
     "description": "Conecta empresas de Corea y Europa."
   },
   "Header": {
@@ -14,7 +14,7 @@
     "inbox": "Mensajes"
   },
   "Home": {
-    "metaTitle": "Pogo Trade · Directorio B2B entre Corea y Europa",
+    "metaTitle": "Sogdan · Directorio B2B entre Corea y Europa",
     "metaDescription": "Encuentra proveedores, compradores y socios entre Corea y Europa. Busca empresas por país y sector y contacta con ellas directamente.",
     "eyebrow": "Corea ⇄ Europa",
     "headline": "Encuentra socios y clientes entre Corea y Europa",
@@ -85,7 +85,7 @@
     "logout": "Cerrar sesión",
     "Login": {
       "title": "Iniciar sesión",
-      "subtitle": "¿Eres nuevo en Pogo Trade? <link>Crea una cuenta</link>",
+      "subtitle": "¿Eres nuevo en Sogdan? <link>Crea una cuenta</link>",
       "remember": "Recordarme",
       "forgot": "¿Has olvidado la contraseña?",
       "submit": "Iniciar sesión"
@@ -122,11 +122,11 @@
   "Onboarding": {
     "title": "Primeros pasos",
     "welcome": "Te damos la bienvenida, {name}",
-    "subtitle": "¿Cómo quieres usar Pogo Trade?",
+    "subtitle": "¿Cómo quieres usar Sogdan?",
     "createTitle": "Crear un perfil de empresa",
     "createText": "Presenta tu empresa y tus productos para que socios de Corea y Europa te encuentren.",
     "joinTitle": "Unirte a tu empresa",
-    "joinText": "Pide a un compañero que gestione tu empresa en Pogo Trade que te invite a {email}. Su invitación aparecerá aquí.",
+    "joinText": "Pide a un compañero que gestione tu empresa en Sogdan que te invite a {email}. Su invitación aparecerá aquí.",
     "yourCompanies": "Tus empresas",
     "createAction": "Crear perfil de empresa",
     "findTitle": "Encuentra tu empresa",
@@ -165,7 +165,7 @@
       "subtitle": "Empieza por lo básico. Después podrás añadir una descripción, un logotipo y productos.",
       "submit": "Crear perfil",
       "websiteHint": "Opcional. Nos ayuda a comprobar si tu empresa ya figura en la plataforma.",
-      "alreadyListed": "Tu empresa ya figura en Pogo Trade. Reclama el perfil existente para conservar su información y continuar desde ahí.",
+      "alreadyListed": "Tu empresa ya figura en Sogdan. Reclama el perfil existente para conservar su información y continuar desde ahí.",
       "claimExisting": "Reclamar el perfil existente"
     },
     "fields": {
@@ -246,11 +246,11 @@
     "claimAction": "Reclamar esta empresa",
     "contactTitle": "Contacto",
     "sendMessage": "Enviar un mensaje",
-    "sendMessageHint": "Tu mensaje llega al equipo de la empresa en Pogo Trade.",
-    "contactUnclaimed": "Esta empresa aún no está en Pogo Trade. Contacta directamente con ella con los datos de abajo, obtenidos de su web pública.",
+    "sendMessageHint": "Tu mensaje llega al equipo de la empresa en Sogdan.",
+    "contactUnclaimed": "Esta empresa aún no está en Sogdan. Contacta directamente con ella con los datos de abajo, obtenidos de su web pública.",
     "showContact": "Mostrar correo y teléfono",
     "showContactError": "No se pudieron cargar los datos de contacto. Inténtalo de nuevo.",
-    "contactUnclaimedNone": "Esta empresa aún no está en Pogo Trade y no se han encontrado datos de contacto públicos.",
+    "contactUnclaimedNone": "Esta empresa aún no está en Sogdan y no se han encontrado datos de contacto públicos.",
     "sourceLabel": "Fuente de este perfil:",
     "whyListed": "¿Por qué aparece esta empresa?",
     "removalNote": "¿Ficha creada a partir de fuentes públicas y no quieres aparecer?",
@@ -316,7 +316,7 @@
     "intro": "Presenta tu empresa y lo que buscas. La empresa acepta tu solicitud antes de que podáis continuar la conversación.",
     "notFound": "Empresa no encontrada",
     "ownCompany": "Esta es tu propia empresa.",
-    "unclaimed": "Esta empresa aún no está en Pogo Trade, así que no puede recibir mensajes aquí. Usa el correo o el teléfono de su perfil.",
+    "unclaimed": "Esta empresa aún no está en Sogdan, así que no puede recibir mensajes aquí. Usa el correo o el teléfono de su perfil.",
     "needCompany": "Para contactar con empresas, añade primero la tuya: búscala en el directorio o crea su perfil.",
     "needCompanyAction": "Configura tu empresa",
     "from": "Escribir como",
@@ -465,11 +465,11 @@
     "seePlans": "Ver planes",
     "proPitch": "Pro traduce tu perfil y tus productos a los 9 idiomas y aumenta el límite diario de solicitudes de contacto.",
     "suspended": "Suspendida",
-    "suspendedNote": "El equipo de Pogo Trade ha suspendido esta empresa. Su perfil está oculto en el directorio y no puede enviar solicitudes de contacto ni mensajes. El correo enviado a los propietarios explica el motivo; respóndelo si crees que es un error."
+    "suspendedNote": "El equipo de Sogdan ha suspendido esta empresa. Su perfil está oculto en el directorio y no puede enviar solicitudes de contacto ni mensajes. El correo enviado a los propietarios explica el motivo; respóndelo si crees que es un error."
   },
   "Team": {
     "title": "Equipo",
-    "subtitle": "Las personas que gestionan {company} en Pogo Trade.",
+    "subtitle": "Las personas que gestionan {company} en Sogdan.",
     "backToDashboard": "Panel",
     "members": "Miembros",
     "you": "tú",
@@ -586,7 +586,7 @@
   },
   "Footer": {
     "tagline": "El directorio B2B para el comercio entre Corea y Europa.",
-    "site": "Pogo Trade",
+    "site": "Sogdan",
     "directory": "Directorio de empresas",
     "pricing": "Precios",
     "signup": "Registrarse",

@@ -1,6 +1,6 @@
 {
   "Metadata": {
-    "title": "Pogo Trade",
+    "title": "Sogdan",
     "description": "Verbindt bedrijven in Korea en Europa."
   },
   "Header": {
@@ -14,7 +14,7 @@
     "inbox": "Berichten"
   },
   "Home": {
-    "metaTitle": "Pogo Trade · B2B-bedrijvengids voor Korea en Europa",
+    "metaTitle": "Sogdan · B2B-bedrijvengids voor Korea en Europa",
     "metaDescription": "Vind leveranciers, kopers en partners tussen Korea en Europa. Zoek bedrijven op land en sector en neem rechtstreeks contact op.",
     "eyebrow": "Korea ⇄ Europa",
     "headline": "Vind partners en klanten tussen Korea en Europa",
@@ -85,7 +85,7 @@
     "logout": "Uitloggen",
     "Login": {
       "title": "Inloggen",
-      "subtitle": "Nieuw bij Pogo Trade? <link>Maak een account</link>",
+      "subtitle": "Nieuw bij Sogdan? <link>Maak een account</link>",
       "remember": "Ingelogd blijven",
       "forgot": "Wachtwoord vergeten?",
       "submit": "Inloggen"
@@ -122,11 +122,11 @@
   "Onboarding": {
     "title": "Aan de slag",
     "welcome": "Welkom, {name}",
-    "subtitle": "Hoe wil je Pogo Trade gebruiken?",
+    "subtitle": "Hoe wil je Sogdan gebruiken?",
     "createTitle": "Bedrijfsprofiel maken",
     "createText": "Presenteer je bedrijf en producten zodat partners in Korea en Europa je vinden.",
     "joinTitle": "Bij je bedrijf aansluiten",
-    "joinText": "Vraag een collega die uw bedrijf op Pogo Trade beheert om u uit te nodigen op {email}. De uitnodiging verschijnt dan hier.",
+    "joinText": "Vraag een collega die uw bedrijf op Sogdan beheert om u uit te nodigen op {email}. De uitnodiging verschijnt dan hier.",
     "yourCompanies": "Je bedrijven",
     "createAction": "Bedrijfsprofiel maken",
     "findTitle": "Vind je bedrijf",
@@ -165,7 +165,7 @@
       "subtitle": "Begin met de basis. Daarna kun je een beschrijving, logo en producten toevoegen.",
       "submit": "Profiel maken",
       "websiteHint": "Optioneel. Helpt ons te controleren of je bedrijf al op het platform staat.",
-      "alreadyListed": "Je bedrijf staat al op Pogo Trade. Claim het bestaande profiel om de informatie te behouden en daar verder te gaan.",
+      "alreadyListed": "Je bedrijf staat al op Sogdan. Claim het bestaande profiel om de informatie te behouden en daar verder te gaan.",
       "claimExisting": "Bestaand profiel claimen"
     },
     "fields": {
@@ -246,11 +246,11 @@
     "claimAction": "Dit bedrijf claimen",
     "contactTitle": "Contact",
     "sendMessage": "Bericht sturen",
-    "sendMessageHint": "Je bericht gaat naar het team van het bedrijf op Pogo Trade.",
-    "contactUnclaimed": "Dit bedrijf staat nog niet op Pogo Trade. Neem rechtstreeks contact op via de gegevens hieronder, afkomstig van de openbare website.",
+    "sendMessageHint": "Je bericht gaat naar het team van het bedrijf op Sogdan.",
+    "contactUnclaimed": "Dit bedrijf staat nog niet op Sogdan. Neem rechtstreeks contact op via de gegevens hieronder, afkomstig van de openbare website.",
     "showContact": "E-mail en telefoon tonen",
     "showContactError": "De contactgegevens konden niet worden geladen. Probeer het opnieuw.",
-    "contactUnclaimedNone": "Dit bedrijf staat nog niet op Pogo Trade en er zijn geen openbare contactgegevens gevonden.",
+    "contactUnclaimedNone": "Dit bedrijf staat nog niet op Sogdan en er zijn geen openbare contactgegevens gevonden.",
     "sourceLabel": "Bron van dit profiel:",
     "whyListed": "Waarom staat dit bedrijf hier?",
     "removalNote": "Vermeld op basis van openbare bronnen en wilt u er niet in staan?",
@@ -316,7 +316,7 @@
     "intro": "Stel je bedrijf voor en vertel wat je zoekt. Het bedrijf accepteert je aanvraag voordat jullie het gesprek kunnen voortzetten.",
     "notFound": "Bedrijf niet gevonden",
     "ownCompany": "Dit is je eigen bedrijf.",
-    "unclaimed": "Dit bedrijf staat nog niet op Pogo Trade en kan hier dus geen berichten ontvangen. Gebruik het e-mailadres of telefoonnummer op het profiel.",
+    "unclaimed": "Dit bedrijf staat nog niet op Sogdan en kan hier dus geen berichten ontvangen. Gebruik het e-mailadres of telefoonnummer op het profiel.",
     "needCompany": "Voeg eerst je eigen bedrijf toe om contact op te nemen met bedrijven: zoek het in de bedrijvengids of maak een profiel aan.",
     "needCompanyAction": "Je bedrijf instellen",
     "from": "Schrijven als",
@@ -465,11 +465,11 @@
     "seePlans": "Abonnementen bekijken",
     "proPitch": "Pro vertaalt uw profiel en producten in alle 9 talen en verhoogt de dagelijkse limiet voor contactverzoeken.",
     "suspended": "Geschorst",
-    "suspendedNote": "Dit bedrijf is geschorst door het Pogo Trade-team. Het profiel is verborgen in de bedrijvengids en het bedrijf kan geen contactverzoeken of berichten versturen. De e-mail aan de eigenaren noemt de reden; beantwoord die als u denkt dat dit een vergissing is."
+    "suspendedNote": "Dit bedrijf is geschorst door het Sogdan-team. Het profiel is verborgen in de bedrijvengids en het bedrijf kan geen contactverzoeken of berichten versturen. De e-mail aan de eigenaren noemt de reden; beantwoord die als u denkt dat dit een vergissing is."
   },
   "Team": {
     "title": "Team",
-    "subtitle": "Mensen die {company} beheren op Pogo Trade.",
+    "subtitle": "Mensen die {company} beheren op Sogdan.",
     "backToDashboard": "Dashboard",
     "members": "Leden",
     "you": "u",
@@ -586,7 +586,7 @@
   },
   "Footer": {
     "tagline": "De B2B-bedrijvengids voor handel tussen Korea en Europa.",
-    "site": "Pogo Trade",
+    "site": "Sogdan",
     "directory": "Bedrijvengids",
     "pricing": "Prijzen",
     "signup": "Aanmelden",

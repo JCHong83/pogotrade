@@ -48,7 +48,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         data={{
           "@context": "https://schema.org",
           "@type": "WebSite",
-          name: "Pogo Trade",
+          name: "Sogdan",
           url: absolute(`/${locale}`),
           inLanguage: locale,
           potentialAction: {

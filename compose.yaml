@@ -1,5 +1,5 @@
 # Local development stack. Start with: docker compose up -d
-name: pogo-trade
+name: sogdan
 
 services:
   backend:
@@ -63,8 +63,8 @@ services:
   postgres:
     image: postgres:17-alpine
     environment:
-      POSTGRES_DB: pogo_trade
-      POSTGRES_USER: pogo
+      POSTGRES_DB: sogdan
+      POSTGRES_USER: sogdan
       POSTGRES_PASSWORD: secret
     ports:
       - "5432:5432"
@@ -72,7 +72,7 @@ services:
       - postgres-data:/var/lib/postgresql/data
       - ./backend/docker/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U pogo -d pogo_trade"]
+      test: ["CMD-SHELL", "pg_isready -U sogdan -d sogdan"]
       interval: 5s
       retries: 10
 
