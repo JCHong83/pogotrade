@@ -11,7 +11,9 @@
     "openMenu": "Menu openen",
     "closeMenu": "Menu sluiten",
     "logout": "Uitloggen",
-    "inbox": "Berichten"
+    "inbox": "Berichten",
+    "lightMode": "Overschakelen naar lichte modus",
+    "darkMode": "Overschakelen naar donkere modus"
   },
   "Home": {
     "metaTitle": "Sogdan · B2B-bedrijvengids voor Korea en Europa",

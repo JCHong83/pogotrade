@@ -11,7 +11,9 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "logout": "Log out",
-    "inbox": "Inbox"
+    "inbox": "Inbox",
+    "lightMode": "Switch to light mode",
+    "darkMode": "Switch to dark mode"
   },
   "Home": {
     "metaTitle": "Sogdan · B2B directory for Korea and Europe",

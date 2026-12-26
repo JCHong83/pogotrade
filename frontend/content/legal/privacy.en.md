@@ -138,6 +138,7 @@ We use only cookies that are strictly necessary for the Service to work:
 | `XSRF-TOKEN`     | Protects your forms against cross-site request forgery | Same as the session                                     |
 
 - **When they are set:** only once you sign in or send a form (for example a signup, a contact request or a removal request). Visitors who only browse get no cookies.
+- **Theme:** if you switch between light and dark mode, your choice is saved in your browser's local storage (`sogdan-theme`) so the site remembers it. It never leaves your device and is set only when you press the switch.
 - **What we don't use:** language, advertising, social media or tracking cookies, and no tracking pixels.
 - **Consent:** because these cookies are strictly necessary, they need no consent (§ 25(2) TDDDG, Art. 5(3) ePrivacy Directive).
 

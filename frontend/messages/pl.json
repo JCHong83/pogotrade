@@ -11,7 +11,9 @@
     "openMenu": "Otwórz menu",
     "closeMenu": "Zamknij menu",
     "logout": "Wyloguj się",
-    "inbox": "Wiadomości"
+    "inbox": "Wiadomości",
+    "lightMode": "Przełącz na tryb jasny",
+    "darkMode": "Przełącz na tryb ciemny"
   },
   "Home": {
     "metaTitle": "Sogdan · Katalog B2B dla Korei i Europy",

@@ -11,7 +11,9 @@
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
     "logout": "Cerrar sesión",
-    "inbox": "Mensajes"
+    "inbox": "Mensajes",
+    "lightMode": "Cambiar al modo claro",
+    "darkMode": "Cambiar al modo oscuro"
   },
   "Home": {
     "metaTitle": "Sogdan · Directorio B2B entre Corea y Europa",

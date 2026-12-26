@@ -11,7 +11,9 @@
     "openMenu": "메뉴 열기",
     "closeMenu": "메뉴 닫기",
     "logout": "로그아웃",
-    "inbox": "받은편지함"
+    "inbox": "받은편지함",
+    "lightMode": "라이트 모드로 전환",
+    "darkMode": "다크 모드로 전환"
   },
   "Home": {
     "metaTitle": "Sogdan · 한국과 유럽을 잇는 B2B 디렉터리",

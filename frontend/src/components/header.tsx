@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { AuthNav } from "./auth/auth-nav";
 import { LanguageSwitcher } from "./language-switcher";
 import { MobileMenu } from "./mobile-menu";
+import { ThemeToggle } from "./theme-toggle";
 
 // Mobile first: logo + menu button on phones; full navigation from md up.
 export function Header() {
@@ -28,19 +29,24 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
-          <LanguageSwitcher />
-          <AuthNav />
-        </div>
+        <div className="flex items-center gap-2 md:gap-3">
+          <div className="hidden items-center gap-3 md:flex">
+            <LanguageSwitcher />
+            <AuthNav />
+          </div>
 
-        {/* Reads the current path, which is request-time data on dynamic routes. */}
-        <Suspense fallback={<div className="size-12 md:hidden" />}>
-          <MobileMenu
-            openLabel={t("openMenu")}
-            closeLabel={t("closeMenu")}
-            links={links.map((l) => ({ ...l }))}
-          />
-        </Suspense>
+          {/* In the bar on every screen size, next to the menu button on phones. */}
+          <ThemeToggle />
+
+          {/* Reads the current path, which is request-time data on dynamic routes. */}
+          <Suspense fallback={<div className="size-12 md:hidden" />}>
+            <MobileMenu
+              openLabel={t("openMenu")}
+              closeLabel={t("closeMenu")}
+              links={links.map((l) => ({ ...l }))}
+            />
+          </Suspense>
+        </div>
       </div>
     </header>
   );

@@ -1,8 +1,40 @@
 @import "tailwindcss";
 
+/*
+ * Light and dark themes. The theme toggle sets data-theme on <html> (and the
+ * inline script in the root layout restores it before the first paint). With no
+ * data-theme, for example without JavaScript, the system setting decides.
+ */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  /* Native controls (select menus, scrollbars, date pickers) follow the theme too. */
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    color-scheme: dark;
+  }
 }
 
 @theme inline {
@@ -11,17 +43,21 @@
   --font-sans: var(--font-inter), var(--font-noto-kr), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+}
+
+/*
+ * The open list of a <select> is drawn by the browser. Selects use a transparent
+ * background, so without this the options could show the page's text colour on
+ * the browser's own (white) list.
+ */
+select option,
+select optgroup {
+  background-color: var(--background);
+  color: var(--foreground);
 }
 
 /* Korean: wrap lines between words, not in the middle of a word. */

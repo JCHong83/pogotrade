@@ -11,7 +11,9 @@
     "openMenu": "Menü öffnen",
     "closeMenu": "Menü schließen",
     "logout": "Abmelden",
-    "inbox": "Postfach"
+    "inbox": "Postfach",
+    "lightMode": "Zum hellen Modus wechseln",
+    "darkMode": "Zum dunklen Modus wechseln"
   },
   "Home": {
     "metaTitle": "Sogdan · B2B-Verzeichnis für Korea und Europa",

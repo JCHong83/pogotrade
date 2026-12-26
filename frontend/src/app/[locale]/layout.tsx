@@ -7,6 +7,7 @@ import { Analytics } from "@/components/analytics";
 import { AuthProvider } from "@/components/auth/auth-provider";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { themeScript } from "@/lib/theme";
 import { isLocale, locales } from "@/i18n/routing";
 import { openGraph, SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -41,7 +42,16 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} className={`${inter.variable} ${notoSansKr.variable} h-full antialiased`}>
+    // suppressHydrationWarning: the theme script sets data-theme before React hydrates.
+    <html
+      lang={locale}
+      className={`${inter.variable} ${notoSansKr.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Runs while the page is parsed, so the saved theme shows from the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>
           <AuthProvider>
