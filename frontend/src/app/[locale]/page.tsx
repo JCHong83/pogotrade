@@ -8,7 +8,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { directoryHref } from "@/lib/directory";
 import { countryName, flag } from "@/lib/regions";
-import { getHome, getTaxonomy } from "@/lib/server-api";
+import { getHome, getTaxonomy, orDefer } from "@/lib/server-api";
 import { absolute, alternates, openGraph } from "@/lib/site";
 
 /** Countries offered as shortcuts: Korea, then the largest European markets. */
@@ -203,7 +203,7 @@ async function Stats({ locale }: { locale: string }) {
   const t = await getTranslations({ locale: locale as Locale, namespace: "Home" });
   let stats;
   try {
-    stats = (await getHome(locale)).stats;
+    stats = (await orDefer(getHome(locale))).stats;
   } catch {
     return null;
   }
@@ -217,7 +217,12 @@ async function Stats({ locale }: { locale: string }) {
 }
 
 async function SectorLinks({ locale }: { locale: string }) {
-  const taxonomy = await getTaxonomy(locale);
+  let taxonomy;
+  try {
+    taxonomy = await orDefer(getTaxonomy(locale));
+  } catch {
+    return null; // API unreachable: the country shortcuts above still work.
+  }
   const sectors = SECTORS.map((key) => taxonomy.sectors.find((s) => s.key === key)).filter(
     (s) => s !== undefined,
   );
@@ -239,7 +244,7 @@ async function Featured({ locale }: { locale: string }) {
   const t = await getTranslations({ locale: locale as Locale, namespace: "Home" });
   let featured;
   try {
-    featured = (await getHome(locale)).featured;
+    featured = (await orDefer(getHome(locale))).featured;
   } catch {
     return null; // API unreachable: the rest of the page still works.
   }

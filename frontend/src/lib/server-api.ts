@@ -1,5 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
+import { connection } from "next/server";
 import type { DirectoryParams } from "./directory";
 import type {
   DirectoryResults,
@@ -18,6 +19,21 @@ const BACKEND = process.env.BACKEND_URL ?? "http://localhost:8000";
 // per-IP limit on public reads would throttle the whole site. This shared secret
 // (the backend's FRONTEND_API_KEY) exempts these requests. Never sent to browsers.
 const FRONTEND_KEY = process.env.FRONTEND_API_KEY;
+
+/**
+ * Awaits an API read made while rendering a page. If it fails while the page is
+ * being prerendered (a build with no backend running, as in CI), that part of the
+ * page is left to request time instead of failing the build: connection() defers
+ * it. At request time the error is rethrown for the caller to handle.
+ */
+export async function orDefer<T>(read: Promise<T>): Promise<T> {
+  try {
+    return await read;
+  } catch (error) {
+    await connection();
+    throw error;
+  }
+}
 
 /** Cache tag for everything shown on a company's public pages. */
 export const companyTag = (slug: string) => `company:${slug}`;

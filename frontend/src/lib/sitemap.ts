@@ -1,6 +1,6 @@
 import { defaultLocale, isLocale, locales } from "@/i18n/routing";
 import { directoryHref } from "./directory";
-import { getSitemapCompanies, getSitemapIndex } from "./server-api";
+import { getSitemapCompanies, getSitemapIndex, orDefer } from "./server-api";
 import { SITE_URL } from "./site";
 
 /**
@@ -30,7 +30,7 @@ function urlset(locale: string, entries: Entry[]) {
 }
 
 export async function sitemapIndex() {
-  const index = await getSitemapIndex();
+  const index = await orDefer(getSitemapIndex());
   const names = locales.flatMap((l) => [
     `${l}.xml`,
     ...Array.from({ length: index.pages }, (_, i) => `${l}-companies-${i + 1}.xml`),

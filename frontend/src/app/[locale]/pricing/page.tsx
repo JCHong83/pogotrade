@@ -5,7 +5,7 @@ import { PricingTable } from "@/components/billing/pricing-table";
 import { Spinner } from "@/components/ui/spinner";
 import type { Locale } from "@/i18n/routing";
 import { alternates, openGraph } from "@/lib/site";
-import { getPlans } from "@/lib/server-api";
+import { getPlans, orDefer } from "@/lib/server-api";
 
 export async function generateMetadata({
   params,
@@ -32,7 +32,7 @@ export default function PricingPage(props: PageProps<"/[locale]/pricing">) {
 async function Pricing({ params }: PageProps<"/[locale]/pricing">) {
   const { locale } = await params;
   const t = await getTranslations({ locale: locale as Locale, namespace: "Pricing" });
-  const plans = await getPlans(locale);
+  const plans = await orDefer(getPlans(locale));
 
   return (
     <section className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-4 py-8 sm:px-6 sm:py-16">
