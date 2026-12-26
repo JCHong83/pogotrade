@@ -10,7 +10,7 @@ By creating an account, you accept these terms for yourself and for every compan
 
 ## 1. The Service
 
-1.1 Sogdan is a directory that connects companies in Korea and Europe. Companies can:
+1.1 Sogdan is a directory that connects companies in Asia and Europe. Companies can:
 
 - present themselves and their products
 - be found by other companies

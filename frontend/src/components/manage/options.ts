@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { locales } from "@/i18n/routing";
-import { countryName, flag } from "@/lib/regions";
+import { countryOptions } from "@/lib/regions";
 import type { Taxonomy } from "@/lib/types";
 
 /** Select options built from the taxonomy, localized for the current UI language. */
@@ -11,16 +11,7 @@ export function useOptions(taxonomy: Taxonomy | null) {
   const t = useTranslations("Manage");
   const names = new Intl.DisplayNames([locale], { type: "language" });
 
-  const countries = (taxonomy?.countries ?? [])
-    .map((code) => ({ value: code, label: `${flag(code)} ${countryName(code, locale)}` }))
-    // Korea first, then Europe alphabetically.
-    .sort((a, b) =>
-      a.value === "KR"
-        ? -1
-        : b.value === "KR"
-          ? 1
-          : a.label.slice(5).localeCompare(b.label.slice(5), locale),
-    );
+  const countries = taxonomy ? countryOptions(taxonomy.regions, locale) : [];
 
   return {
     countries,

@@ -17,11 +17,26 @@ it('features complete profiles from both regions, without suspended ones', funct
 
     $featured = collect($response->json('featured'));
     expect($featured)->toHaveCount(HomeController::FEATURED)
-        // Alternating Korea and Europe, the verified company first among the European ones.
+        // Alternating Asia and Europe, the verified company first among the European ones.
         ->and($featured->pluck('country')->all())->toBe(['KR', 'FR', 'KR', 'DE', 'KR', 'DE'])
         ->and($featured[1]['slug'])->toBe($verified->slug)
         ->and($korean->pluck('slug'))->toContain($featured[0]['slug']);
-    $response->assertJsonPath('stats', ['companies' => 9, 'countries' => 3, 'korea' => 4, 'europe' => 5]);
+    $response->assertJsonPath('stats', ['companies' => 9, 'countries' => 3, 'asia' => 4, 'europe' => 5]);
+});
+
+it('counts the newer Asian markets as Asia, and offers them in forms and filters', function () {
+    foreach (['JP', 'SG', 'HK', 'PH', 'TH'] as $country) {
+        Company::factory()->published()->create(['country' => $country]);
+    }
+    Company::factory()->published()->create(['country' => 'DE']);
+
+    $this->getJson('/api/v1/home')->assertJsonPath('stats', ['companies' => 6, 'countries' => 6, 'asia' => 5, 'europe' => 1]);
+    $this->getJson('/api/v1/taxonomy')
+        ->assertJsonPath('regions.asia', ['KR', 'JP', 'SG', 'HK', 'PH', 'TH'])
+        ->assertJsonFragment(['countries' => [...config('taxonomy.regions.asia'), ...config('taxonomy.regions.europe')]]);
+    // The directory filter accepts them (searching itself is covered in DirectoryTest).
+    $this->getJson('/api/v1/companies?country[]=JP&country[]=TH')->assertOk();
+    $this->getJson('/api/v1/companies?country[]=CN')->assertJsonValidationErrors('country.0');
 });
 
 it('lists the directory views and public pages for the sitemaps', function () {

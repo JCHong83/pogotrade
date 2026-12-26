@@ -30,15 +30,20 @@ return [
     ],
 
     /*
-    | ISO 3166-1 alpha-2: South Korea, the EU member states, and other European
-    | trading partners. Country names are localized by the frontend (Intl.DisplayNames).
+    | ISO 3166-1 alpha-2 country codes, by region: Asia (South Korea first) and
+    | Europe (the EU member states and other European trading partners). Country
+    | names are localized by the frontend (Intl.DisplayNames).
     */
 
-    'countries' => [
-        'KR',
-        'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE',
-        'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
-        'GB', 'CH', 'NO', 'IS',
+    'regions' => $regions = [
+        'asia' => ['KR', 'JP', 'SG', 'HK', 'PH', 'TH'],
+        'europe' => [
+            'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE',
+            'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
+            'GB', 'CH', 'NO', 'IS',
+        ],
     ],
+
+    'countries' => array_merge(...array_values($regions)),
 
 ];

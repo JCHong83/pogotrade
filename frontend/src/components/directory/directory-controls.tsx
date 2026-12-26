@@ -10,7 +10,7 @@ import {
   type DirectoryParams,
   type DirectorySort,
 } from "@/lib/directory";
-import { countryName, flag } from "@/lib/regions";
+import { countryOptions } from "@/lib/regions";
 import type { DirectoryFacets, Taxonomy } from "@/lib/types";
 
 type Navigate = (changes: Partial<DirectoryParams>) => void;
@@ -129,15 +129,7 @@ export function Filters({
   const [open, setOpen] = useState(false);
   const active = activeFilterCount(params);
 
-  const countries = taxonomy.countries
-    .map((code) => ({ value: code, label: `${flag(code)} ${countryName(code, locale)}` }))
-    .sort((a, b) =>
-      a.value === "KR"
-        ? -1
-        : b.value === "KR"
-          ? 1
-          : countryName(a.value, locale).localeCompare(countryName(b.value, locale), locale),
-    );
+  const countries = countryOptions(taxonomy.regions, locale);
   const sectors = taxonomy.sectors
     .map((s) => ({ value: s.key, label: s.label }))
     .sort((a, b) => a.label.localeCompare(b.label, locale));

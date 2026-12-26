@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Sogdan",
-    "description": "Liga empresas da Coreia e da Europa."
+    "description": "Liga empresas da Ásia e da Europa."
   },
   "Header": {
     "companies": "Empresas",
@@ -16,10 +16,10 @@
     "darkMode": "Mudar para o modo escuro"
   },
   "Home": {
-    "metaTitle": "Sogdan · Diretório B2B entre a Coreia e a Europa",
-    "metaDescription": "Encontre fornecedores, compradores e parceiros entre a Coreia e a Europa. Pesquise empresas por país e setor e contacte-as diretamente.",
-    "eyebrow": "Coreia ⇄ Europa",
-    "headline": "Encontre parceiros e clientes entre a Coreia e a Europa",
+    "metaTitle": "Sogdan · Diretório B2B entre a Ásia e a Europa",
+    "metaDescription": "Encontre fornecedores, compradores e parceiros entre a Ásia e a Europa. Pesquise empresas por país e setor e contacte-as diretamente.",
+    "eyebrow": "Ásia ⇄ Europa",
+    "headline": "Encontre parceiros e clientes entre a Ásia e a Europa",
     "subheadline": "Um diretório claro de empresas, produtos e contactos, aberto a empresas de todas as dimensões.",
     "searchLabel": "Pesquisar empresas",
     "searchPlaceholder": "Empresa, produto ou setor",
@@ -44,15 +44,15 @@
         "text": "O site está disponível em nove línguas, e os perfis das empresas Pro são traduzidos automaticamente."
       }
     },
-    "korea": {
-      "title": "Para empresas coreanas",
-      "one": "Seja encontrado por compradores e distribuidores em toda a UE",
+    "asia": {
+      "title": "Para empresas asiáticas",
+      "one": "Seja encontrado por compradores e distribuidores em toda a Europa",
       "two": "Apresente os seus produtos em línguas europeias",
       "three": "Responda a pedidos com a sua equipa"
     },
     "europe": {
       "title": "Para empresas europeias",
-      "one": "Encontre fabricantes e fornecedores coreanos por setor",
+      "one": "Encontre fabricantes e fornecedores asiáticos por setor",
       "two": "Contacte-os sem intermediários",
       "three": "Leia os perfis na sua língua"
     },
@@ -126,7 +126,7 @@
     "welcome": "Bem-vindo, {name}",
     "subtitle": "Como pretende usar o Sogdan?",
     "createTitle": "Criar um perfil de empresa",
-    "createText": "Apresente a sua empresa e os seus produtos para que parceiros na Coreia e na Europa o encontrem.",
+    "createText": "Apresente a sua empresa e os seus produtos para que parceiros na Ásia e na Europa o encontrem.",
     "joinTitle": "Juntar-se à sua empresa",
     "joinText": "Peça a um colega que gere a sua empresa no Sogdan para o convidar em {email}. O convite aparecerá aqui.",
     "yourCompanies": "As suas empresas",
@@ -313,8 +313,8 @@
     "titleCountry": "Empresas em {country}",
     "titleSector": "Empresas do setor {sector}",
     "titleSectorCountry": "Empresas do setor {sector} em {country}",
-    "description": "Encontre empresas da Coreia e da Europa por setor, país e dimensão. Gratuito, sem conta.",
-    "subtitle": "Empresas da Coreia e da Europa. Consulta gratuita, sem conta.",
+    "description": "Encontre empresas da Ásia e da Europa por setor, país e dimensão. Gratuito, sem conta.",
+    "subtitle": "Empresas da Ásia e da Europa. Consulta gratuita, sem conta.",
     "searchPlaceholder": "Pesquisar empresas, produtos ou palavras-chave",
     "searchAction": "Pesquisar",
     "filters": "Filtros",
@@ -639,7 +639,7 @@
     "viewInvoice": "Ver"
   },
   "Footer": {
-    "tagline": "O diretório B2B para o comércio entre a Coreia e a Europa.",
+    "tagline": "O diretório B2B para o comércio entre a Ásia e a Europa.",
     "site": "Sogdan",
     "directory": "Diretório de empresas",
     "pricing": "Preços",

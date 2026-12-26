@@ -6,7 +6,7 @@ _Last updated: [date]_
 
 This policy explains which personal data Sogdan processes, why, for how long, who receives it and what rights you have. It is written to meet the EU General Data Protection Regulation (GDPR) and the Korean Personal Information Protection Act (PIPA). In this policy, "Sogdan", "we" and "us" mean the operator named in section 1, and the "Service" means the website sogdan.com and its API.
 
-Sogdan is a business-to-business directory that connects companies in Korea and Europe. Most of the data on it is about companies. It contains personal data where companies show the names or contact details of people, where people have an account, and where people write to each other or to us.
+Sogdan is a business-to-business directory that connects companies in Asia and Europe. Most of the data on it is about companies. It contains personal data where companies show the names or contact details of people, where people have an account, and where people write to each other or to us.
 
 ## 1. Who is responsible
 
@@ -56,7 +56,7 @@ Some profiles were compiled from public business registers and directories, befo
 From the registers we take limited companies only, never sole traders, and no names of board members or owners.
 
 - **Data:** business information about the company. We keep only business mailboxes (such as info@ or sales@) and leave out email addresses that name a person, unless the source is a public register in which publishing them is the norm.
-- **Purpose:** a directory of companies in Korea and Europe that are relevant to trade between them.
+- **Purpose:** a directory of companies in Asia and Europe that are relevant to trade between them.
 - **Basis:** our legitimate interest, and that of the directory's users, in a business directory (Art. 6(1)(f) GDPR). Our assessment of this interest is available on request. Since this data wasn't collected from you, this section and the source shown on each profile are our notice under Art. 14 GDPR and PIPA Art. 20.
 - **Your choices:**
   - If you represent the company, you can **claim the profile** and manage it yourself.
@@ -164,9 +164,11 @@ We use only cookies that are strictly necessary for the Service to work:
 
 ## 5. International transfers
 
-The Service connects companies in Korea and the EU, so data travels between them, for example when a company in Korea reads a message from a company in Germany.
+The Service connects companies in Asia (South Korea, Japan, Singapore, Hong Kong, the Philippines and Thailand) and Europe, so data travels between them, for example when a company in Korea reads a message from a company in Germany.
 
 - **EU and Korea:** the European Commission has decided that Korea ensures an adequate level of protection (Decision (EU) 2022/254). For transfers from Korea, the overseas recipients are listed below, as PIPA Art. 28-8 requires.
+- **EU and Japan:** the European Commission has decided that Japan ensures an adequate level of protection (Decision (EU) 2019/419).
+- **Singapore, Hong Kong, the Philippines and Thailand:** [legal basis for transfers to these countries, which have no EU adequacy decision, and any requirements of their own data protection laws: to be completed after legal review.]
 - **Other countries:** transfers to other countries, such as Stripe's processing in the USA, rely on the EU-US Data Privacy Framework or on the European Commission's standard contractual clauses.
 
 | Recipient           | Country      | Data                         | Purpose          | When and how                                                            | Retention           |

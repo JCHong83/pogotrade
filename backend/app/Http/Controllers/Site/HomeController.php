@@ -33,7 +33,7 @@ class HomeController extends Controller
 
     /**
      * Verified, then the most complete profiles (claimed ones with a logo and
-     * description rank highest), alternating Korea and Europe.
+     * description rank highest), alternating Asia and Europe.
      *
      * @return list<int>
      */
@@ -45,13 +45,14 @@ class HomeController extends Controller
 
         $candidates = Company::published()->with('products:id,company_id')
             ->orderByRaw('claimed_at is null')->latest('updated_at')->limit(300)->get();
-        [$korea, $europe] = $candidates->partition(fn (Company $c) => $c->country === 'KR');
-        $korea = $rank($korea);
+        $asianCountries = config('taxonomy.regions.asia');
+        [$asia, $europe] = $candidates->partition(fn (Company $c) => in_array($c->country, $asianCountries, true));
+        $asia = $rank($asia);
         $europe = $rank($europe);
 
         $ids = [];
-        for ($i = 0; count($ids) < self::FEATURED && ($i < $korea->count() || $i < $europe->count()); $i++) {
-            foreach ([$korea, $europe] as $list) {
+        for ($i = 0; count($ids) < self::FEATURED && ($i < $asia->count() || $i < $europe->count()); $i++) {
+            foreach ([$asia, $europe] as $list) {
                 if (isset($list[$i]) && count($ids) < self::FEATURED) {
                     $ids[] = $list[$i]->id;
                 }
@@ -61,18 +62,17 @@ class HomeController extends Controller
         return $ids;
     }
 
-    /** @return array{companies: int, countries: int, korea: int, europe: int} */
+    /** @return array{companies: int, countries: int, asia: int, europe: int} */
     private function stats(): array
     {
         $byCountry = Company::published()->toBase()->selectRaw('country, count(*) as total')->groupBy('country')->pluck('total', 'country');
-        $korea = (int) ($byCountry['KR'] ?? 0);
-        $total = (int) $byCountry->sum();
+        $inRegion = fn (string $region) => (int) $byCountry->only(config("taxonomy.regions.{$region}"))->sum();
 
         return [
-            'companies' => $total,
+            'companies' => (int) $byCountry->sum(),
             'countries' => $byCountry->count(),
-            'korea' => $korea,
-            'europe' => $total - $korea,
+            'asia' => $inRegion('asia'),
+            'europe' => $inRegion('europe'),
         ];
     }
 }

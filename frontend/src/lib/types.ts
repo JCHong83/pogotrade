@@ -15,6 +15,8 @@ export type ProductImageUrls = { thumb: string; large: string };
 export type Taxonomy = {
   sectors: { key: string; label: string }[];
   countries: string[];
+  /** The same countries by region. */
+  regions: { asia: string[]; europe: string[] };
   sizes: string[];
   locales: string[];
 };
@@ -368,7 +370,7 @@ export type Billing = {
 /** What the landing page shows. */
 export type HomeData = {
   featured: DirectoryCompany[];
-  stats: { companies: number; countries: number; korea: number; europe: number };
+  stats: { companies: number; countries: number; asia: number; europe: number };
 };
 
 /** The pages the sitemaps list (see backend SitemapController). */

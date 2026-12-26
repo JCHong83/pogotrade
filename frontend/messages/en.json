@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Sogdan",
-    "description": "Connect companies in Korea and Europe."
+    "description": "Connect companies in Asia and Europe."
   },
   "Header": {
     "companies": "Companies",
@@ -16,10 +16,10 @@
     "darkMode": "Switch to dark mode"
   },
   "Home": {
-    "metaTitle": "Sogdan · B2B directory for Korea and Europe",
-    "metaDescription": "Find suppliers, buyers and partners between Korea and Europe. Search companies by country and sector, and contact them directly.",
-    "eyebrow": "Korea ⇄ Europe",
-    "headline": "Find partners and customers between Korea and Europe",
+    "metaTitle": "Sogdan · B2B directory for Asia and Europe",
+    "metaDescription": "Find suppliers, buyers and partners between Asia and Europe. Search companies by country and sector, and contact them directly.",
+    "eyebrow": "Asia ⇄ Europe",
+    "headline": "Find partners and customers between Asia and Europe",
     "subheadline": "A clean directory of companies, products and contacts, open to businesses of every size.",
     "searchLabel": "Search companies",
     "searchPlaceholder": "Company, product or sector",
@@ -44,15 +44,15 @@
         "text": "The site works in nine languages, and Pro companies' profiles are translated automatically."
       }
     },
-    "korea": {
-      "title": "For Korean companies",
-      "one": "Be found by buyers and distributors across the EU",
+    "asia": {
+      "title": "For Asian companies",
+      "one": "Be found by buyers and distributors across Europe",
       "two": "Present your products in European languages",
       "three": "Answer requests together with your team"
     },
     "europe": {
       "title": "For European companies",
-      "one": "Find Korean manufacturers and suppliers by sector",
+      "one": "Find Asian manufacturers and suppliers by sector",
       "two": "Contact them without intermediaries",
       "three": "Read profiles in your own language"
     },
@@ -126,7 +126,7 @@
     "welcome": "Welcome, {name}",
     "subtitle": "How would you like to use Sogdan?",
     "createTitle": "Create a company profile",
-    "createText": "List your company and products so partners in Korea and Europe can find you.",
+    "createText": "List your company and products so partners in Asia and Europe can find you.",
     "joinTitle": "Join your company",
     "joinText": "Ask a colleague who manages your company on Sogdan to invite you at {email}. Their invitation will appear here.",
     "yourCompanies": "Your companies",
@@ -313,8 +313,8 @@
     "titleCountry": "Companies in {country}",
     "titleSector": "{sector} companies",
     "titleSectorCountry": "{sector} companies in {country}",
-    "description": "Find companies in Korea and Europe by sector, country and size. Free to browse, no account needed.",
-    "subtitle": "Companies in Korea and Europe. Free to browse, no account needed.",
+    "description": "Find companies in Asia and Europe by sector, country and size. Free to browse, no account needed.",
+    "subtitle": "Companies in Asia and Europe. Free to browse, no account needed.",
     "searchPlaceholder": "Search companies, products or keywords",
     "searchAction": "Search",
     "filters": "Filters",
@@ -639,7 +639,7 @@
     "viewInvoice": "View"
   },
   "Footer": {
-    "tagline": "The B2B directory for trade between Korea and Europe.",
+    "tagline": "The B2B directory for trade between Asia and Europe.",
     "site": "Sogdan",
     "directory": "Company directory",
     "pricing": "Pricing",

@@ -4,7 +4,7 @@ import { directoryHref } from "@/lib/directory";
 import { Logo } from "@/components/logo";
 import { countryName } from "@/lib/regions";
 
-const COUNTRIES = ["KR", "DE", "FR", "IT", "ES", "NL", "PL", "PT"];
+const COUNTRIES = ["KR", "JP", "SG", "HK", "TH", "PH", "DE", "FR", "IT", "ES", "NL", "PL", "PT"];
 
 // Site links, and the main country directories (useful to visitors and search engines alike).
 export function Footer() {

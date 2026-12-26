@@ -17,6 +17,7 @@ class TaxonomyController extends Controller
                 config('taxonomy.sectors'),
             ),
             'countries' => config('taxonomy.countries'),
+            'regions' => config('taxonomy.regions'),
             'sizes' => array_column(CompanySize::cases(), 'value'),
             'locales' => config('app.supported_locales'),
         ]);

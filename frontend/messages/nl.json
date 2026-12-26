@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Sogdan",
-    "description": "Verbindt bedrijven in Korea en Europa."
+    "description": "Verbindt bedrijven in Azië en Europa."
   },
   "Header": {
     "companies": "Bedrijven",
@@ -16,10 +16,10 @@
     "darkMode": "Overschakelen naar donkere modus"
   },
   "Home": {
-    "metaTitle": "Sogdan · B2B-bedrijvengids voor Korea en Europa",
-    "metaDescription": "Vind leveranciers, kopers en partners tussen Korea en Europa. Zoek bedrijven op land en sector en neem rechtstreeks contact op.",
-    "eyebrow": "Korea ⇄ Europa",
-    "headline": "Vind partners en klanten tussen Korea en Europa",
+    "metaTitle": "Sogdan · B2B-bedrijvengids voor Azië en Europa",
+    "metaDescription": "Vind leveranciers, kopers en partners tussen Azië en Europa. Zoek bedrijven op land en sector en neem rechtstreeks contact op.",
+    "eyebrow": "Azië ⇄ Europa",
+    "headline": "Vind partners en klanten tussen Azië en Europa",
     "subheadline": "Een overzichtelijke gids van bedrijven, producten en contacten, open voor bedrijven van elke omvang.",
     "searchLabel": "Bedrijven zoeken",
     "searchPlaceholder": "Bedrijf, product of sector",
@@ -44,15 +44,15 @@
         "text": "De site is beschikbaar in negen talen, en profielen van Pro-bedrijven worden automatisch vertaald."
       }
     },
-    "korea": {
-      "title": "Voor Koreaanse bedrijven",
-      "one": "Gevonden worden door kopers en distributeurs in de hele EU",
+    "asia": {
+      "title": "Voor Aziatische bedrijven",
+      "one": "Gevonden worden door kopers en distributeurs in heel Europa",
       "two": "Uw producten presenteren in Europese talen",
       "three": "Verzoeken samen met uw team beantwoorden"
     },
     "europe": {
       "title": "Voor Europese bedrijven",
-      "one": "Koreaanse fabrikanten en leveranciers per sector vinden",
+      "one": "Aziatische fabrikanten en leveranciers per sector vinden",
       "two": "Zonder tussenpersonen contact opnemen",
       "three": "Profielen in uw eigen taal lezen"
     },
@@ -126,7 +126,7 @@
     "welcome": "Welkom, {name}",
     "subtitle": "Hoe wil je Sogdan gebruiken?",
     "createTitle": "Bedrijfsprofiel maken",
-    "createText": "Presenteer je bedrijf en producten zodat partners in Korea en Europa je vinden.",
+    "createText": "Presenteer je bedrijf en producten zodat partners in Azië en Europa je vinden.",
     "joinTitle": "Bij je bedrijf aansluiten",
     "joinText": "Vraag een collega die uw bedrijf op Sogdan beheert om u uit te nodigen op {email}. De uitnodiging verschijnt dan hier.",
     "yourCompanies": "Je bedrijven",
@@ -313,8 +313,8 @@
     "titleCountry": "Bedrijven in {country}",
     "titleSector": "Bedrijven in de sector {sector}",
     "titleSectorCountry": "Bedrijven in de sector {sector} in {country}",
-    "description": "Vind bedrijven in Korea en Europa op sector, land en grootte. Gratis, zonder account.",
-    "subtitle": "Bedrijven in Korea en Europa. Gratis te bekijken, zonder account.",
+    "description": "Vind bedrijven in Azië en Europa op sector, land en grootte. Gratis, zonder account.",
+    "subtitle": "Bedrijven in Azië en Europa. Gratis te bekijken, zonder account.",
     "searchPlaceholder": "Zoek bedrijven, producten of trefwoorden",
     "searchAction": "Zoeken",
     "filters": "Filters",
@@ -639,7 +639,7 @@
     "viewInvoice": "Bekijken"
   },
   "Footer": {
-    "tagline": "De B2B-bedrijvengids voor handel tussen Korea en Europa.",
+    "tagline": "De B2B-bedrijvengids voor handel tussen Azië en Europa.",
     "site": "Sogdan",
     "directory": "Bedrijvengids",
     "pricing": "Prijzen",

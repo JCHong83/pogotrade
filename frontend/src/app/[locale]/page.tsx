@@ -11,8 +11,11 @@ import { countryName, flag } from "@/lib/regions";
 import { getHome, getTaxonomy, orDefer } from "@/lib/server-api";
 import { absolute, alternates, openGraph } from "@/lib/site";
 
-/** Countries offered as shortcuts: Korea, then the largest European markets. */
-const COUNTRIES = ["KR", "DE", "FR", "IT", "ES", "NL", "PL", "PT", "BE", "AT", "SE", "CZ"];
+/** Countries offered as shortcuts: Korea and the other Asian markets, then the largest European ones. */
+const COUNTRIES = [
+  ...["KR", "JP", "SG", "HK", "TH", "PH"],
+  ...["DE", "FR", "IT", "ES", "NL", "PL", "PT", "BE", "AT", "SE", "CZ"],
+];
 /** Sectors offered as shortcuts. */
 const SECTORS = [
   "electronics",
@@ -147,7 +150,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       {/* For both sides */}
       <section className="mx-auto grid w-full max-w-6xl gap-4 px-4 py-10 sm:px-6 sm:py-14 md:grid-cols-2">
-        {(["korea", "europe"] as const).map((side) => (
+        {(["asia", "europe"] as const).map((side) => (
           <div
             key={side}
             className="flex flex-col gap-3 rounded-2xl border border-black/10 p-5 sm:p-6 dark:border-white/15"
