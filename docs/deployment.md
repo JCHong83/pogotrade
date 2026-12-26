@@ -128,7 +128,8 @@ In order, staging before production. Sections above give the details.
 
 - [x] Operator: Hong Jae Chol, sole trader (impresa individuale) under the regime forfettario, Via San Carlo 55, 20007 Cornaredo (MI), REA MI-2564660, VAT ID IT11620740966; in the legal texts and the site footer (the P.IVA must be on the home page, DPR 633/72 art. 35)
 - [x] Domain sogdan.com bought
-- [ ] Mailboxes set up: `hello@` (general contact, imprint, sender of the site's emails), `privacy@` (privacy requests and officer), `report@` (reports of illegal content and objections), `dsa@` (DSA single point of contact)
+- [x] Mailboxes: `jc@sogdan.com` at Hostinger, with the aliases `hello@` (general contact, imprint, sender of the site's emails), `privacy@` (privacy requests and officer), `report@` (reports of illegal content and objections) and `dsa@` (DSA single point of contact). DNS (managed at Hostinger): MX, SPF, DKIM and DMARC (`p=none`) in place
+- [ ] A test email to each alias from an outside account arrives in `jc@`
 - [ ] Stripe and Anthropic accounts opened in the operator's name (steps 4 and 5)
 
 ### 2. Legal texts (`frontend/content/legal/`)
@@ -153,7 +154,7 @@ In order, staging before production. Sections above give the details.
 - [ ] Website: Vercel, root directory `frontend`
 - [ ] Meilisearch Cloud
 - [ ] S3: a public bucket for media and a private, encrypted one for attachments
-- [ ] Email provider, with SPF, DKIM and DMARC on the sending domain
+- [ ] Email provider for the site's own emails (Postmark, Amazon SES or similar): add its DKIM record, and its include to the existing SPF record (one SPF record naming both Hostinger and the provider; two records break both). Once both send correctly, raise DMARC from `p=none` to `p=quarantine`
 - [ ] Sentry (two projects, EU region, 30-day retention); Plausible if wanted
 
 ### 4. API keys
