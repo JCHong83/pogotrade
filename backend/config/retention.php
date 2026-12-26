@@ -15,8 +15,13 @@ return [
     // after this many days (the link expires after 7).
     'unconfirmed_removal_requests_days' => 14,
 
-    // Claim requests: the claimant's message is removed this many months after the decision.
+    // Claim requests: the claimant's name, role, company email, VAT and registration
+    // numbers are removed this many months after the decision.
     'claim_messages_months' => 12,
+
+    // Claim documents (registry extract and identity document): deleted this many
+    // days after the decision. Long enough to look again if a decision is disputed.
+    'claim_documents_days' => 30,
 
     // Reports: the reporter's details and the team's resolution note are removed
     // this many months after the report was closed.

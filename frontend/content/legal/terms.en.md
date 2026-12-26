@@ -36,10 +36,11 @@ By creating an account, you accept these terms for yourself and for every compan
 
 3.1 **Your right to act.** You may only add, claim or manage a company you are entitled to act for. When you do, you confirm that entitlement, and you accept these terms on the company's behalf.
 
-3.2 **Claiming a profile.** You can claim a profile compiled from public sources in one of two ways:
+3.2 **Claiming a profile.** You can claim a profile compiled from public sources in one of these ways:
 
 - **at once:** if the domain of your verified email address matches the company's website
-- **after review:** otherwise, our team reviews your request and may ask for proof
+- **after review:** otherwise, our team reviews your request and may ask for proof. If you give a company email address, we may send it a confirmation link: opening it approves the claim
+- **with documents:** if the company has no domain or company email of its own, you send a company registration document from the chamber of commerce (with the VAT and registration numbers) and an identity document, which our team checks
 
 We may reject a claim, or reverse one, if the entitlement isn't shown or turns out to be false.
 

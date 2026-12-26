@@ -5,6 +5,7 @@ namespace App\Companies;
 use App\Http\Controllers\Billing\BillingController;
 use App\Media\ImageStore;
 use App\Models\Company;
+use App\Models\CompanyClaim;
 use App\Models\Conversation;
 use App\Plans\Plan;
 use Illuminate\Support\Facades\Storage;
@@ -13,7 +14,8 @@ use Illuminate\Support\Facades\Storage;
  * Deletes a company for good: its Pro subscription is cancelled at Stripe
  * first (it would otherwise keep charging), then its images, then the
  * company with everything that belongs to it. Its conversations go with it
- * (on both sides), so their attachment files are deleted too.
+ * (on both sides), so their attachment files are deleted too, as are the
+ * documents sent with claims for it.
  */
 class CompanyRemover
 {
@@ -31,6 +33,7 @@ class CompanyRemover
         }
 
         $conversations = Conversation::involving($company->id)->pluck('id');
+        CompanyClaim::deleteFilesOf(CompanyClaim::where('company_id', $company->id));
 
         $company->delete();
 

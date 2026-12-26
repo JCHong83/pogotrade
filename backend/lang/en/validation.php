@@ -159,6 +159,11 @@ return [
     'url' => 'The :attribute field must be a valid URL.',
     'uuid' => 'The :attribute field must be a valid UUID.',
     'attributes' => [
+        'company_email' => 'company email',
+        'vat_number' => 'VAT number',
+        'registration_number' => 'registration number',
+        'registration_document' => 'registration document',
+        'id_document' => 'ID document',
         'address' => 'address',
         'affiliate_url' => 'affiliate URL',
         'age' => 'age',

@@ -159,6 +159,11 @@ return [
     'url' => 'El campo :attribute debe ser una URL válida.',
     'uuid' => 'El campo :attribute debe ser un UUID válido.',
     'attributes' => [
+        'company_email' => 'correo de la empresa',
+        'vat_number' => 'NIF/IVA',
+        'registration_number' => 'número de registro',
+        'registration_document' => 'documento de registro',
+        'id_document' => 'documento de identidad',
         'address' => 'dirección',
         'affiliate_url' => 'URL de afiliado',
         'age' => 'edad',

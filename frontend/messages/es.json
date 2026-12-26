@@ -262,7 +262,7 @@
     "intro": "Este perfil se creó a partir de información pública. Cuando sea tuyo, podrás corregir los datos, añadir un logotipo y mostrar tus productos, gratis.",
     "instantText": "Tu correo {email} pertenece al dominio de la empresa, así que puedes hacerte cargo del perfil ahora mismo.",
     "instantAction": "Reclamar esta empresa",
-    "reviewText": "Cuéntanos tu cargo para confirmar que representas a esta empresa. Consejo: con un correo de trabajo en el dominio de la empresa obtienes acceso al instante.",
+    "reviewText": "Dinos quién eres y cuál es tu cargo, para confirmar que representas a esta empresa. Consejo: con un correo de trabajo en el dominio de la empresa, obtienes acceso al instante.",
     "messageLabel": "Tu cargo en la empresa",
     "messageHint": "Por ejemplo, tu puesto y cómo podemos comprobarlo (teléfono de la empresa, registro mercantil…).",
     "reviewAction": "Enviar solicitud",
@@ -276,7 +276,35 @@
     "searchLabel": "Nombre de la empresa o sitio web",
     "searchPlaceholder": "p. ej. Hanbit Electronics o hanbit.co.kr",
     "noResults": "No se encontró ninguna empresa sin reclamar. Puedes crear un perfil nuevo abajo.",
-    "claimShort": "Reclamar"
+    "claimShort": "Reclamar",
+    "firstName": "Nombre",
+    "lastName": "Apellidos",
+    "companyEmailLabel": "Correo de la empresa (opcional)",
+    "companyEmailHint": "Tu dirección de trabajo en la empresa. Podemos enviarle un enlace de confirmación: en cuanto lo abras, el perfil será tuyo.",
+    "noDomainTitle": "¿Sin web ni correo de empresa?",
+    "noDomainText": "Las pequeñas empresas sin dominio propio pueden verificarse con sus documentos de registro.",
+    "noDomainAction": "Verificar con documentos",
+    "documents": {
+      "pageTitle": "Reclamar con documentos",
+      "title": "Reclamar {name} con documentos",
+      "intro": "Para empresas sin dominio propio ni correo de empresa. Envíanos un certificado del registro mercantil, emitido por tu cámara de comercio local, y un documento de identidad. Los revisamos a mano y te escribimos con el resultado.",
+      "vatNumber": "NIF/IVA",
+      "vatNumberHint": "Como figura en el certificado, p. ej. ESB12345678.",
+      "registrationNumber": "Número de registro",
+      "registrationNumberHint": "El número de la empresa en el registro mercantil.",
+      "registrationDocument": "Documento de registro de la empresa",
+      "registrationDocumentHint": "Un certificado de la cámara de comercio con el NIF/IVA y el número de registro. PDF, JPG, PNG o WebP, hasta 10 MB.",
+      "idDocument": "Documento de identidad",
+      "idDocumentHint": "Pasaporte, DNI o permiso de conducir de quien reclama. PDF, JPG, PNG o WebP, hasta 10 MB.",
+      "privacy": "Solo nuestro equipo de revisión ve estos documentos. Se eliminan 30 días después de decidir sobre tu solicitud.",
+      "tooBig": "Este archivo supera los 10 MB.",
+      "submit": "Enviar para revisión",
+      "back": "Volver al formulario"
+    },
+    "confirmEmail": {
+      "title": "Confirmar el correo de la empresa",
+      "invalid": "Este enlace no es válido o ha caducado (los enlaces sirven 7 días). Pide a quien reclamó la empresa que nos contacte para recibir uno nuevo."
+    }
   },
   "Directory": {
     "title": "Directorio de empresas",

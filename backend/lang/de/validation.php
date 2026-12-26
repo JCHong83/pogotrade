@@ -159,6 +159,11 @@ return [
     'url' => ':Attribute muss eine URL sein.',
     'uuid' => ':Attribute muss ein UUID sein.',
     'attributes' => [
+        'company_email' => 'geschäftliche E-Mail',
+        'vat_number' => 'USt-IdNr.',
+        'registration_number' => 'Registernummer',
+        'registration_document' => 'Registerauszug',
+        'id_document' => 'Ausweisdokument',
         'address' => 'Adresse',
         'affiliate_url' => 'Affiliate-URL',
         'age' => 'Alter',

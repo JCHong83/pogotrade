@@ -159,6 +159,11 @@ return [
     'url' => 'O formato do URL indicado para o campo :attribute é inválido.',
     'uuid' => ':Attribute tem de ser um UUID válido.',
     'attributes' => [
+        'company_email' => 'email da empresa',
+        'vat_number' => 'número de IVA',
+        'registration_number' => 'número de registo',
+        'registration_document' => 'certidão de registo',
+        'id_document' => 'documento de identificação',
         'address' => 'morada',
         'affiliate_url' => 'URL de afiliado',
         'age' => 'idade',

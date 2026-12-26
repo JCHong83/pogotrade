@@ -159,6 +159,11 @@ return [
     'url' => 'Le format de l\'URL de :attribute n\'est pas valide.',
     'uuid' => 'Le champ :attribute doit être un UUID valide.',
     'attributes' => [
+        'company_email' => 'e-mail professionnel',
+        'vat_number' => 'numéro de TVA',
+        'registration_number' => 'numéro d\'immatriculation',
+        'registration_document' => 'extrait d\'immatriculation',
+        'id_document' => 'pièce d\'identité',
         'address' => 'adresse',
         'affiliate_url' => 'URL d\'affiliation',
         'age' => 'âge',

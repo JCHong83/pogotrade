@@ -25,6 +25,7 @@ class Retention
         return [
             'removal_requests' => $this->removalRequests(),
             'claim_messages' => $this->claimMessages(),
+            'claim_documents' => $this->claimDocuments(),
             'reports' => $this->reports(),
             'import_error_files' => $this->importErrorFiles(),
             'expired_sessions' => $this->expiredSessions(),
@@ -49,8 +50,25 @@ class Retention
     {
         return CompanyClaim::where('status', '!=', ClaimStatus::Pending)
             ->where('reviewed_at', '<', now()->subMonths((int) config('retention.claim_messages_months')))
-            ->whereNotNull('message')
-            ->update(['message' => null, 'updated_at' => now()]);
+            ->where(fn ($q) => $q->whereNotNull('message')->orWhereNotNull('first_name')->orWhereNotNull('company_email')
+                ->orWhereNotNull('vat_number')->orWhereNotNull('registration_number'))
+            ->update([
+                'message' => null, 'first_name' => null, 'last_name' => null, 'company_email' => null,
+                'vat_number' => null, 'registration_number' => null, 'updated_at' => now(),
+            ]);
+    }
+
+    /** Registry extracts and identity documents, soon after the decision. */
+    private function claimDocuments(): int
+    {
+        $claims = CompanyClaim::where('status', '!=', ClaimStatus::Pending)
+            ->where('reviewed_at', '<', now()->subDays((int) config('retention.claim_documents_days')))
+            ->where(fn ($q) => $q->whereNotNull('registration_document')->orWhereNotNull('id_document'))
+            ->get();
+
+        $claims->each(fn (CompanyClaim $claim) => $claim->deleteDocuments());
+
+        return $claims->count();
     }
 
     private function reports(): int

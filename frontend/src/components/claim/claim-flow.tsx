@@ -1,21 +1,26 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useParams } from "next/navigation";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { refreshCompanyPages } from "@/lib/actions";
-import { api, ApiError } from "@/lib/api";
-import { countryName, flag } from "@/lib/regions";
-import type { ClaimInfo } from "@/lib/types";
+import { api } from "@/lib/api";
 import { Alert } from "@/components/ui/alert";
-import { Button, buttonClass } from "@/components/ui/button";
-import { TextareaField } from "@/components/ui/field";
+import { Button } from "@/components/ui/button";
+import { Field } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
 import { useAuth } from "@/components/auth/auth-provider";
 import { RequireAuth } from "@/components/auth/guards";
 import { useFormSubmit } from "@/components/auth/use-form";
 import { track } from "@/lib/analytics";
+import {
+  ClaimantFields,
+  ClaimOutcome,
+  ClaimPage,
+  CompanySummary,
+  useClaimInfo,
+} from "@/components/claim/claim-shared";
 
 export function ClaimFlow() {
   return (
@@ -29,30 +34,23 @@ function ClaimContent() {
   const { slug } = useParams<{ slug: string }>();
   const t = useTranslations("Claim");
   const tAuth = useTranslations("Auth");
-  const locale = useLocale();
   const router = useRouter();
   const { user } = useAuth();
-  const [info, setInfo] = useState<ClaimInfo | null>(null);
-  const [missing, setMissing] = useState(false);
+  const { info, missing } = useClaimInfo(slug);
   const [sent, setSent] = useState(false);
   const { pending, submit, fieldError, formError } = useFormSubmit();
 
-  useEffect(() => {
-    api<{ data: ClaimInfo }>(`/claims/${encodeURIComponent(slug)}`)
-      .then(({ data }) => setInfo(data))
-      .catch((e) => (e instanceof ApiError && e.status === 404 ? setMissing(true) : null));
-  }, [slug]);
-
-  if (missing) return <Page title={t("notFound")} />;
+  if (missing) return <ClaimPage title={t("notFound")} />;
   if (!info) return <Spinner />;
 
-  const { company } = info;
+  const outcome = <ClaimOutcome info={info} sent={sent} />;
+  if (info.member || info.claimed || sent || info.pending) return outcome;
 
-  function claim(message?: string) {
+  function claim(body: Record<string, string> = {}) {
     void submit(async () => {
       const { data } = await api<{ data: { status: string; company_id?: number } }>(
         `/claims/${encodeURIComponent(slug)}`,
-        { method: "POST", body: message === undefined ? {} : { message } },
+        { method: "POST", body },
       );
       track("Claim", { method: data.status === "approved" ? "email_domain" : "review" });
       if (data.status === "approved" && data.company_id) {
@@ -64,51 +62,9 @@ function ClaimContent() {
     }, tAuth("errors.generic"));
   }
 
-  const summary = (
-    <div className="flex flex-col gap-1 rounded-2xl border border-black/10 p-4 dark:border-white/15">
-      <span className="font-semibold">{company.name}</span>
-      <span className="text-sm text-zinc-600 dark:text-zinc-400">
-        {[
-          `${flag(company.country)} ${[company.city, countryName(company.country, locale)].filter(Boolean).join(", ")}`,
-          company.sector.label,
-          company.website_domain,
-        ]
-          .filter(Boolean)
-          .join(" · ")}
-      </span>
-    </div>
-  );
-
-  if (info.member) {
-    return (
-      <Page title={t("alreadyYours")}>
-        {summary}
-        <Link href="/onboarding" className={buttonClass("primary", "sm:self-start")}>
-          {t("toYourCompanies")}
-        </Link>
-      </Page>
-    );
-  }
-
-  if (info.claimed) {
-    return (
-      <Page title={t("takenTitle")} text={t("takenText")}>
-        {summary}
-      </Page>
-    );
-  }
-
-  if (sent || info.pending) {
-    return (
-      <Page title={t("pendingTitle")} text={t("pendingText", { email: user?.email ?? "" })}>
-        {summary}
-      </Page>
-    );
-  }
-
   return (
-    <Page title={t("title", { name: company.name })} text={t("intro")}>
-      {summary}
+    <ClaimPage title={t("title", { name: info.company.name })} text={t("intro")}>
+      <CompanySummary company={info.company} />
       {formError && <Alert tone="error">{formError}</Alert>}
       {fieldError("company") && <Alert tone="error">{fieldError("company")}</Alert>}
 
@@ -125,45 +81,45 @@ function ClaimContent() {
           noValidate
           onSubmit={(event) => {
             event.preventDefault();
-            claim(String(new FormData(event.currentTarget).get("message") ?? ""));
+            const form = new FormData(event.currentTarget);
+            const value = (name: string) => String(form.get(name) ?? "").trim();
+            claim({
+              first_name: value("first_name"),
+              last_name: value("last_name"),
+              message: value("message"),
+              ...(value("company_email") ? { company_email: value("company_email") } : {}),
+            });
           }}
         >
           <p className="text-sm text-zinc-600 dark:text-zinc-400">{t("reviewText")}</p>
-          <TextareaField
-            label={t("messageLabel")}
-            name="message"
-            hint={t("messageHint")}
-            required
-            minLength={20}
-            maxLength={2000}
-            className="[&_textarea]:min-h-32"
-            error={fieldError("message")}
+          <ClaimantFields fieldError={fieldError} />
+          <Field
+            label={t("companyEmailLabel")}
+            name="company_email"
+            type="email"
+            autoComplete="work email"
+            maxLength={255}
+            hint={t("companyEmailHint")}
+            error={fieldError("company_email")}
           />
           <Button type="submit" loading={pending} className="sm:self-start">
             {t("reviewAction")}
           </Button>
         </form>
       )}
-    </Page>
-  );
-}
 
-function Page({
-  title,
-  text,
-  children,
-}: {
-  title: string;
-  text?: string;
-  children?: React.ReactNode;
-}) {
-  return (
-    <section className="mx-auto flex w-full max-w-xl flex-col gap-6 px-4 py-8 sm:px-6 sm:py-12">
-      <div className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h1>
-        {text && <p className="text-zinc-600 dark:text-zinc-400">{text}</p>}
-      </div>
-      {children}
-    </section>
+      {!info.instant && (
+        <div className="flex flex-col gap-1 rounded-2xl bg-zinc-100 p-4 text-sm dark:bg-zinc-900">
+          <span className="font-medium">{t("noDomainTitle")}</span>
+          <span className="text-zinc-600 dark:text-zinc-400">{t("noDomainText")}</span>
+          <Link
+            href={`/claim/${encodeURIComponent(slug)}/documents`}
+            className="mt-1 font-medium underline underline-offset-4"
+          >
+            {t("noDomainAction")}
+          </Link>
+        </div>
+      )}
+    </ClaimPage>
   );
 }

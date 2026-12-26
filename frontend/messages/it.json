@@ -262,7 +262,7 @@
     "intro": "Questo profilo è stato creato da informazioni pubbliche. Una volta tuo, potrai correggere i dati, aggiungere un logo e pubblicare i tuoi prodotti, gratuitamente.",
     "instantText": "La tua email {email} appartiene al dominio dell’azienda, quindi puoi prendere subito in gestione il profilo.",
     "instantAction": "Rivendica questa azienda",
-    "reviewText": "Indicaci il tuo ruolo per confermare che rappresenti questa azienda. Suggerimento: con un’email di lavoro sul dominio dell’azienda ottieni l’accesso immediatamente.",
+    "reviewText": "Dicci chi sei e il tuo ruolo, così possiamo confermare che rappresenti questa azienda. Suggerimento: con un’email di lavoro sul dominio dell’azienda, l’accesso è immediato.",
     "messageLabel": "Il tuo ruolo in azienda",
     "messageHint": "Ad esempio la tua posizione e come possiamo verificarla (numero di telefono aziendale, registro delle imprese…).",
     "reviewAction": "Invia richiesta",
@@ -276,7 +276,35 @@
     "searchLabel": "Nome dell’azienda o sito web",
     "searchPlaceholder": "es. Hanbit Electronics o hanbit.co.kr",
     "noResults": "Nessuna azienda da rivendicare trovata. Puoi creare un nuovo profilo qui sotto.",
-    "claimShort": "Rivendica"
+    "claimShort": "Rivendica",
+    "firstName": "Nome",
+    "lastName": "Cognome",
+    "companyEmailLabel": "Email aziendale (facoltativa)",
+    "companyEmailHint": "Il tuo indirizzo di lavoro in azienda. Possiamo inviargli un link di conferma: appena lo apri, il profilo è tuo.",
+    "noDomainTitle": "Nessun sito o email aziendale?",
+    "noDomainText": "Le piccole imprese senza un dominio proprio possono verificarsi con i documenti di registrazione.",
+    "noDomainAction": "Verifica con documenti",
+    "documents": {
+      "pageTitle": "Rivendica con documenti",
+      "title": "Rivendica {name} con documenti",
+      "intro": "Per le imprese senza dominio proprio né email aziendale. Inviaci una visura camerale rilasciata dalla tua camera di commercio e un documento d’identità. Li controlliamo a mano e ti scriviamo l’esito.",
+      "vatNumber": "Partita IVA",
+      "vatNumberHint": "Come sulla visura, es. IT12345678901.",
+      "registrationNumber": "Numero di registrazione",
+      "registrationNumberHint": "Il numero dell’azienda nel registro delle imprese (REA).",
+      "registrationDocument": "Visura camerale",
+      "registrationDocumentHint": "Una visura della camera di commercio con partita IVA e numero di registrazione. PDF, JPG, PNG o WebP, fino a 10 MB.",
+      "idDocument": "Documento d’identità",
+      "idDocumentHint": "Passaporto, carta d’identità o patente di chi rivendica. PDF, JPG, PNG o WebP, fino a 10 MB.",
+      "privacy": "Solo il nostro team di verifica vede questi documenti. Vengono eliminati 30 giorni dopo la nostra decisione.",
+      "tooBig": "Questo file supera i 10 MB.",
+      "submit": "Invia per la verifica",
+      "back": "Torna al modulo"
+    },
+    "confirmEmail": {
+      "title": "Conferma l’email aziendale",
+      "invalid": "Questo link non è valido o è scaduto (i link valgono 7 giorni). Chiedi a chi ha rivendicato l’azienda di contattarci per riceverne uno nuovo."
+    }
   },
   "Directory": {
     "title": "Elenco aziende",

@@ -159,6 +159,11 @@ return [
     'url' => 'Format pola :attribute jest nieprawidłowy.',
     'uuid' => 'Pole :attribute musi być poprawnym identyfikatorem UUID.',
     'attributes' => [
+        'company_email' => 'e-mail służbowy',
+        'vat_number' => 'numer VAT',
+        'registration_number' => 'numer rejestrowy',
+        'registration_document' => 'dokument rejestrowy',
+        'id_document' => 'dokument tożsamości',
         'address' => 'adres',
         'affiliate_url' => 'adres URL partnera',
         'age' => 'wiek',

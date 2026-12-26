@@ -262,7 +262,7 @@
     "intro": "Dieses Profil wurde aus öffentlichen Informationen erstellt. Sobald es Ihnen gehört, können Sie die Angaben korrigieren, ein Logo hinzufügen und Ihre Produkte zeigen – kostenlos.",
     "instantText": "Ihre E-Mail-Adresse {email} gehört zur Domain des Unternehmens, daher können Sie das Profil sofort übernehmen.",
     "instantAction": "Dieses Unternehmen übernehmen",
-    "reviewText": "Nennen Sie uns Ihre Funktion, damit wir bestätigen können, dass Sie das Unternehmen vertreten. Tipp: Mit einer geschäftlichen E-Mail-Adresse auf der Domain des Unternehmens erhalten Sie sofort Zugriff.",
+    "reviewText": "Sagen Sie uns, wer Sie sind und welche Funktion Sie haben, damit wir bestätigen können, dass Sie das Unternehmen vertreten. Tipp: Mit einer geschäftlichen E-Mail-Adresse auf der Domain des Unternehmens erhalten Sie sofort Zugriff.",
     "messageLabel": "Ihre Funktion im Unternehmen",
     "messageHint": "Zum Beispiel Ihre Position und wie wir sie prüfen können (Firmentelefonnummer, Handelsregistereintrag …).",
     "reviewAction": "Anfrage senden",
@@ -276,7 +276,35 @@
     "searchLabel": "Firmenname oder Website",
     "searchPlaceholder": "z. B. Hanbit Electronics oder hanbit.co.kr",
     "noResults": "Kein offenes Unternehmensprofil gefunden. Sie können unten ein neues Profil anlegen.",
-    "claimShort": "Übernehmen"
+    "claimShort": "Übernehmen",
+    "firstName": "Vorname",
+    "lastName": "Nachname",
+    "companyEmailLabel": "Geschäftliche E-Mail (optional)",
+    "companyEmailHint": "Ihre Adresse im Unternehmen. Wir können ihr einen Bestätigungslink senden: Sobald Sie ihn öffnen, gehört das Profil Ihnen.",
+    "noDomainTitle": "Keine eigene Website oder geschäftliche E-Mail?",
+    "noDomainText": "Kleine Unternehmen ohne eigene Domain können sich stattdessen mit ihren Registerunterlagen verifizieren.",
+    "noDomainAction": "Mit Dokumenten verifizieren",
+    "documents": {
+      "pageTitle": "Mit Dokumenten beanspruchen",
+      "title": "{name} mit Dokumenten beanspruchen",
+      "intro": "Für Unternehmen ohne eigene Domain oder geschäftliche E-Mail. Senden Sie uns einen Auszug aus dem Handelsregister, ausgestellt von Ihrer örtlichen Handelskammer, und ein Ausweisdokument. Wir prüfen beides von Hand und teilen Ihnen das Ergebnis per E-Mail mit.",
+      "vatNumber": "USt-IdNr.",
+      "vatNumberHint": "Wie auf dem Registerauszug, z. B. DE123456789.",
+      "registrationNumber": "Registernummer",
+      "registrationNumberHint": "Die Nummer des Unternehmens im Handelsregister.",
+      "registrationDocument": "Registerauszug des Unternehmens",
+      "registrationDocumentHint": "Ein Auszug der Handelskammer mit USt-IdNr. und Registernummer. PDF, JPG, PNG oder WebP, bis 10 MB.",
+      "idDocument": "Ausweisdokument",
+      "idDocumentHint": "Reisepass, Personalausweis oder Führerschein der Person, die das Profil beansprucht. PDF, JPG, PNG oder WebP, bis 10 MB.",
+      "privacy": "Nur unser Prüfteam sieht diese Dokumente. Sie werden 30 Tage nach unserer Entscheidung gelöscht.",
+      "tooBig": "Diese Datei ist größer als 10 MB.",
+      "submit": "Zur Prüfung senden",
+      "back": "Zurück zum Formular"
+    },
+    "confirmEmail": {
+      "title": "Geschäftliche E-Mail bestätigen",
+      "invalid": "Dieser Link ist ungültig oder abgelaufen (Links gelten 7 Tage). Bitten Sie die Person, die das Unternehmen beansprucht hat, uns für einen neuen Link zu kontaktieren."
+    }
   },
   "Directory": {
     "title": "Unternehmensverzeichnis",

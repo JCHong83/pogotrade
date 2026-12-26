@@ -71,7 +71,15 @@ class AccountService
                     'company' => $c->company?->name,
                     'method' => $c->method->value,
                     'status' => $c->status->value,
-                    'message' => $c->message,
+                    'first_name' => $c->first_name,
+                    'last_name' => $c->last_name,
+                    'role' => $c->message,
+                    'company_email' => $c->company_email,
+                    'company_email_confirmed_at' => $c->company_email_verified_at?->toIso8601String(),
+                    'vat_number' => $c->vat_number,
+                    'registration_number' => $c->registration_number,
+                    // The files themselves are not copied here: they are deleted 30 days after the decision.
+                    'documents_sent' => $c->hasDocuments(),
                     'requested_at' => $c->created_at?->toIso8601String(),
                 ])->all(),
             'invitations_received' => CompanyInvitation::where('email', $user->email)->with('company:id,name')->get()
@@ -187,6 +195,7 @@ class AccountService
             }
 
             CompanyInvitation::where('email', $user->email)->delete();
+            CompanyClaim::deleteFilesOf(CompanyClaim::where('user_id', $user->id));
             DB::table('sessions')->where('user_id', $user->id)->delete();
             DB::table('password_reset_tokens')->where('email', $user->email)->delete();
             // Failed jobs that mention the user are pruned after 30 days (routes/console.php).

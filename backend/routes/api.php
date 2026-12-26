@@ -99,11 +99,18 @@ Route::prefix('v1')->group(function () {
         Route::get('/conversations/{conversation}/attachments/{attachment}', [ConversationController::class, 'attachment']);
     });
 
+    // The link sent to a claimant's company email: opened by whoever reads that inbox,
+    // so no account is needed (the link is signed).
+    Route::get('/claim-emails/{claim}/confirm', [ClaimController::class, 'confirmEmail'])
+        ->middleware(['signed:relative', 'throttle:10,1,confirm-claim-email'])
+        ->name('claim.confirm-email');
+
     // Taking over an imported company profile (verified email required)
     Route::middleware(['auth:sanctum', 'verified'])->prefix('claims')->group(function () {
         Route::get('/search', [ClaimController::class, 'search'])->middleware('throttle:60,1,claim-search');
         Route::get('/{slug}', [ClaimController::class, 'show']);
         Route::post('/{slug}', [ClaimController::class, 'store'])->middleware('throttle:5,1,claim');
+        Route::post('/{slug}/documents', [ClaimController::class, 'storeWithDocuments'])->middleware('throttle:5,1,claim');
     });
 
     // Invitations to join a company's team, for the person invited (verified email required)

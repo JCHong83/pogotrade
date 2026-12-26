@@ -262,7 +262,7 @@
     "intro": "This profile was created from public information. Once it’s yours, you can correct the details, add a logo and list your products, for free.",
     "instantText": "Your email {email} is on this company’s own domain, so you can take over the profile right away.",
     "instantAction": "Claim this company",
-    "reviewText": "Tell us your role so we can confirm you represent this company. Tip: with a work email on the company’s own domain, you get access instantly.",
+    "reviewText": "Tell us who you are and your role, so we can confirm you represent this company. Tip: with a work email on the company’s own domain, you get access instantly.",
     "messageLabel": "Your role at the company",
     "messageHint": "For example your job title, and how we can check it (company phone number, registry entry…).",
     "reviewAction": "Send request",
@@ -276,7 +276,35 @@
     "searchLabel": "Company name or website",
     "searchPlaceholder": "e.g. Hanbit Electronics or hanbit.co.kr",
     "noResults": "No unclaimed company found. You can create a new profile below.",
-    "claimShort": "Claim"
+    "claimShort": "Claim",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "companyEmailLabel": "Company email (optional)",
+    "companyEmailHint": "Your work address at the company. We can send it a confirmation link: once you open it, the profile is yours.",
+    "noDomainTitle": "No company website or company email?",
+    "noDomainText": "Small businesses without their own domain can verify with their registration documents instead.",
+    "noDomainAction": "Verify with documents",
+    "documents": {
+      "pageTitle": "Claim with documents",
+      "title": "Claim {name} with documents",
+      "intro": "For businesses without their own domain or company email. Send us an extract from the company register, issued by your local chamber of commerce, and an identity document. We check them by hand and email you the outcome.",
+      "vatNumber": "VAT number",
+      "vatNumberHint": "As on the registration document, e.g. DE123456789.",
+      "registrationNumber": "Registration number",
+      "registrationNumberHint": "The company’s number in the commercial register.",
+      "registrationDocument": "Company registration document",
+      "registrationDocumentHint": "An extract from the chamber of commerce showing the VAT and registration numbers. PDF, JPG, PNG or WebP, up to 10 MB.",
+      "idDocument": "Identity document",
+      "idDocumentHint": "Passport, ID card or driving licence of the person claiming. PDF, JPG, PNG or WebP, up to 10 MB.",
+      "privacy": "Only our review team sees these documents. They are deleted 30 days after we decide on your request.",
+      "tooBig": "This file is larger than 10 MB.",
+      "submit": "Send for review",
+      "back": "Back to the claim form"
+    },
+    "confirmEmail": {
+      "title": "Confirm the company email",
+      "invalid": "This link is invalid or has expired (links work for 7 days). Ask the person who claimed the company to contact us for a new one."
+    }
   },
   "Directory": {
     "title": "Company directory",

@@ -262,7 +262,7 @@
     "intro": "Este perfil foi criado a partir de informação pública. Quando for seu, pode corrigir os dados, adicionar um logótipo e mostrar os seus produtos, gratuitamente.",
     "instantText": "O seu e-mail {email} pertence ao domínio da empresa, por isso pode assumir o perfil de imediato.",
     "instantAction": "Reivindicar esta empresa",
-    "reviewText": "Indique-nos a sua função para confirmarmos que representa esta empresa. Dica: com um e-mail profissional no domínio da empresa, obtém acesso imediato.",
+    "reviewText": "Diga-nos quem é e qual é o seu cargo, para confirmarmos que representa esta empresa. Dica: com um email de trabalho no domínio da empresa, tem acesso imediato.",
     "messageLabel": "A sua função na empresa",
     "messageHint": "Por exemplo, o seu cargo e como o podemos verificar (telefone da empresa, registo comercial…).",
     "reviewAction": "Enviar pedido",
@@ -276,7 +276,35 @@
     "searchLabel": "Nome da empresa ou website",
     "searchPlaceholder": "ex. Hanbit Electronics ou hanbit.co.kr",
     "noResults": "Não foi encontrada nenhuma empresa por reivindicar. Pode criar um novo perfil abaixo.",
-    "claimShort": "Reivindicar"
+    "claimShort": "Reivindicar",
+    "firstName": "Nome próprio",
+    "lastName": "Apelido",
+    "companyEmailLabel": "Email da empresa (opcional)",
+    "companyEmailHint": "O seu endereço de trabalho na empresa. Podemos enviar-lhe um link de confirmação: assim que o abrir, o perfil é seu.",
+    "noDomainTitle": "Sem site ou email da empresa?",
+    "noDomainText": "As pequenas empresas sem domínio próprio podem verificar-se com os seus documentos de registo.",
+    "noDomainAction": "Verificar com documentos",
+    "documents": {
+      "pageTitle": "Reivindicar com documentos",
+      "title": "Reivindicar {name} com documentos",
+      "intro": "Para empresas sem domínio próprio nem email da empresa. Envie-nos uma certidão do registo comercial, emitida pela sua câmara de comércio local, e um documento de identificação. Verificamo-los manualmente e enviamos-lhe o resultado.",
+      "vatNumber": "Número de IVA",
+      "vatNumberHint": "Como na certidão, p. ex. PT123456789.",
+      "registrationNumber": "Número de registo",
+      "registrationNumberHint": "O número da empresa no registo comercial.",
+      "registrationDocument": "Certidão de registo da empresa",
+      "registrationDocumentHint": "Uma certidão da câmara de comércio com o número de IVA e o número de registo. PDF, JPG, PNG ou WebP, até 10 MB.",
+      "idDocument": "Documento de identificação",
+      "idDocumentHint": "Passaporte, cartão de cidadão ou carta de condução de quem reivindica. PDF, JPG, PNG ou WebP, até 10 MB.",
+      "privacy": "Só a nossa equipa de verificação vê estes documentos. São eliminados 30 dias depois da nossa decisão.",
+      "tooBig": "Este ficheiro tem mais de 10 MB.",
+      "submit": "Enviar para verificação",
+      "back": "Voltar ao formulário"
+    },
+    "confirmEmail": {
+      "title": "Confirmar o email da empresa",
+      "invalid": "Este link é inválido ou expirou (os links valem 7 dias). Peça a quem reivindicou a empresa que nos contacte para receber um novo."
+    }
   },
   "Directory": {
     "title": "Diretório de empresas",

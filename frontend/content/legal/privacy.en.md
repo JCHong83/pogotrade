@@ -79,7 +79,8 @@ From the registers we take limited companies only, never sole traders, and no na
 
 ### 2.7 Requests and reports to us
 
-- **Claims:** a request to take over a company profile, with an optional message, as part of the contract.
+- **Claims:** a request to take over a company profile, as part of the contract: your first and last name, your role at the company and, optionally, a company email address we may send a confirmation link to.
+  - **Claims with documents:** for companies without their own domain, also the company's VAT and registration numbers, a company registration document and an identity document. Only our review team can open the documents; we use them only to confirm that you can act for the company. [confirm whether national ID numbers need extra handling per jurisdiction]
 - **Removal requests:** name, email address, relationship to the company and reason. Removal requests can come from people without an account. We use this data only to confirm, review and answer the request.
   - **Basis:** our legal obligation to handle objections and erasure requests (Art. 6(1)(c), Art. 17 and 21 GDPR; PIPA Art. 36 and 37).
 - **Reports of misuse:** a company can report a conversation. We store the reason (spam, fraud, abuse, other), the details given and our decision, and our staff can then read the reported conversation.
@@ -190,7 +191,8 @@ If you don't want your data transferred abroad, you can delete your account or t
 | Password-reset links                                            | 60 minutes; deleted daily                                                                                                                                                                       |
 | Team invitations                                                | Accepted, withdrawn or expired (14 days)                                                                                                                                                        |
 | Removal requests                                                | Unconfirmed: 14 days. Decided: the requester's name, email address and reason are deleted 12 months after the decision; the company name, outcome and date are kept as proof                    |
-| Claim requests                                                  | The message is deleted 12 months after the decision                                                                                                                                             |
+| Claim requests                                                  | Name, role, company email, VAT and registration numbers are deleted 12 months after the decision                                                                                                |
+| Claim documents (registration document and identity document)   | 30 days after the decision on the claim, or when you delete your account                                                                                                                        |
 | Reports of misuse                                               | The details and the decision note are deleted 24 months after the report was closed                                                                                                             |
 | Billing records                                                 | 10 years, as tax and commercial law require [confirm per jurisdiction]                                                                                                                          |
 | Logs and error reports                                          | 30 days                                                                                                                                                                                         |

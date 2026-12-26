@@ -159,6 +159,11 @@ return [
     'url' => ':Attribute moet een geldige URL zijn.',
     'uuid' => ':Attribute moet een geldige UUID zijn.',
     'attributes' => [
+        'company_email' => 'zakelijk e-mailadres',
+        'vat_number' => 'btw-nummer',
+        'registration_number' => 'KvK-nummer',
+        'registration_document' => 'uittreksel',
+        'id_document' => 'identiteitsbewijs',
         'address' => 'adres',
         'affiliate_url' => 'partner-URL',
         'age' => 'leeftijd',

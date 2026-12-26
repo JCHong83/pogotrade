@@ -28,4 +28,15 @@ return [
     // Requests waiting for review a user may have open at once.
     'max_pending_per_user' => 5,
 
+    // Claims by documents: a registry extract and an identity document. Private disk,
+    // only the admin panel can open them; deleted after the decision (config/retention.php).
+    'documents' => [
+        'disk' => env('CLAIM_DOCUMENTS_DISK', 'local'),
+        'max_kb' => 10240,
+        'mimes' => ['pdf', 'jpg', 'jpeg', 'png', 'webp'],
+    ],
+
+    // How long the link sent to a claimant's company email stays valid.
+    'company_email_link_days' => 7,
+
 ];

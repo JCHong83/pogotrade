@@ -22,9 +22,10 @@ class ReviewClaims extends Command
         if (! $this->argument('claim')) {
             $pending = CompanyClaim::with(['company', 'user'])->where('status', ClaimStatus::Pending)->oldest()->get();
             $this->table(
-                ['Id', 'Company', 'Website', 'Claimant', 'Message', 'Sent'],
+                ['Id', 'Company', 'Website', 'Claimant', 'Method', 'Company email', 'Role', 'Sent'],
                 $pending->map(fn (CompanyClaim $c) => [
-                    $c->id, $c->company->name, $c->company->website_domain, $c->user->email,
+                    $c->id, $c->company->name, $c->company->website_domain,
+                    trim($c->claimantName().' <'.$c->user->email.'>'), $c->method->value, $c->company_email,
                     str($c->message)->limit(60), $c->created_at?->diffForHumans(),
                 ]),
             );

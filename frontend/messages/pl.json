@@ -262,7 +262,7 @@
     "intro": "Ten profil utworzono na podstawie publicznie dostępnych informacji. Gdy stanie się Twój, możesz poprawić dane, dodać logo i zaprezentować swoje produkty – bezpłatnie.",
     "instantText": "Twój adres {email} należy do domeny firmy, więc możesz od razu przejąć profil.",
     "instantAction": "Przejmij profil tej firmy",
-    "reviewText": "Podaj swoje stanowisko, abyśmy mogli potwierdzić, że reprezentujesz tę firmę. Wskazówka: ze służbowym adresem e-mail w domenie firmy dostęp otrzymasz od razu.",
+    "reviewText": "Powiedz nam, kim jesteś i jakie stanowisko zajmujesz, abyśmy mogli potwierdzić, że reprezentujesz tę firmę. Wskazówka: z adresem służbowym w domenie firmy dostęp otrzymasz od razu.",
     "messageLabel": "Twoje stanowisko w firmie",
     "messageHint": "Na przykład nazwa stanowiska i sposób jej weryfikacji (numer telefonu firmy, wpis w KRS…).",
     "reviewAction": "Wyślij prośbę",
@@ -276,7 +276,35 @@
     "searchLabel": "Nazwa firmy lub strona internetowa",
     "searchPlaceholder": "np. Hanbit Electronics lub hanbit.co.kr",
     "noResults": "Nie znaleziono firmy do przejęcia. Poniżej możesz utworzyć nowy profil.",
-    "claimShort": "Przejmij"
+    "claimShort": "Przejmij",
+    "firstName": "Imię",
+    "lastName": "Nazwisko",
+    "companyEmailLabel": "E-mail służbowy (opcjonalnie)",
+    "companyEmailHint": "Twój adres w firmie. Możemy wysłać na niego link potwierdzający: gdy go otworzysz, profil będzie Twój.",
+    "noDomainTitle": "Brak strony firmowej lub e-maila służbowego?",
+    "noDomainText": "Małe firmy bez własnej domeny mogą zweryfikować się dokumentami rejestrowymi.",
+    "noDomainAction": "Zweryfikuj dokumentami",
+    "documents": {
+      "pageTitle": "Przejęcie z dokumentami",
+      "title": "Przejmij {name} z dokumentami",
+      "intro": "Dla firm bez własnej domeny i e-maila służbowego. Wyślij nam odpis z rejestru firm wydany przez lokalną izbę gospodarczą oraz dokument tożsamości. Sprawdzimy je ręcznie i prześlemy wynik e-mailem.",
+      "vatNumber": "Numer VAT",
+      "vatNumberHint": "Jak w dokumencie rejestrowym, np. PL1234567890.",
+      "registrationNumber": "Numer rejestrowy",
+      "registrationNumberHint": "Numer firmy w rejestrze (np. KRS).",
+      "registrationDocument": "Dokument rejestrowy firmy",
+      "registrationDocumentHint": "Odpis z izby gospodarczej z numerem VAT i numerem rejestrowym. PDF, JPG, PNG lub WebP, do 10 MB.",
+      "idDocument": "Dokument tożsamości",
+      "idDocumentHint": "Paszport, dowód osobisty lub prawo jazdy osoby przejmującej profil. PDF, JPG, PNG lub WebP, do 10 MB.",
+      "privacy": "Te dokumenty widzi tylko nasz zespół weryfikacji. Usuwamy je 30 dni po podjęciu decyzji.",
+      "tooBig": "Ten plik jest większy niż 10 MB.",
+      "submit": "Wyślij do weryfikacji",
+      "back": "Wróć do formularza"
+    },
+    "confirmEmail": {
+      "title": "Potwierdź e-mail służbowy",
+      "invalid": "Ten link jest nieprawidłowy lub wygasł (linki działają 7 dni). Poproś osobę, która przejęła firmę, aby skontaktowała się z nami po nowy."
+    }
   },
   "Directory": {
     "title": "Katalog firm",

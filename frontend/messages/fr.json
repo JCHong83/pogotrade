@@ -262,7 +262,7 @@
     "intro": "Ce profil a été créé à partir d’informations publiques. Une fois qu’il est à vous, vous pouvez corriger les informations, ajouter un logo et présenter vos produits, gratuitement.",
     "instantText": "Votre e-mail {email} est sur le domaine de l’entreprise : vous pouvez reprendre le profil immédiatement.",
     "instantAction": "Revendiquer cette entreprise",
-    "reviewText": "Indiquez-nous votre fonction afin que nous puissions confirmer que vous représentez cette entreprise. Astuce : avec un e-mail professionnel sur le domaine de l’entreprise, l’accès est immédiat.",
+    "reviewText": "Dites-nous qui vous êtes et quel est votre rôle, pour que nous puissions confirmer que vous représentez cette entreprise. Astuce : avec une adresse professionnelle sur le domaine de l’entreprise, l’accès est immédiat.",
     "messageLabel": "Votre fonction dans l’entreprise",
     "messageHint": "Par exemple votre poste, et comment nous pouvons le vérifier (numéro de téléphone de l’entreprise, registre du commerce…).",
     "reviewAction": "Envoyer la demande",
@@ -276,7 +276,35 @@
     "searchLabel": "Nom de l’entreprise ou site web",
     "searchPlaceholder": "ex. Hanbit Electronics ou hanbit.co.kr",
     "noResults": "Aucune entreprise à revendiquer trouvée. Vous pouvez créer un nouveau profil ci-dessous.",
-    "claimShort": "Revendiquer"
+    "claimShort": "Revendiquer",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "companyEmailLabel": "E-mail professionnel (facultatif)",
+    "companyEmailHint": "Votre adresse au sein de l’entreprise. Nous pouvons y envoyer un lien de confirmation : dès que vous l’ouvrez, le profil est à vous.",
+    "noDomainTitle": "Pas de site web ni d’e-mail d’entreprise ?",
+    "noDomainText": "Les petites entreprises sans domaine propre peuvent se faire vérifier avec leurs documents d’immatriculation.",
+    "noDomainAction": "Vérifier avec des documents",
+    "documents": {
+      "pageTitle": "Revendiquer avec des documents",
+      "title": "Revendiquer {name} avec des documents",
+      "intro": "Pour les entreprises sans domaine ni e-mail professionnel. Envoyez-nous un extrait d’immatriculation délivré par votre chambre de commerce locale, et une pièce d’identité. Nous les vérifions à la main et vous écrivons le résultat.",
+      "vatNumber": "Numéro de TVA",
+      "vatNumberHint": "Tel qu’il figure sur l’extrait, p. ex. FR12345678901.",
+      "registrationNumber": "Numéro d’immatriculation",
+      "registrationNumberHint": "Le numéro de l’entreprise au registre du commerce.",
+      "registrationDocument": "Extrait d’immatriculation",
+      "registrationDocumentHint": "Un extrait de la chambre de commerce avec le numéro de TVA et le numéro d’immatriculation. PDF, JPG, PNG ou WebP, 10 Mo max.",
+      "idDocument": "Pièce d’identité",
+      "idDocumentHint": "Passeport, carte d’identité ou permis de conduire de la personne qui revendique. PDF, JPG, PNG ou WebP, 10 Mo max.",
+      "privacy": "Seule notre équipe de vérification voit ces documents. Ils sont supprimés 30 jours après notre décision.",
+      "tooBig": "Ce fichier dépasse 10 Mo.",
+      "submit": "Envoyer pour vérification",
+      "back": "Retour au formulaire"
+    },
+    "confirmEmail": {
+      "title": "Confirmer l’e-mail professionnel",
+      "invalid": "Ce lien est invalide ou a expiré (les liens sont valables 7 jours). Demandez à la personne qui a revendiqué l’entreprise de nous contacter pour en obtenir un nouveau."
+    }
   },
   "Directory": {
     "title": "Annuaire des entreprises",

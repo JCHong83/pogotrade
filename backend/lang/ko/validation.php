@@ -159,6 +159,11 @@ return [
     'url' => ':attribute은(는) 형식은 올바르지 않습니다.',
     'uuid' => ':attribute은(는) 유효한UUID여야합니다.',
     'attributes' => [
+        'company_email' => '회사 이메일',
+        'vat_number' => '부가가치세 번호',
+        'registration_number' => '사업자 등록번호',
+        'registration_document' => '사업자 등록 서류',
+        'id_document' => '신분증',
         'address' => '주소',
         'affiliate_url' => '제휴 URL',
         'age' => '나이',
