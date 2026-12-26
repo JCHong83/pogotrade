@@ -26,7 +26,7 @@ const ROWS = [
 
 export function PricingTable({ plans }: { plans: Plans }) {
   const t = useTranslations("Pricing");
-  const [interval, setInterval] = useState<BillingInterval>("year");
+  const [interval, setInterval] = useState<BillingInterval>("month");
 
   return (
     <div className="flex flex-col gap-5">

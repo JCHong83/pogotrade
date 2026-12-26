@@ -165,7 +165,7 @@ function Upgrade({ billing, plans }: { billing: Billing; plans: Plans }) {
   const locale = useLocale();
   const requested = useSearchParams().get("interval");
   const [interval, setInterval] = useState<BillingInterval>(
-    requested === "month" ? "month" : "year",
+    requested === "year" ? "year" : "month",
   );
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
