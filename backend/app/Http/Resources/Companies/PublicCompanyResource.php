@@ -26,9 +26,10 @@ class PublicCompanyResource extends JsonResource
             'founded_year' => $this->founded_year,
             'website' => $this->website,
             'city' => $this->city,
-            // Email and phone are fetched on demand (contact-details), not printed in the page.
-            'address' => $this->showsContactDetails() ? $this->address : null,
+            // Contact details are fetched on demand (contact-details), not printed in the page:
+            // email and phone for everyone, the address and contact people for Pro members.
             'has_contact_details' => $this->showsContactDetails() && ($this->email || $this->phone),
+            'has_pro_contact_details' => $this->hasProContactDetails(),
             'logo' => app(ImageStore::class)->urls($this->logo_path, 'logo'),
             'verified' => $this->verified_at !== null,
             // Imported from public sources and not yet taken over by the company.

@@ -3,6 +3,7 @@
 namespace App\Plans;
 
 use App\Models\Company;
+use App\Models\User;
 
 /**
  * A company's plan and what it allows (config/plans.php). A company is on a
@@ -30,6 +31,13 @@ final class Plan
         }
 
         return self::named((string) config('plans.default'));
+    }
+
+    /** Whether one of the user's companies (not suspended) has a plan allowing the feature. */
+    public static function memberAllows(?User $user, string $feature): bool
+    {
+        return $user !== null && $user->companies()->whereNull('suspended_at')->get()
+            ->contains(fn (Company $company) => self::for($company)->allows($feature));
     }
 
     public static function named(string $key): self

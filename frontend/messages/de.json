@@ -230,8 +230,16 @@
       "delete": "Produkt löschen",
       "confirmDelete": "Dieses Produkt löschen? Das kann nicht rückgängig gemacht werden."
     },
-    "contactVisibility": "Ihre Adresse wird im öffentlichen Profil angezeigt. E-Mail und Telefon erscheinen, wenn Besucher sie anfordern – sofern Sie es unten erlauben.",
-    "showContact": "E-Mail und Telefon im öffentlichen Profil anzeigen",
+    "contactVisibility": "Besucher können Ihre E-Mail-Adresse und Telefonnummer abrufen, wenn Sie es unten erlauben. Mitglieder von Unternehmen mit Pro sehen außerdem Ihre Adresse (wenn Sie es erlauben) und die Ansprechpersonen, die Sie angeben.",
+    "showContact": "E-Mail, Telefon und Adresse im öffentlichen Profil anzeigen",
+    "contactPeople": {
+      "title": "Ansprechpersonen",
+      "hint": "Führungskräfte oder Mitarbeitende, die Käufer und Partner direkt kontaktieren können, bis zu 5. Nur für Mitglieder von Unternehmen mit Pro sichtbar. Geben Sie nur Personen an, die zugestimmt haben.",
+      "name": "Name",
+      "role": "Funktion",
+      "add": "Person hinzufügen",
+      "remove": "Diese Person entfernen"
+    },
     "backToDashboard": "Dashboard"
   },
   "Company": {
@@ -250,8 +258,10 @@
     "sendMessage": "Nachricht senden",
     "sendMessageHint": "Ihre Nachricht geht an das Team des Unternehmens auf Sogdan.",
     "contactUnclaimed": "Dieses Unternehmen ist noch nicht auf Sogdan. Kontaktieren Sie es direkt über die Angaben unten, die von seiner öffentlichen Website stammen.",
-    "showContact": "E-Mail und Telefon anzeigen",
+    "showContact": "Kontaktdaten anzeigen",
     "showContactError": "Die Kontaktdaten konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "contactPeople": "Ansprechpersonen",
+    "contactLocked": "Mitglieder von Unternehmen mit Pro sehen auch die Adresse und die Ansprechpersonen. <link>Pro ansehen</link>",
     "contactUnclaimedNone": "Dieses Unternehmen ist noch nicht auf Sogdan, und es wurden keine öffentlichen Kontaktdaten gefunden.",
     "sourceLabel": "Quelle dieses Profils:",
     "whyListed": "Warum ist dieses Unternehmen gelistet?",
@@ -602,7 +612,8 @@
       "requests": "{count} neue Kontaktanfragen pro Tag",
       "translation": "Automatische Übersetzung in alle 12 Sprachen",
       "chatTranslation": "Übersetzer in Chat-Räumen, wenn beide Unternehmen Pro haben",
-      "ai": "KI-Suche: beschreiben, was Sie brauchen, und sich ergänzende Unternehmen finden"
+      "ai": "KI-Suche: beschreiben, was Sie brauchen, und sich ergänzende Unternehmen finden",
+      "contacts": "Adressen und Ansprechpersonen anderer Unternehmen"
     },
     "cta": {
       "free": "Kostenlos starten",

@@ -8,6 +8,8 @@ use Illuminate\Validation\Rule;
 /** Validation rules shared by creating and updating a company. */
 final class CompanyRules
 {
+    public const MAX_CONTACTS = 5;
+
     /** @return array<string, mixed> */
     public static function details(bool $creating): array
     {
@@ -25,6 +27,13 @@ final class CompanyRules
             'city' => ['nullable', 'string', 'max:120'],
             'address' => ['nullable', 'string', 'max:255'],
             'show_contact' => ['sometimes', 'boolean'],
+            // People in charge, shown to members of Pro companies.
+            'contacts' => ['sometimes', 'nullable', 'array', 'max:'.self::MAX_CONTACTS],
+            'contacts.*' => ['array:name,role,email,phone'],
+            'contacts.*.name' => ['required', 'string', 'min:2', 'max:120'],
+            'contacts.*.role' => ['nullable', 'string', 'max:120'],
+            'contacts.*.email' => ['nullable', 'required_without:contacts.*.phone', 'email', 'max:255'],
+            'contacts.*.phone' => ['nullable', 'required_without:contacts.*.email', 'string', 'max:64'],
         ];
     }
 

@@ -28,6 +28,7 @@ use Laravel\Scout\Searchable;
  * @property ?CompanySize $size
  * @property array<string, array<string, string>>|null $translation_status
  * @property array<string, array<string, string>>|null $translation_sources
+ * @property list<array{name: string, role: ?string, email: ?string, phone: ?string}>|null $contacts
  */
 class Company extends Model
 {
@@ -42,7 +43,7 @@ class Company extends Model
 
     protected $fillable = [
         'name', 'source_locale', 'country', 'sector', 'size', 'founded_year',
-        'website', 'email', 'phone', 'city', 'address', 'registration_number', 'show_contact',
+        'website', 'email', 'phone', 'city', 'address', 'contacts', 'registration_number', 'show_contact',
     ];
 
     /** @var array<string, mixed> */
@@ -56,6 +57,7 @@ class Company extends Model
             'imported_at' => 'datetime',
             'claimed_at' => 'datetime',
             'show_contact' => 'boolean',
+            'contacts' => 'array',
             'size' => CompanySize::class,
             'translation_status' => 'array',
             'translation_sources' => 'array',
@@ -126,6 +128,32 @@ class Company extends Model
     public function showsContactDetails(): bool
     {
         return ! $this->isClaimed() || $this->show_contact;
+    }
+
+    /**
+     * The street address, for members of Pro companies: only once the company
+     * has claimed its profile and chosen to show contact details. Addresses
+     * from imports (often a home address for small firms) are never shown.
+     */
+    public function showsAddress(): bool
+    {
+        return $this->isClaimed() && $this->show_contact && filled($this->address);
+    }
+
+    /**
+     * People in charge the company lists, for members of Pro companies.
+     *
+     * @return list<array{name: string, role: ?string, email: ?string, phone: ?string}>
+     */
+    public function contactPeople(): array
+    {
+        return $this->isClaimed() ? ($this->contacts ?? []) : [];
+    }
+
+    /** Whether contact details exist that only members of Pro companies see. */
+    public function hasProContactDetails(): bool
+    {
+        return $this->showsAddress() || $this->contactPeople() !== [];
     }
 
     /**

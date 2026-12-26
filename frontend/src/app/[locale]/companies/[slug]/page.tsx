@@ -86,7 +86,6 @@ async function CompanyProfile({ params }: PageProps<"/[locale]/companies/[slug]"
               "@type": "PostalAddress",
               addressCountry: company.country,
               ...(company.city ? { addressLocality: company.city } : {}),
-              ...(company.address ? { streetAddress: company.address } : {}),
             },
             ...(company.products.length
               ? {
@@ -188,17 +187,12 @@ async function CompanyProfile({ params }: PageProps<"/[locale]/companies/[slug]"
           </div>
         ) : (
           <p className="max-w-3xl text-sm text-zinc-600 dark:text-zinc-400">
-            {company.address || company.has_contact_details
-              ? t("contactUnclaimed")
-              : t("contactUnclaimedNone")}
+            {company.has_contact_details ? t("contactUnclaimed") : t("contactUnclaimedNone")}
           </p>
         )}
-        {company.address && (
-          <p className="max-w-3xl">
-            📍 {[company.address, company.city].filter(Boolean).join(", ")}
-          </p>
+        {(company.has_contact_details || company.has_pro_contact_details) && (
+          <RevealContact slug={company.slug} />
         )}
-        {company.has_contact_details && <RevealContact slug={company.slug} />}
       </section>
 
       <section className="flex flex-col gap-4">

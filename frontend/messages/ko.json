@@ -230,8 +230,16 @@
       "delete": "제품 삭제",
       "confirmDelete": "이 제품을 삭제할까요? 되돌릴 수 없습니다."
     },
-    "contactVisibility": "주소는 공개 프로필에 표시됩니다. 아래에서 허용하면 방문자가 요청할 때 이메일과 전화번호가 표시됩니다.",
-    "showContact": "공개 프로필에 이메일과 전화번호 표시",
+    "contactVisibility": "아래에서 허용하면 방문자가 이메일과 전화번호를 볼 수 있습니다. Pro 플랜 회사의 회원은 주소(허용한 경우)와 등록한 담당자도 볼 수 있습니다.",
+    "showContact": "공개 프로필에 이메일, 전화번호, 주소 표시",
+    "contactPeople": {
+      "title": "담당자",
+      "hint": "구매자와 파트너가 직접 연락할 수 있는 관리자나 직원을 최대 5명까지 등록하세요. Pro 플랜 회사의 회원에게만 표시됩니다. 동의한 사람만 등록하세요.",
+      "name": "이름",
+      "role": "직책",
+      "add": "담당자 추가",
+      "remove": "이 담당자 삭제"
+    },
     "backToDashboard": "대시보드"
   },
   "Company": {
@@ -250,8 +258,10 @@
     "sendMessage": "메시지 보내기",
     "sendMessageHint": "메시지는 Sogdan의 회사 담당자에게 전달됩니다.",
     "contactUnclaimed": "이 회사는 아직 Sogdan에 가입하지 않았습니다. 회사 웹사이트에 공개된 아래 정보로 직접 연락해 주세요.",
-    "showContact": "이메일 및 전화번호 보기",
+    "showContact": "연락처 보기",
     "showContactError": "연락처를 불러오지 못했습니다. 다시 시도해 주세요.",
+    "contactPeople": "담당자",
+    "contactLocked": "Pro 플랜 회사의 회원은 주소와 담당자도 볼 수 있습니다. <link>Pro 알아보기</link>",
     "contactUnclaimedNone": "이 회사는 아직 Sogdan에 가입하지 않았으며, 공개된 연락처 정보를 찾지 못했습니다.",
     "sourceLabel": "이 프로필의 출처:",
     "whyListed": "이 기업이 등록된 이유",
@@ -602,7 +612,8 @@
       "requests": "하루 새 연락 요청 {count}건",
       "translation": "12개 언어 자동 번역",
       "chatTranslation": "채팅방 번역 도우미 (두 회사 모두 Pro일 때)",
-      "ai": "AI 검색: 필요한 것을 설명하고 서로 보완하는 회사 찾기"
+      "ai": "AI 검색: 필요한 것을 설명하고 서로 보완하는 회사 찾기",
+      "contacts": "다른 회사의 주소와 담당자"
     },
     "cta": {
       "free": "무료로 시작",

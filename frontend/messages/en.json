@@ -230,8 +230,16 @@
       "delete": "Delete product",
       "confirmDelete": "Delete this product? This can’t be undone."
     },
-    "contactVisibility": "Your address is shown on your public profile. Email and phone appear when a visitor asks for them, if you allow it below.",
-    "showContact": "Show email and phone on our public profile",
+    "contactVisibility": "Visitors can ask to see your email and phone, if you allow it below. Members of companies on Pro also see your address (if you allow it) and the people in charge you list.",
+    "showContact": "Show email, phone and address on our public profile",
+    "contactPeople": {
+      "title": "People in charge",
+      "hint": "Managers or staff that buyers and partners can contact directly, up to 5. Shown only to members of companies on Pro. List only people who have agreed to it.",
+      "name": "Name",
+      "role": "Role",
+      "add": "Add a person",
+      "remove": "Remove this person"
+    },
     "backToDashboard": "Dashboard"
   },
   "Company": {
@@ -250,8 +258,10 @@
     "sendMessage": "Send a message",
     "sendMessageHint": "Your message goes to the company’s team on Sogdan.",
     "contactUnclaimed": "This company isn’t on Sogdan yet. Contact it directly with the details below, found on its public website.",
-    "showContact": "Show email and phone",
+    "showContact": "Show contact details",
     "showContactError": "The contact details could not be loaded. Please try again.",
+    "contactPeople": "People in charge",
+    "contactLocked": "Members of companies on Pro also see the address and the people in charge. <link>See Pro</link>",
     "contactUnclaimedNone": "This company isn’t on Sogdan yet, and no public contact details were found for it.",
     "sourceLabel": "Source of this profile:",
     "whyListed": "Why is this company listed?",
@@ -602,7 +612,8 @@
       "requests": "{count} new contact requests a day",
       "translation": "Automatic translation into all 12 languages",
       "chatTranslation": "Translator in chat rooms, when both companies are on Pro",
-      "ai": "AI search: describe what you need and find complementary companies"
+      "ai": "AI search: describe what you need and find complementary companies",
+      "contacts": "Addresses and people in charge of other companies"
     },
     "cta": {
       "free": "Get started free",

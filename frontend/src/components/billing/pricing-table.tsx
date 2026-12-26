@@ -22,6 +22,7 @@ const ROWS = [
   "translation",
   "chatTranslation",
   "ai",
+  "contacts",
 ] as const;
 
 export function PricingTable({ plans }: { plans: Plans }) {
@@ -74,7 +75,9 @@ function PlanCard({
           ? plan.features.chat_translation
           : key === "ai"
             ? plan.features.ai_search
-            : true;
+            : key === "contacts"
+              ? plan.features.contact_people
+              : true;
     return { on, label: t(`rows.${key}`), note: null };
   };
 

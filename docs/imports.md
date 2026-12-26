@@ -27,7 +27,7 @@ JSON Lines: one JSON object per line, UTF-8.
 | `sector` | yes | A sector key from `backend/config/taxonomy.php` (map the source's categories to these before importing). |
 | `locale` | no | Language of `tagline` / `description`. Defaults from the country (KR → `ko`, DE/AT/CH → `de`, …; otherwise `en`). |
 | `website` | no | `https://` is added when missing. Used to match duplicates and to verify claims. |
-| `email`, `phone`, `address` | no | Kept private: never shown on public pages. The email's domain can verify a claim. |
+| `email`, `phone`, `address` | no | Email and phone are revealed on request (a click, never printed in the page). The address is never shown while the profile is unclaimed. The email's domain can verify a claim. |
 | `city`, `size`, `founded_year`, `registration_number` | no | `size`: `1-10`, `11-50`, `51-250`, `251-1000`, `1000+`. |
 | `tagline`, `description` | no | Up to 160 / 5000 characters. |
 | `source_url` | no | Where the data was found; kept for compliance and removal requests. |

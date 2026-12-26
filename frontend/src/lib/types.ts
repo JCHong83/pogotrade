@@ -47,7 +47,9 @@ export type EditableCompany = {
   phone: string | null;
   city: string | null;
   address: string | null;
-  /** Email and phone shown on the public profile. */
+  /** People in charge, shown to members of Pro companies. */
+  contacts: ContactPerson[];
+  /** Email and phone (and, for Pro members, the address) shown on the public profile. */
   show_contact: boolean;
   logo: LogoUrls;
   status: CompanyStatus;
@@ -58,7 +60,12 @@ export type EditableCompany = {
   role: CompanyRole | null;
   /** The company's plan and what it allows. */
   plan: string;
-  features: { translation: boolean; chat_translation: boolean; ai_search: boolean };
+  features: {
+    translation: boolean;
+    chat_translation: boolean;
+    ai_search: boolean;
+    contact_people: boolean;
+  };
   products?: EditableProduct[];
 };
 
@@ -85,10 +92,10 @@ export type PublicCompany = {
   founded_year: number | null;
   website: string | null;
   city: string | null;
-  /** Shown when the company shows contact details (always for unclaimed profiles). */
-  address: string | null;
   /** Email or phone can be revealed via /companies/{slug}/contact-details. */
   has_contact_details: boolean;
+  /** The address or contact people exist, revealed there to members of Pro companies. */
+  has_pro_contact_details: boolean;
   logo: LogoUrls;
   verified: boolean;
   /** False for profiles imported from public sources that no one has taken over yet. */
@@ -327,7 +334,12 @@ export type BillingInterval = "month" | "year";
 /** A plan as shown on the pricing page (amounts in cents). */
 export type PlanInfo = {
   key: string;
-  features: { translation: boolean; chat_translation: boolean; ai_search: boolean };
+  features: {
+    translation: boolean;
+    chat_translation: boolean;
+    ai_search: boolean;
+    contact_people: boolean;
+  };
   limits: Record<"daily_requests" | "team_members" | "products", number | null>;
   prices: Partial<Record<BillingInterval, { amount: number }>>;
 };
@@ -385,4 +397,24 @@ export type SitemapCompany = {
   slug: string;
   updated_at: string | null;
   products: { slug: string; updated_at: string | null }[];
+};
+
+/** A person in charge a company lists on its profile. */
+export type ContactPerson = {
+  name: string;
+  role: string | null;
+  email: string | null;
+  phone: string | null;
+};
+
+/** What /companies/{slug}/contact-details reveals. */
+export type ContactDetails = {
+  email: string | null;
+  phone: string | null;
+  /** Only for members of Pro companies. */
+  address: string | null;
+  city: string | null;
+  contacts: ContactPerson[];
+  /** The address or contact people exist, but the viewer isn't on Pro. */
+  locked: boolean;
 };

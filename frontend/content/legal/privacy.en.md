@@ -46,6 +46,8 @@ When you choose a new password, we check it against lists of passwords exposed i
 
 **Public visibility:** published profiles are public and can be found by search engines. A company's email address and phone number are shown only after a visitor clicks to reveal them, which keeps them away from bots.
 
+**Address and contact people:** a company's street address, if it chooses to show it, and the people in charge it lists (name, role, email address, phone number) are shown only to signed-in members of companies on the Pro plan. A company lists only people who have agreed to it, and can change or remove them at any time.
+
 ### 2.4 Profiles compiled from public sources
 
 Some profiles were compiled from public business registers and directories, before anyone from the company joined Sogdan. Each such profile names its source. The sources we use are:
@@ -56,7 +58,7 @@ Some profiles were compiled from public business registers and directories, befo
 - the Sirene register of [INSEE](https://www.sirene.fr), France (Licence Ouverte 2.0)
 - the Singapore register of the Accounting and Corporate Regulatory Authority (ACRA). Contains information from [ACRA Information on Corporate Entities](https://data.gov.sg/collections/2/view) accessed on 26 December 2026 from data.gov.sg, which is made available under the terms of the [Singapore Open Data Licence version 1.0](https://data.gov.sg/open-data-licence).
 
-From the registers we take limited companies only, never sole traders, and no names of board members or owners.
+From the registers we take limited companies only, never sole traders, and no names of board members or owners. A registered street address is kept to identify the company but never shown, since for small companies it can be a home address; profiles show only the city.
 
 - **Data:** business information about the company. We keep only business mailboxes (such as info@ or sales@) and leave out email addresses that name a person, unless the source is a public register in which publishing them is the norm.
 - **Purpose:** a directory of companies in Asia and Europe that are relevant to trade between them.

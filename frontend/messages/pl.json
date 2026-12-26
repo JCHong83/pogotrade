@@ -230,8 +230,16 @@
       "delete": "Usuń produkt",
       "confirmDelete": "Usunąć ten produkt? Tej operacji nie można cofnąć."
     },
-    "contactVisibility": "Twój adres jest widoczny w profilu publicznym. E-mail i telefon pojawiają się, gdy odwiedzający o nie poprosi – jeśli zezwolisz na to poniżej.",
-    "showContact": "Pokazuj e-mail i telefon w naszym profilu publicznym",
+    "contactVisibility": "Odwiedzający mogą zobaczyć Twój e-mail i telefon, jeśli zezwolisz na to poniżej. Członkowie firm z planem Pro widzą też Twój adres (jeśli zezwolisz) i podane osoby kontaktowe.",
+    "showContact": "Pokazuj e-mail, telefon i adres w naszym profilu publicznym",
+    "contactPeople": {
+      "title": "Osoby kontaktowe",
+      "hint": "Kierownicy lub pracownicy, z którymi kupujący i partnerzy mogą kontaktować się bezpośrednio, maksymalnie 5. Widoczni tylko dla członków firm z planem Pro. Podawaj tylko osoby, które wyraziły na to zgodę.",
+      "name": "Imię i nazwisko",
+      "role": "Stanowisko",
+      "add": "Dodaj osobę",
+      "remove": "Usuń tę osobę"
+    },
     "backToDashboard": "Panel"
   },
   "Company": {
@@ -250,8 +258,10 @@
     "sendMessage": "Wyślij wiadomość",
     "sendMessageHint": "Twoja wiadomość trafi do zespołu firmy w Sogdan.",
     "contactUnclaimed": "Tej firmy nie ma jeszcze w Sogdan. Skontaktuj się z nią bezpośrednio, korzystając z poniższych danych z jej publicznej strony internetowej.",
-    "showContact": "Pokaż e-mail i telefon",
+    "showContact": "Pokaż dane kontaktowe",
     "showContactError": "Nie udało się wczytać danych kontaktowych. Spróbuj ponownie.",
+    "contactPeople": "Osoby kontaktowe",
+    "contactLocked": "Członkowie firm z planem Pro widzą też adres i osoby kontaktowe. <link>Zobacz Pro</link>",
     "contactUnclaimedNone": "Tej firmy nie ma jeszcze w Sogdan i nie znaleziono jej publicznych danych kontaktowych.",
     "sourceLabel": "Źródło tego profilu:",
     "whyListed": "Dlaczego ta firma jest na liście?",
@@ -602,7 +612,8 @@
       "requests": "{count} nowych próśb o kontakt dziennie",
       "translation": "Automatyczne tłumaczenie na 12 języków",
       "chatTranslation": "Tłumacz w pokojach czatu, gdy obie firmy mają Pro",
-      "ai": "Wyszukiwanie AI: opisz, czego potrzebujesz, i znajdź uzupełniające się firmy"
+      "ai": "Wyszukiwanie AI: opisz, czego potrzebujesz, i znajdź uzupełniające się firmy",
+      "contacts": "Adresy i osoby kontaktowe innych firm"
     },
     "cta": {
       "free": "Zacznij bezpłatnie",

@@ -83,7 +83,10 @@ class CompanyController extends Controller
             'status' => ['sometimes', Rule::enum(CompanyStatus::class)],
         ]);
 
-        $company->fill(collect($data)->except(['locale', 'tagline', 'description', 'status'])->all());
+        $company->fill(collect($data)->except(['locale', 'tagline', 'description', 'status', 'contacts'])->all());
+        if (array_key_exists('contacts', $data)) {
+            $company->contacts = self::contacts($data['contacts'] ?? []) ?: null;
+        }
 
         $toTranslate = isset($data['locale'])
             ? $company->writeTranslations($data['locale'], array_intersect_key($data, array_flip(['tagline', 'description'])))
@@ -98,6 +101,22 @@ class CompanyController extends Controller
         AutoTranslate::after($company, $toTranslate);
 
         return new EditableCompanyResource($company->fresh()?->load('products.images'));
+    }
+
+    /**
+     * Contact people as stored: the four fields in a fixed order.
+     *
+     * @param  array<int, array<string, mixed>>  $contacts
+     * @return list<array{name: string, role: ?string, email: ?string, phone: ?string}>
+     */
+    private static function contacts(array $contacts): array
+    {
+        return array_values(array_map(fn (array $c) => [
+            'name' => (string) $c['name'],
+            'role' => $c['role'] ?? null,
+            'email' => $c['email'] ?? null,
+            'phone' => $c['phone'] ?? null,
+        ], $contacts));
     }
 
     /** Re-run machine translation for the profile and all products (Pro; see the plan.feature middleware). */

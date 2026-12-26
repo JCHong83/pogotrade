@@ -23,6 +23,8 @@ return [
                 'chat_translation' => false,
                 // AI search: a description in plain words, turned into directory searches.
                 'ai_search' => false,
+                // Street addresses and listed contact people of other companies.
+                'contact_people' => false,
             ],
             'limits' => [
                 // New contact requests a company may send per 24 hours.
@@ -43,6 +45,7 @@ return [
                 'translation' => true,
                 'chat_translation' => true,
                 'ai_search' => true,
+                'contact_people' => true,
             ],
             'limits' => [
                 'daily_requests' => 100,

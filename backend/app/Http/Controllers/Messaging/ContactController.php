@@ -20,19 +20,32 @@ use Illuminate\Validation\ValidationException;
 class ContactController extends Controller
 {
     /**
-     * Email and phone, revealed on request rather than printed in the page, so
-     * they aren't harvested by crawlers. Unclaimed profiles always show what
-     * was found publicly; claimed companies choose.
+     * Contact details, revealed on request rather than printed in the page, so
+     * they aren't harvested by crawlers. Email and phone are for everyone:
+     * unclaimed profiles show what was found publicly, claimed companies
+     * choose. The street address and the people in charge are for members of
+     * Pro companies (and the company's own members); others learn only that
+     * they exist ("locked").
      */
-    public function details(string $slug): JsonResponse
+    public function details(Request $request, string $slug): JsonResponse
     {
         $company = Company::published()->where('slug', $slug)->firstOrFail();
-        abort_unless($company->showsContactDetails(), 404);
+        $public = $company->showsContactDetails() && ($company->email || $company->phone);
+        abort_unless($public || $company->hasProContactDetails(), 404);
+
+        /** @var User|null $user */
+        $user = $request->user('sanctum');
+        $full = Plan::memberAllows($user, 'contact_people')
+            || ($user && $user->companies()->whereKey($company->id)->exists());
 
         return response()->json(['data' => [
-            'email' => $company->email,
-            'phone' => $company->phone,
-        ]]);
+            'email' => $public ? $company->email : null,
+            'phone' => $public ? $company->phone : null,
+            'address' => $full && $company->showsAddress() ? $company->address : null,
+            'city' => $full && $company->showsAddress() ? $company->city : null,
+            'contacts' => $full ? $company->contactPeople() : [],
+            'locked' => ! $full && $company->hasProContactDetails(),
+        ]])->header('Cache-Control', 'private, no-store');
     }
 
     /** What the contact page needs: the user's companies that can write, and an existing thread. */

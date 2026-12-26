@@ -230,8 +230,16 @@
       "delete": "Eliminar producto",
       "confirmDelete": "¿Eliminar este producto? No se puede deshacer."
     },
-    "contactVisibility": "Tu dirección aparece en tu perfil público. El correo y el teléfono se muestran cuando un visitante los pide, si lo permites abajo.",
-    "showContact": "Mostrar correo y teléfono en nuestro perfil público",
+    "contactVisibility": "Los visitantes pueden ver tu correo y teléfono si lo permites abajo. Los miembros de empresas con Pro también ven tu dirección (si lo permites) y las personas de contacto que indiques.",
+    "showContact": "Mostrar correo, teléfono y dirección en nuestro perfil público",
+    "contactPeople": {
+      "title": "Personas de contacto",
+      "hint": "Responsables o empleados a los que compradores y socios pueden contactar directamente, hasta 5. Solo los ven los miembros de empresas con Pro. Indica solo a personas que hayan dado su consentimiento.",
+      "name": "Nombre",
+      "role": "Cargo",
+      "add": "Añadir una persona",
+      "remove": "Quitar a esta persona"
+    },
     "backToDashboard": "Panel"
   },
   "Company": {
@@ -250,8 +258,10 @@
     "sendMessage": "Enviar un mensaje",
     "sendMessageHint": "Tu mensaje llega al equipo de la empresa en Sogdan.",
     "contactUnclaimed": "Esta empresa aún no está en Sogdan. Contacta directamente con ella con los datos de abajo, obtenidos de su web pública.",
-    "showContact": "Mostrar correo y teléfono",
+    "showContact": "Mostrar datos de contacto",
     "showContactError": "No se pudieron cargar los datos de contacto. Inténtalo de nuevo.",
+    "contactPeople": "Personas de contacto",
+    "contactLocked": "Los miembros de empresas con Pro también ven la dirección y las personas de contacto. <link>Ver Pro</link>",
     "contactUnclaimedNone": "Esta empresa aún no está en Sogdan y no se han encontrado datos de contacto públicos.",
     "sourceLabel": "Fuente de este perfil:",
     "whyListed": "¿Por qué aparece esta empresa?",
@@ -602,7 +612,8 @@
       "requests": "{count} solicitudes de contacto nuevas al día",
       "translation": "Traducción automática a los 12 idiomas",
       "chatTranslation": "Traductor en las salas de chat, cuando ambas empresas tienen Pro",
-      "ai": "Búsqueda con IA: describe lo que necesitas y encuentra empresas complementarias"
+      "ai": "Búsqueda con IA: describe lo que necesitas y encuentra empresas complementarias",
+      "contacts": "Direcciones y personas de contacto de otras empresas"
     },
     "cta": {
       "free": "Empezar gratis",

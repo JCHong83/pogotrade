@@ -230,8 +230,16 @@
       "delete": "Elimina prodotto",
       "confirmDelete": "Eliminare questo prodotto? L’operazione non può essere annullata."
     },
-    "contactVisibility": "Il tuo indirizzo è visibile sul profilo pubblico. Email e telefono compaiono quando un visitatore li richiede, se lo consenti qui sotto.",
-    "showContact": "Mostra email e telefono sul profilo pubblico",
+    "contactVisibility": "I visitatori possono vedere la tua email e il tuo telefono, se lo consenti qui sotto. I membri delle aziende Pro vedono anche il tuo indirizzo (se lo consenti) e i referenti che indichi.",
+    "showContact": "Mostra email, telefono e indirizzo nel nostro profilo pubblico",
+    "contactPeople": {
+      "title": "Referenti",
+      "hint": "Responsabili o collaboratori che acquirenti e partner possono contattare direttamente, fino a 5. Visibili solo ai membri delle aziende Pro. Indica solo persone che hanno dato il loro consenso.",
+      "name": "Nome",
+      "role": "Ruolo",
+      "add": "Aggiungi una persona",
+      "remove": "Rimuovi questa persona"
+    },
     "backToDashboard": "Dashboard"
   },
   "Company": {
@@ -250,8 +258,10 @@
     "sendMessage": "Invia un messaggio",
     "sendMessageHint": "Il tuo messaggio arriva al team dell’azienda su Sogdan.",
     "contactUnclaimed": "Questa azienda non è ancora su Sogdan. Contattala direttamente con i dati qui sotto, presi dal suo sito web pubblico.",
-    "showContact": "Mostra email e telefono",
+    "showContact": "Mostra i contatti",
     "showContactError": "Impossibile caricare i contatti. Riprova.",
+    "contactPeople": "Referenti",
+    "contactLocked": "I membri delle aziende Pro vedono anche l’indirizzo e i referenti. <link>Scopri Pro</link>",
     "contactUnclaimedNone": "Questa azienda non è ancora su Sogdan e non sono stati trovati contatti pubblici.",
     "sourceLabel": "Fonte di questo profilo:",
     "whyListed": "Perché questa azienda è elencata?",
@@ -602,7 +612,8 @@
       "requests": "{count} nuove richieste di contatto al giorno",
       "translation": "Traduzione automatica in tutte le 12 lingue",
       "chatTranslation": "Traduttore nelle stanze di chat, se entrambe le aziende hanno Pro",
-      "ai": "Ricerca AI: descrivi ciò che ti serve e trova aziende complementari"
+      "ai": "Ricerca AI: descrivi ciò che ti serve e trova aziende complementari",
+      "contacts": "Indirizzi e referenti delle altre aziende"
     },
     "cta": {
       "free": "Inizia gratis",

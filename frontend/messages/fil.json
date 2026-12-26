@@ -230,8 +230,16 @@
       "delete": "Burahin ang produkto",
       "confirmDelete": "Burahin ang produktong ito? Hindi na ito maibabalik."
     },
-    "contactVisibility": "Ipinapakita ang iyong address sa pampublikong profile. Lalabas ang email at telepono kapag hiningi ng bisita, kung papayagan mo sa ibaba.",
-    "showContact": "Ipakita ang email at telepono sa aming pampublikong profile",
+    "contactVisibility": "Makikita ng mga bisita ang iyong email at telepono kung papayagan mo sa ibaba. Nakikita rin ng mga miyembro ng mga kumpanyang naka-Pro ang iyong address (kung papayagan mo) at ang mga contact person na ilalagay mo.",
+    "showContact": "Ipakita ang email, telepono at address sa aming pampublikong profile",
+    "contactPeople": {
+      "title": "Mga contact person",
+      "hint": "Mga manager o kawani na direktang makokontak ng mga mamimili at partner, hanggang 5. Makikita lamang ng mga miyembro ng mga kumpanyang naka-Pro. Ilagay lamang ang mga taong pumayag dito.",
+      "name": "Pangalan",
+      "role": "Posisyon",
+      "add": "Magdagdag ng tao",
+      "remove": "Alisin ang taong ito"
+    },
     "backToDashboard": "Dashboard"
   },
   "Company": {
@@ -250,8 +258,10 @@
     "sendMessage": "Magpadala ng mensahe",
     "sendMessageHint": "Mapupunta ang iyong mensahe sa team ng kumpanya sa Sogdan.",
     "contactUnclaimed": "Wala pa sa Sogdan ang kumpanyang ito. Direktang makipag-ugnayan gamit ang mga detalye sa ibaba, na nakita sa pampublikong website nito.",
-    "showContact": "Ipakita ang email at telepono",
+    "showContact": "Ipakita ang contact details",
     "showContactError": "Hindi ma-load ang mga contact detail. Pakisubukan ulit.",
+    "contactPeople": "Mga contact person",
+    "contactLocked": "Nakikita rin ng mga miyembro ng mga kumpanyang naka-Pro ang address at ang mga contact person. <link>Tingnan ang Pro</link>",
     "contactUnclaimedNone": "Wala pa sa Sogdan ang kumpanyang ito, at walang nakitang pampublikong contact detail para dito.",
     "sourceLabel": "Pinagmulan ng profile na ito:",
     "whyListed": "Bakit nakalista ang kumpanyang ito?",
@@ -602,7 +612,8 @@
       "requests": "{count} bagong contact request bawat araw",
       "translation": "Awtomatikong pagsasalin sa lahat ng 12 wika",
       "chatTranslation": "Translator sa mga chat room, kapag parehong naka-Pro ang dalawang kumpanya",
-      "ai": "AI search: ilarawan ang kailangan mo at maghanap ng mga kumpanyang magkakaugnay"
+      "ai": "AI search: ilarawan ang kailangan mo at maghanap ng mga kumpanyang magkakaugnay",
+      "contacts": "Mga address at contact person ng ibang kumpanya"
     },
     "cta": {
       "free": "Magsimula nang libre",

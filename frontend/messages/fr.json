@@ -230,8 +230,16 @@
       "delete": "Supprimer le produit",
       "confirmDelete": "Supprimer ce produit ? Cette action est irréversible."
     },
-    "contactVisibility": "Votre adresse apparaît sur votre profil public. L’e-mail et le téléphone s’affichent quand un visiteur les demande, si vous l’autorisez ci-dessous.",
-    "showContact": "Afficher l’e-mail et le téléphone sur notre profil public",
+    "contactVisibility": "Les visiteurs peuvent demander à voir votre e-mail et votre téléphone, si vous l’autorisez ci-dessous. Les membres des entreprises Pro voient aussi votre adresse (si vous l’autorisez) et les interlocuteurs que vous indiquez.",
+    "showContact": "Afficher l’e-mail, le téléphone et l’adresse sur notre profil public",
+    "contactPeople": {
+      "title": "Interlocuteurs",
+      "hint": "Responsables ou collaborateurs que les acheteurs et partenaires peuvent contacter directement, jusqu’à 5. Visibles uniquement par les membres des entreprises Pro. N’indiquez que des personnes qui ont donné leur accord.",
+      "name": "Nom",
+      "role": "Fonction",
+      "add": "Ajouter une personne",
+      "remove": "Retirer cette personne"
+    },
     "backToDashboard": "Tableau de bord"
   },
   "Company": {
@@ -250,8 +258,10 @@
     "sendMessage": "Envoyer un message",
     "sendMessageHint": "Votre message est transmis à l’équipe de l’entreprise sur Sogdan.",
     "contactUnclaimed": "Cette entreprise n’est pas encore sur Sogdan. Contactez-la directement grâce aux coordonnées ci-dessous, issues de son site web public.",
-    "showContact": "Afficher l’e-mail et le téléphone",
+    "showContact": "Afficher les coordonnées",
     "showContactError": "Impossible de charger les coordonnées. Veuillez réessayer.",
+    "contactPeople": "Interlocuteurs",
+    "contactLocked": "Les membres des entreprises Pro voient aussi l’adresse et les interlocuteurs. <link>Découvrir Pro</link>",
     "contactUnclaimedNone": "Cette entreprise n’est pas encore sur Sogdan et aucune coordonnée publique n’a été trouvée.",
     "sourceLabel": "Source de ce profil :",
     "whyListed": "Pourquoi cette entreprise est-elle répertoriée ?",
@@ -602,7 +612,8 @@
       "requests": "{count} nouvelles demandes de contact par jour",
       "translation": "Traduction automatique dans les 12 langues",
       "chatTranslation": "Traducteur dans les salons de discussion, si les deux entreprises ont Pro",
-      "ai": "Recherche IA : décrivez ce qu'il vous faut et trouvez des entreprises complémentaires"
+      "ai": "Recherche IA : décrivez ce qu'il vous faut et trouvez des entreprises complémentaires",
+      "contacts": "Adresses et interlocuteurs des autres entreprises"
     },
     "cta": {
       "free": "Commencer gratuitement",

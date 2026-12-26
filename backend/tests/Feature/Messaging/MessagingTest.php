@@ -234,12 +234,58 @@ it('shows public contact details for unclaimed profiles, and for claimed ones th
         'email' => 'info@imported.de', 'phone' => '+49 30 123', 'address' => 'Hauptstr. 1',
     ])['company'];
 
-    $this->getJson("/api/v1/companies/{$imported->slug}")->assertJsonPath('data.address', 'Hauptstr. 1')->assertJsonPath('data.has_contact_details', true);
-    $this->getJson("/api/v1/companies/{$imported->slug}/contact-details")->assertJsonPath('data.email', 'info@imported.de');
+    // Addresses from imports are never shown, not even to Pro members.
+    $this->getJson("/api/v1/companies/{$imported->slug}")->assertJsonMissingPath('data.address')
+        ->assertJsonPath('data.has_contact_details', true)->assertJsonPath('data.has_pro_contact_details', false);
+    $this->getJson("/api/v1/companies/{$imported->slug}/contact-details")
+        ->assertJsonPath('data.email', 'info@imported.de')->assertJsonPath('data.address', null)->assertJsonPath('data.locked', false);
 
     $this->hanbit->update(['email' => 'sales@hanbit.kr', 'show_contact' => false]);
     $this->getJson("/api/v1/companies/{$this->hanbit->slug}")->assertJsonPath('data.has_contact_details', false);
     $this->getJson("/api/v1/companies/{$this->hanbit->slug}/contact-details")->assertNotFound();
+});
+
+it('shows the address and contact people only to members of Pro companies', function () {
+    $this->hanbit->update([
+        'email' => 'sales@hanbit.kr', 'phone' => '+82 2 123', 'show_contact' => true,
+        'address' => '12 Teheran-ro', 'city' => 'Seoul',
+        'contacts' => [['name' => 'Kim Minji', 'role' => 'Export manager', 'email' => 'minji@hanbit.kr', 'phone' => null]],
+    ]);
+    $url = "/api/v1/companies/{$this->hanbit->slug}/contact-details";
+
+    $this->getJson("/api/v1/companies/{$this->hanbit->slug}")->assertJsonPath('data.has_pro_contact_details', true);
+
+    // Signed out, and on a free company: email and phone, and a hint that there's more.
+    $this->getJson($url)->assertOk()->assertHeader('Cache-Control', 'no-store, private')
+        ->assertJsonPath('data.email', 'sales@hanbit.kr')->assertJsonPath('data.address', null)
+        ->assertJsonPath('data.contacts', [])->assertJsonPath('data.locked', true);
+    $this->actingAs($this->alice)->getJson($url)->assertJsonPath('data.address', null)->assertJsonPath('data.locked', true);
+
+    // A member of a Pro company sees everything.
+    app('auth')->forgetGuards(); // the guard keeps the last user between test requests
+    $carol = User::factory()->create();
+    Company::factory()->pro()->ownedBy($carol)->create();
+    $this->actingAs($carol)->getJson($url)
+        ->assertJsonPath('data.address', '12 Teheran-ro')->assertJsonPath('data.city', 'Seoul')
+        ->assertJsonPath('data.contacts.0.name', 'Kim Minji')->assertJsonPath('data.locked', false);
+
+    // Contact people stay visible to Pro members when email and phone are hidden; the address doesn't.
+    $this->hanbit->update(['show_contact' => false]);
+    $this->actingAs($carol)->getJson($url)->assertJsonPath('data.email', null)
+        ->assertJsonPath('data.address', null)->assertJsonPath('data.contacts.0.email', 'minji@hanbit.kr');
+});
+
+it('lets a company list up to five contact people', function () {
+    $this->actingAs($this->bob);
+    $url = "/api/v1/manage/companies/{$this->hanbit->id}";
+
+    $this->patchJson($url, ['contacts' => [['name' => 'Kim Minji', 'role' => 'CEO', 'email' => 'minji@hanbit.kr']]])
+        ->assertOk()->assertJsonPath('data.contacts.0', ['name' => 'Kim Minji', 'role' => 'CEO', 'email' => 'minji@hanbit.kr', 'phone' => null]);
+
+    $this->patchJson($url, ['contacts' => [['name' => 'No Way']]])->assertJsonValidationErrors('contacts.0.email');
+    $this->patchJson($url, ['contacts' => array_fill(0, 6, ['name' => 'Kim', 'phone' => '1'])])->assertJsonValidationErrors('contacts');
+
+    $this->patchJson($url, ['contacts' => []])->assertOk()->assertJsonPath('data.contacts', []);
 });
 
 /** The API address of a conversation's first room. */

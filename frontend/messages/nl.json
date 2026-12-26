@@ -230,8 +230,16 @@
       "delete": "Product verwijderen",
       "confirmDelete": "Dit product verwijderen? Dit kan niet ongedaan worden gemaakt."
     },
-    "contactVisibility": "Je adres staat op je openbare profiel. E-mail en telefoon verschijnen wanneer een bezoeker erom vraagt, als je dat hieronder toestaat.",
-    "showContact": "E-mail en telefoon tonen op ons openbare profiel",
+    "contactVisibility": "Bezoekers kunnen je e-mailadres en telefoonnummer opvragen als je dat hieronder toestaat. Leden van bedrijven met Pro zien ook je adres (als je dat toestaat) en de contactpersonen die je opgeeft.",
+    "showContact": "E-mail, telefoon en adres tonen op ons openbare profiel",
+    "contactPeople": {
+      "title": "Contactpersonen",
+      "hint": "Leidinggevenden of medewerkers die kopers en partners rechtstreeks kunnen benaderen, maximaal 5. Alleen zichtbaar voor leden van bedrijven met Pro. Vermeld alleen mensen die daarmee hebben ingestemd.",
+      "name": "Naam",
+      "role": "Functie",
+      "add": "Persoon toevoegen",
+      "remove": "Deze persoon verwijderen"
+    },
     "backToDashboard": "Dashboard"
   },
   "Company": {
@@ -250,8 +258,10 @@
     "sendMessage": "Bericht sturen",
     "sendMessageHint": "Je bericht gaat naar het team van het bedrijf op Sogdan.",
     "contactUnclaimed": "Dit bedrijf staat nog niet op Sogdan. Neem rechtstreeks contact op via de gegevens hieronder, afkomstig van de openbare website.",
-    "showContact": "E-mail en telefoon tonen",
+    "showContact": "Contactgegevens tonen",
     "showContactError": "De contactgegevens konden niet worden geladen. Probeer het opnieuw.",
+    "contactPeople": "Contactpersonen",
+    "contactLocked": "Leden van bedrijven met Pro zien ook het adres en de contactpersonen. <link>Bekijk Pro</link>",
     "contactUnclaimedNone": "Dit bedrijf staat nog niet op Sogdan en er zijn geen openbare contactgegevens gevonden.",
     "sourceLabel": "Bron van dit profiel:",
     "whyListed": "Waarom staat dit bedrijf hier?",
@@ -602,7 +612,8 @@
       "requests": "{count} nieuwe contactverzoeken per dag",
       "translation": "Automatische vertaling in alle 12 talen",
       "chatTranslation": "Vertaler in chatruimtes, als beide bedrijven Pro hebben",
-      "ai": "AI-zoeken: beschrijf wat u nodig hebt en vind bedrijven die elkaar aanvullen"
+      "ai": "AI-zoeken: beschrijf wat u nodig hebt en vind bedrijven die elkaar aanvullen",
+      "contacts": "Adressen en contactpersonen van andere bedrijven"
     },
     "cta": {
       "free": "Gratis beginnen",
