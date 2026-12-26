@@ -4,6 +4,9 @@ import { directoryHref } from "@/lib/directory";
 import { Logo } from "@/components/logo";
 import { countryName } from "@/lib/regions";
 
+// The operator, with the VAT number Italian law requires on the home page (DPR 633/72, art. 35).
+const OPERATOR = "Hong Jae Chol · P.IVA IT11620740966";
+
 const COUNTRIES = ["KR", "JP", "SG", "HK", "TH", "PH", "DE", "FR", "IT", "ES", "NL", "PL", "PT"];
 
 // Site links, and the main country directories (useful to visitors and search engines alike).
@@ -51,6 +54,7 @@ export function Footer() {
       </div>
       <div className="mx-auto flex w-full max-w-6xl flex-wrap gap-x-5 gap-y-2 px-4 pb-8 text-xs text-zinc-500 sm:px-6">
         <span>© Sogdan</span>
+        <span>{OPERATOR}</span>
         <Link href="/terms" className="hover:underline">
           {t("terms")}
         </Link>

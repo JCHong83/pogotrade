@@ -4,7 +4,7 @@
 
 _Last updated: [date]_
 
-These terms govern the use of Sogdan, the website sogdan.com and its services (the "Service"). The Service is operated by [operator legal name], [legal form], [address], registered at [register and number], VAT ID [number] ("Sogdan", "we", "us").
+These terms govern the use of Sogdan, the website sogdan.com and its services (the "Service"). The Service is operated by Hong Jae Chol, a sole trader (impresa individuale) established in Italy, Via San Carlo 55, 20007 Cornaredo (MI), registered in the Registro delle Imprese di Milano Monza Brianza Lodi, REA no. MI-2564660, VAT ID IT11620740966 ("Sogdan", "we", "us").
 
 By creating an account, you accept these terms for yourself and for every company you add, claim or manage on the Service ("your company"). If you don't agree, don't use the Service.
 
@@ -28,7 +28,7 @@ By creating an account, you accept these terms for yourself and for every compan
 
 2.2 You must give your real name and a working email address, and keep both up to date.
 
-2.3 Keep your password secret, and don't share your account: each person needs their own. Tell us at once at [email] if you think someone else has used your account. You are responsible for what is done with your account, unless you couldn't have prevented it.
+2.3 Keep your password secret, and don't share your account: each person needs their own. Tell us at once at [hello@sogdan.com](mailto:hello@sogdan.com) if you think someone else has used your account. You are responsible for what is done with your account, unless you couldn't have prevented it.
 
 2.4 One person may have one account. Accounts made by bots or other automated means are not allowed.
 
@@ -92,7 +92,7 @@ A company always needs at least one owner. Owners are responsible for who they l
 
 6.1 **Plans.** The directory, a company profile, products and messaging are free. The paid **Pro** plan adds features such as machine translation of the profile into every language of the Service, AI search, and higher limits. Prices and features are shown on the pricing page. At launch, Pro costs €29 per month or €290 per year, per company.
 
-6.2 **Prices and VAT.** Prices exclude VAT. VAT is added where it applies, calculated by Stripe from your billing address and VAT number. For businesses in another EU country with a valid VAT number, the reverse-charge rule may apply.
+6.2 **Prices and VAT.** Prices are final. We operate under the Italian flat-rate scheme (regime forfettario), so no VAT is charged. Businesses in other EU countries account for any VAT themselves under the reverse-charge rule. If we become required to charge VAT, prices will from then on exclude VAT, and we tell owners in advance as in section 6.6.
 
 6.3 **Payment.** Payment is made in advance for each billing period, through our payment provider Stripe, by the means it offers. Stripe's own terms apply to the payment. Invoices are available in the company's billing page.
 
@@ -108,7 +108,7 @@ A company always needs at least one owner. Owners are responsible for who they l
 
 These rules also serve as our information under the EU Digital Services Act (DSA).
 
-7.1 **Reporting content.** Anyone can report content they believe is illegal or breaks these terms, at [email or report form]. A report should explain why the content is illegal or against these terms, say exactly where it is (for example the address of the page), and give the reporter's name and email address. Exceptions apply to certain offences under Art. 16(2)(c) DSA. Companies can also report a conversation from within it.
+7.1 **Reporting content.** Anyone can report content they believe is illegal or breaks these terms, at [report@sogdan.com](mailto:report@sogdan.com). A report should explain why the content is illegal or against these terms, say exactly where it is (for example the address of the page), and give the reporter's name and email address. Exceptions apply to certain offences under Art. 16(2)(c) DSA. Companies can also report a conversation from within it.
 
 7.2 **How we decide.** Our team reviews reports and the related content without undue delay, in a careful, objective and proportionate way. We don't use automated means to decide on content; we use them only to apply limits (section 5.2). We tell the reporter what we decided.
 
@@ -124,11 +124,11 @@ We may also act without a report, for example on clear evidence of fraud.
 
 7.4 **Statement of reasons.** If we restrict your content, company or account, we tell you which measure we took, why, on what facts and rules, and how you can object, unless the information would harm an investigation, or the content is deceptive spam.
 
-7.5 **Objecting.** You can object to a decision within six months, by replying to our message or writing to [email]. We review the objection and tell you the result. You may also turn to a certified out-of-court dispute settlement body under Art. 21 DSA, or go to court.
+7.5 **Objecting.** You can object to a decision within six months, by replying to our message or writing to [report@sogdan.com](mailto:report@sogdan.com). We review the objection and tell you the result. You may also turn to a certified out-of-court dispute settlement body under Art. 21 DSA, or go to court.
 
 7.6 **Misuse of reports.** We may stop handling reports and objections from someone who often sends clearly unfounded ones, after a warning.
 
-7.7 **Authorities.** Authorities and users can contact us about the DSA at [email address of the single point of contact], in English, [German] or Korean.
+7.7 **Authorities.** Authorities and users can contact us about the DSA at [dsa@sogdan.com](mailto:dsa@sogdan.com), in English, Italian or Korean.
 
 ## 8. Profiles from public sources and removal
 
@@ -205,9 +205,9 @@ When you use data from the Service, you are yourself responsible for complying w
 
 ## 16. Final provisions
 
-16.1 **Governing law.** These terms and the contract are governed by the law of [country], excluding the UN Convention on Contracts for the International Sale of Goods (CISG).
+16.1 **Governing law.** These terms and the contract are governed by the law of Italy, excluding the UN Convention on Contracts for the International Sale of Goods (CISG).
 
-16.2 **Jurisdiction.** The exclusive place of jurisdiction is [city], where the law allows it. We may also sue at the user's place of business.
+16.2 **Jurisdiction.** The exclusive place of jurisdiction is Milan (Milano), Italy, where the law allows it. We may also sue at the user's place of business.
 
 16.3 **Language.** These terms are written in English. Where a translation is provided, the English version prevails, unless the law requires otherwise.
 
@@ -215,4 +215,4 @@ When you use data from the Service, you are yourself responsible for complying w
 
 16.5 **Transfer.** We may transfer the contract to a company that takes over the Service. We tell you beforehand, and you may then end the contract.
 
-16.6 **Contact.** [Email address and postal address for questions about these terms.]
+16.6 **Contact.** Questions about these terms: [hello@sogdan.com](mailto:hello@sogdan.com), or by post to Hong Jae Chol, Via San Carlo 55, 20007 Cornaredo (MI), Italy.

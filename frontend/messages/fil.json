@@ -625,7 +625,7 @@
       "soon": "Malapit na"
     },
     "notes": {
-      "vat": "Hindi kasama sa presyo ang VAT, na idinadagdag sa checkout kung naaangkop.",
+      "vat": "Pinal na presyo: walang idinadagdag na VAT, dahil saklaw kami ng Italian flat-rate scheme (regime forfettario).",
       "cancel": "Kanselahin anumang oras: mananatili ang Pro hanggang sa katapusan ng panahong binayaran mo.",
       "free": "Mananatili ang mga profile, produkto at mensahe kapag bumalik ka sa libreng plan."
     }
@@ -656,7 +656,7 @@
     "upgradeTitle": "Mag-upgrade sa Pro",
     "upgrade": "Magpatuloy sa pagbabayad",
     "unavailable": "Malapit nang magbukas ang mga subscription.",
-    "checkoutNote": "Ligtas na pinoproseso ng Stripe ang bayad. Idinadagdag ang VAT kung naaangkop; puwede kang maglagay ng VAT ID.",
+    "checkoutNote": "Ligtas na pinoproseso ng Stripe ang bayad. Walang idinadagdag na VAT; maaari mong ilagay ang iyong VAT ID para sa invoice.",
     "manage": "Pamahalaan ang billing",
     "manageHint": "Palitan ang paraan ng pagbabayad o mga detalye ng billing, mag-download ng mga invoice o magkansela, sa Stripe.",
     "invoices": "Mga invoice",

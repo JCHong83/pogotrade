@@ -625,7 +625,7 @@
       "soon": "Em breve"
     },
     "notes": {
-      "vat": "Preços sem IVA; o IVA é adicionado no pagamento quando aplicável.",
+      "vat": "Preços finais: não é acrescentado IVA, pois estamos abrangidos pelo regime forfetário italiano (regime forfettario).",
       "cancel": "Cancele quando quiser: o Pro mantém-se até ao fim do período pago.",
       "free": "Perfis, produtos e mensagens mantêm-se se voltar ao plano gratuito."
     }
@@ -656,7 +656,7 @@
     "upgradeTitle": "Mudar para Pro",
     "upgrade": "Continuar para o pagamento",
     "unavailable": "As subscrições abrem em breve.",
-    "checkoutNote": "O pagamento é processado com segurança pela Stripe. O IVA é adicionado quando aplicável; pode indicar um NIF/número de IVA.",
+    "checkoutNote": "O pagamento é processado com segurança pela Stripe. Não é acrescentado IVA; pode indicar o seu número de IVA para a fatura.",
     "manage": "Gerir faturação",
     "manageHint": "Altere o método de pagamento ou os dados de faturação, descarregue faturas ou cancele, na Stripe.",
     "invoices": "Faturas",

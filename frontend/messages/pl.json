@@ -625,7 +625,7 @@
       "soon": "Wkrótce"
     },
     "notes": {
-      "vat": "Ceny nie zawierają VAT; VAT jest doliczany przy płatności, jeśli ma zastosowanie.",
+      "vat": "Ceny końcowe: VAT nie jest doliczany, ponieważ działamy w ramach włoskiego systemu ryczałtowego (regime forfettario).",
       "cancel": "Możesz zrezygnować w każdej chwili: Pro działa do końca opłaconego okresu.",
       "free": "Profile, produkty i wiadomości pozostają po powrocie do planu bezpłatnego."
     }
@@ -656,7 +656,7 @@
     "upgradeTitle": "Przejdź na Pro",
     "upgrade": "Przejdź do płatności",
     "unavailable": "Subskrypcje wkrótce.",
-    "checkoutNote": "Płatność bezpiecznie obsługuje Stripe. VAT jest doliczany, jeśli ma zastosowanie; możesz podać numer VAT.",
+    "checkoutNote": "Płatność jest bezpiecznie obsługiwana przez Stripe. VAT nie jest doliczany; możesz podać swój numer VAT do faktury.",
     "manage": "Zarządzaj rozliczeniami",
     "manageHint": "Zmień metodę płatności lub dane rozliczeniowe, pobierz faktury albo zrezygnuj – w Stripe.",
     "invoices": "Faktury",

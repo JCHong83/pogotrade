@@ -625,7 +625,7 @@
       "soon": "Binnenkort"
     },
     "notes": {
-      "vat": "Prijzen exclusief btw; btw wordt bij het afrekenen toegevoegd waar die van toepassing is.",
+      "vat": "Eindprijzen: er wordt geen btw berekend, omdat wij onder de Italiaanse forfaitaire regeling (regime forfettario) vallen.",
       "cancel": "Altijd opzegbaar: Pro blijft tot het einde van de betaalde periode.",
       "free": "Profielen, producten en berichten blijven als u teruggaat naar het gratis abonnement."
     }
@@ -656,7 +656,7 @@
     "upgradeTitle": "Upgraden naar Pro",
     "upgrade": "Verder naar betalen",
     "unavailable": "Abonnementen zijn binnenkort beschikbaar.",
-    "checkoutNote": "De betaling wordt veilig afgehandeld door Stripe. Btw wordt toegevoegd waar van toepassing; u kunt een btw-nummer opgeven.",
+    "checkoutNote": "De betaling wordt veilig verwerkt door Stripe. Er wordt geen btw berekend; je kunt je btw-nummer voor de factuur opgeven.",
     "manage": "Facturering beheren",
     "manageHint": "Wijzig betaalmethode of factuurgegevens, download facturen of zeg op, bij Stripe.",
     "invoices": "Facturen",

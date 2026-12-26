@@ -160,7 +160,7 @@ An AI search with Haiku 5.5 costs a small fraction of a cent (estimate: about 2,
 
 - [ ] Account activated for live payments (business verification)
 - [ ] Product "Pro" with two EUR prices: €29 a month and €290 a year (as in terms 6.1)
-- [ ] Stripe Tax on, with your VAT registrations (prices exclude VAT)
+- [ ] Stripe Tax left off: under the regime forfettario no VAT is charged (terms 6.2, pricing page). Checkout still collects customers' VAT IDs for the invoices. Revisit with the accountant before revenue nears €100,000 a year
 - [ ] Customer portal set up: payment method, plan switch, cancellation, invoices
 - [ ] Webhook to `https://api.sogdan.com/stripe/webhook` with `customer.subscription.*`, `customer.updated`, `customer.deleted`, `invoice.payment_action_required`, `invoice.payment_succeeded`, `invoice.payment_failed`
 - [ ] `STRIPE_KEY`, `STRIPE_SECRET`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_PRO_MONTHLY`, `STRIPE_PRICE_PRO_YEARLY`: test mode on staging, live mode only in production

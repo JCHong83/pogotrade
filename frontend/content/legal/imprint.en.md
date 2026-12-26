@@ -2,18 +2,14 @@
 
 # Imprint
 
-[Operator legal name]
-[Street and number]
-[Postcode, city, country]
+Hong Jae Chol
+Sole trader (impresa individuale) under the Italian flat-rate scheme (regime forfettario)
+Via San Carlo 55
+20007 Cornaredo (MI), Italy
 
-Represented by: [managing director(s)]
-Email: [email]
-Phone: [phone]
+Email: [hello@sogdan.com](mailto:hello@sogdan.com)
 
-Commercial register: [court, registration number]
-VAT ID: [VAT identification number]
-[Korean business registration number (사업자등록번호), if applicable]
+Commercial register: Registro delle Imprese di Milano Monza Brianza Lodi, REA no. MI-2564660
+VAT ID (Partita IVA): IT11620740966
 
-Responsible for content: [name, address]
-
-The European Commission provides a platform for online dispute resolution: https://ec.europa.eu/consumers/odr. We are not obliged or willing to take part in dispute resolution proceedings before a consumer arbitration board.
+Responsible for content: Hong Jae Chol, address as above.

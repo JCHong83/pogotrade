@@ -625,7 +625,7 @@
       "soon": "Bientôt disponible"
     },
     "notes": {
-      "vat": "Prix hors TVA ; la TVA est ajoutée au paiement lorsqu'elle s'applique.",
+      "vat": "Prix finaux : aucune TVA n’est ajoutée, car nous relevons du régime forfaitaire italien (regime forfettario).",
       "cancel": "Résiliable à tout moment : Pro reste actif jusqu'à la fin de la période payée.",
       "free": "Profils, produits et messages sont conservés si vous revenez à la formule gratuite."
     }
@@ -656,7 +656,7 @@
     "upgradeTitle": "Passer à Pro",
     "upgrade": "Continuer vers le paiement",
     "unavailable": "Les abonnements ouvrent bientôt.",
-    "checkoutNote": "Le paiement est traité en toute sécurité par Stripe. La TVA est ajoutée lorsqu'elle s'applique ; vous pouvez saisir un numéro de TVA.",
+    "checkoutNote": "Le paiement est traité en toute sécurité par Stripe. Aucune TVA n’est ajoutée ; vous pouvez indiquer votre numéro de TVA pour la facture.",
     "manage": "Gérer la facturation",
     "manageHint": "Modifier le moyen de paiement ou les coordonnées de facturation, télécharger les factures ou résilier, sur Stripe.",
     "invoices": "Factures",

@@ -625,7 +625,7 @@
       "soon": "In arrivo"
     },
     "notes": {
-      "vat": "Prezzi IVA esclusa; l'IVA viene aggiunta al pagamento quando dovuta.",
+      "vat": "Prezzi finali: non viene applicata l’IVA, in quanto operiamo in regime forfettario.",
       "cancel": "Disdici quando vuoi: Pro resta attivo fino alla fine del periodo pagato.",
       "free": "Profili, prodotti e messaggi restano se torni al piano gratuito."
     }
@@ -656,7 +656,7 @@
     "upgradeTitle": "Passa a Pro",
     "upgrade": "Procedi al pagamento",
     "unavailable": "Gli abbonamenti apriranno presto.",
-    "checkoutNote": "Il pagamento è gestito in modo sicuro da Stripe. L'IVA viene aggiunta quando dovuta; puoi inserire una partita IVA.",
+    "checkoutNote": "Il pagamento è gestito in modo sicuro da Stripe. Non viene applicata l’IVA; puoi indicare la tua partita IVA per la fattura.",
     "manage": "Gestisci fatturazione",
     "manageHint": "Cambia metodo di pagamento o dati di fatturazione, scarica le fatture o disdici, su Stripe.",
     "invoices": "Fatture",

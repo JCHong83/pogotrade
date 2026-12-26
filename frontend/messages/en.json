@@ -625,7 +625,7 @@
       "soon": "Coming soon"
     },
     "notes": {
-      "vat": "Prices exclude VAT, which is added at checkout where it applies.",
+      "vat": "Final prices: no VAT is added, as we operate under the Italian flat-rate scheme (regime forfettario).",
       "cancel": "Cancel anytime: Pro stays until the end of the period you paid for.",
       "free": "Profiles, products and messages stay when you go back to the free plan."
     }
@@ -656,7 +656,7 @@
     "upgradeTitle": "Upgrade to Pro",
     "upgrade": "Continue to payment",
     "unavailable": "Subscriptions open soon.",
-    "checkoutNote": "Payment is handled securely by Stripe. VAT is added where it applies; you can enter a VAT ID.",
+    "checkoutNote": "Payment is handled securely by Stripe. No VAT is added; you can enter your VAT ID for the invoice.",
     "manage": "Manage billing",
     "manageHint": "Change payment method or billing details, download invoices or cancel, on Stripe.",
     "invoices": "Invoices",

@@ -10,11 +10,11 @@ Sogdan is a business-to-business directory that connects companies in Asia and E
 
 ## 1. Who is responsible
 
-**Controller:** [operator legal name], [address], [registration number], [email].
+**Controller:** Hong Jae Chol, sole trader (impresa individuale), Via San Carlo 55, 20007 Cornaredo (MI), Italy, VAT ID IT11620740966, [privacy@sogdan.com](mailto:privacy@sogdan.com).
 
-**Privacy officer (개인정보 보호책임자):** [name, title], [email], [phone]. Contact them with any question or request about your data.
+**Privacy officer (개인정보 보호책임자):** Hong Jae Chol, owner, [privacy@sogdan.com](mailto:privacy@sogdan.com). Contact them with any question or request about your data.
 
-**Representatives:** [EU representative under Art. 27 GDPR, if the operator is outside the EU: name, address, email.] [Korean domestic agent under PIPA Art. 31-2, if required: name, address, phone, email.]
+**Representatives:** [Korean domestic agent under PIPA Art. 31-2, if required: name, address, phone, email.]
 
 ## 2. What we process, why, and on which basis
 
@@ -160,7 +160,7 @@ We use only cookies that are strictly necessary for the Service to work:
 | Amazon Web Services                | File storage: logos and product images (public), message attachments (private, encrypted)          | Files                                                                                                | [EU region, e.g. Frankfurt]      |
 | [Meilisearch Cloud / self-hosted]  | Search                                                                                             | Published company profiles (no account data)                                                         | [region]                         |
 | [email provider]                   | Sending emails                                                                                     | Email address, name, email content                                                                   | [region]                         |
-| Stripe                             | Payments, invoices, VAT calculation (Stripe Tax)                                                   | Billing data                                                                                         | EU and USA                       |
+| Stripe                             | Payments and invoices                                                                              | Billing data                                                                                         | EU and USA                       |
 | DeepL                              | Machine translation (Pro plan), with the DeepL API Pro, which deletes texts after translating them | Company and product texts, and chat messages in rooms with the translator on; both can contain names | EU (Germany)                     |
 | Anthropic                          | AI search (Pro plan): turning a search written in plain words into directory searches              | The search text (no account data)                                                                    | USA                              |
 | Sentry                             | Error reports                                                                                      | See section 2.11                                                                                     | EU (Germany)                     |
@@ -204,7 +204,7 @@ If you don't want your data transferred abroad, you can delete your account or t
 | Claim requests                                                  | Name, role, company email, VAT and registration numbers are deleted 12 months after the decision                                                                                                |
 | Claim documents (registration document and identity document)   | 30 days after the decision on the claim, or when you delete your account                                                                                                                        |
 | Reports of misuse                                               | The details and the decision note are deleted 24 months after the report was closed                                                                                                             |
-| Billing records                                                 | 10 years, as tax and commercial law require [confirm per jurisdiction]                                                                                                                          |
+| Billing records                                                 | 10 years, as Italian tax and commercial law requires (art. 2220 Civil Code)                                                                                                                     |
 | Logs and error reports                                          | 30 days                                                                                                                                                                                         |
 | Admin activity log                                              | 24 months                                                                                                                                                                                       |
 | Failed background tasks (can contain names and email addresses) | 30 days                                                                                                                                                                                         |
@@ -250,11 +250,11 @@ You have the right to:
 - download all data stored about you (as a JSON file)
 - delete your account
 
-**Asking us:** for anything else, or if you don't have an account, write to [privacy email]. We answer within one month (GDPR) or 10 days (PIPA). We may need to confirm your identity first. A representative can act for you with a written authorisation.
+**Asking us:** for anything else, or if you don't have an account, write to [privacy@sogdan.com](mailto:privacy@sogdan.com). We answer within one month (GDPR) or 10 days (PIPA). We may need to confirm your identity first. A representative can act for you with a written authorisation.
 
 **Complaints:** you can lodge a complaint with a supervisory authority, in particular:
 
-- in the EU: the authority where you live or work, or our lead authority, [name of authority]
+- in the EU: the authority where you live or work, or our lead authority, the Italian Garante per la protezione dei dati personali ([garanteprivacy.it](https://www.garanteprivacy.it))
 - in Korea: the Personal Information Protection Commission (개인정보보호위원회, www.pipc.go.kr), the Personal Information Infringement Report Center (privacy.kisa.or.kr, phone 118), the Personal Information Dispute Mediation Committee (www.kopico.go.kr, 1833-6972), the Supreme Prosecutors' Office (www.spo.go.kr, 1301) or the National Police Agency (ecrm.police.go.kr, 182)
 
 ## 9. Children
